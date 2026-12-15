@@ -164,6 +164,14 @@ h1, h2, h3 { color: var(--plum); font-weight: 800; letter-spacing: .01em; }
   }
   .st-key-hero h1 { font-size: 2.2rem; }
 }
+/* Phones: a compact hero, and no chart toolbar over the chart titles (zoom tools are not usable there anyway). */
+@media (max-width: 640px) {
+  .st-key-hero { padding: 1.3rem 1.2rem 1.1rem; }
+  .st-key-hero h1 { font-size: 1.7rem; white-space: nowrap; }
+  .st-key-hero .hero-script { font-size: 1.25rem; }
+  .st-key-hero p { font-size: .92rem; }
+  .js-plotly-plot .modebar-container { display: none; }
+}
 
 /* Footer wordmark */
 .statmind-footer {

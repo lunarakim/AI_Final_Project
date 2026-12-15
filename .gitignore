@@ -26,3 +26,6 @@ evaluation/cache/
 .DS_Store
 Thumbs.db
 ~$*.docx
+
+# Local coding-agent settings
+.claude/
