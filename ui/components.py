@@ -14,7 +14,7 @@ import streamlit as st
 from data.schema import REQUIRED_COLUMNS
 from data.summary import describe_dataset
 from data.validator import ValidationResult
-from ui import integration
+from ui import integration, style
 from ui.formatting import METRIC_HELP, METRIC_LABELS, format_metric, metric_label
 
 KPI_CARDS = [["ad_spend", "revenue", "roas", "conversions"], ["ctr", "cpc", "conversion_rate", "cpa"]]
@@ -33,12 +33,32 @@ SEVERITY_ICONS = {"high": "🔴", "medium": "🟠", "low": "🟢"}
 # --- header and notices ------------------------------------------------------------------
 
 def render_header() -> None:
-    st.title("📊 StatMind AI")
-    st.markdown(
-        "**AI-powered marketing analytics agent.** Upload your campaign data, see your KPIs and charts, "
-        "get data-based recommendations and ask questions in English or Russian. "
-        "All numbers are calculated by tested Python code — the AI only explains them."
+    style.apply_theme()
+    with st.container(key="hero"):  # styled as a pink banner in ui/style.py
+        st.html('<p class="hero-script">marketing analytics with a soft touch</p>')
+        st.title("📊 StatMind AI")
+        st.markdown(
+            "**AI-powered marketing analytics agent.** Upload your campaign data, see your KPIs and charts, "
+            "get data-based recommendations and ask questions in English or Russian. "
+            "All numbers are calculated by tested Python code — the AI only explains them."
+        )
+        st.html(
+            '<div class="hero-chips"><span>CSV &amp; XLSX</span><span>5 KPIs</span>'
+            '<span>Gemini agent</span><span>EN / RU</span><span>Verified numbers</span></div>'
+        )
+
+
+def render_footer() -> None:
+    st.html(
+        '<div class="statmind-footer"><div class="script">made with care by the StatMind team</div>'
+        "<small>Akim Lunara · Rustamova Radmila · Doshchanova Tomiris — CSS4007 Artificial Intelligence, "
+        "Narxoz University</small><div class=\"wordmark\">STATMIND</div></div>"
     )
+
+
+def _chart(fig) -> None:
+    """Show an analytics chart in the pink theme."""
+    st.plotly_chart(style.style_figure(fig), width="stretch")
 
 
 def render_welcome() -> None:
@@ -102,7 +122,7 @@ def render_kpi_cards(df: pd.DataFrame) -> None:
     kpis = integration.calculate_kpis(df)
     for row in KPI_CARDS:
         for column, metric in zip(st.columns(len(row)), row):
-            with column, st.container(border=True):
+            with column, st.container(border=True, key=f"kpi_{metric}"):
                 st.metric(
                     metric_label(metric),
                     format_metric(metric, kpis.get(metric), compact=True),
@@ -113,22 +133,19 @@ def render_kpi_cards(df: pd.DataFrame) -> None:
 def render_charts(df: pd.DataFrame) -> None:
     st.subheader("Spend and revenue over time")
     freq = st.radio("Granularity", list(FREQUENCIES), index=1, horizontal=True, key="freq_overview")
-    st.plotly_chart(integration.spend_revenue_over_time(df, freq=FREQUENCIES[freq]), width="stretch")
+    _chart(integration.spend_revenue_over_time(df, freq=FREQUENCIES[freq]))
 
     left, right = st.columns(2)
     with left:
         st.subheader("Compare groups")
         metric = st.selectbox("Metric", CHART_METRICS, format_func=metric_label, key="bar_metric")
         group = st.radio("Group by", list(GROUPS), horizontal=True, key="bar_group")
-        st.plotly_chart(integration.kpi_by_group_bar(df, metric, GROUPS[group]), width="stretch")
+        _chart(integration.kpi_by_group_bar(df, metric, GROUPS[group]))
     with right:
         st.subheader("KPI trend")
         trend_metric = st.selectbox("Metric", CHART_METRICS, format_func=metric_label, key="trend_metric")
         split = st.radio("Split by", ["None", *GROUPS], horizontal=True, key="trend_group")
-        st.plotly_chart(
-            integration.kpi_trend_line(df, trend_metric, freq="W", group_by=GROUPS.get(split)),
-            width="stretch",
-        )
+        _chart(integration.kpi_trend_line(df, trend_metric, freq="W", group_by=GROUPS.get(split)))
 
 
 def render_kpi_table(df: pd.DataFrame) -> None:
@@ -153,8 +170,8 @@ def render_recommendations(df: pd.DataFrame) -> None:
     if not items:
         st.success("No problems found for the selected data.")
         return
-    for item in items:
-        with st.container(border=True):
+    for number, item in enumerate(items):
+        with st.container(border=True, key=f"rec_{number}"):
             icon = SEVERITY_ICONS.get(item.get("severity"), "•")
             st.markdown(f"#### {icon} {item.get('title', '')}")
             st.markdown(item.get("message", ""))
@@ -207,7 +224,7 @@ def render_agent_response(response, df: pd.DataFrame) -> None:
             st.caption(f"The assistant asked for an unknown chart type: {chart.get('type')}")
             continue
         try:
-            st.plotly_chart(draw(df, **chart.get("args", {})), width="stretch")
+            _chart(draw(df, **chart.get("args", {})))
         except (TypeError, ValueError) as error:
             st.caption(f"This chart could not be drawn: {error}")
 

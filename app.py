@@ -17,7 +17,7 @@ from data.filters import filter_data
 from ui import components
 from ui.data_source import DEMO_NAME, LoadedData, load_demo, load_uploaded
 
-st.set_page_config(page_title="StatMind AI", page_icon="📊", layout="wide")
+st.set_page_config(page_title="StatMind AI", page_icon="🌸", layout="wide")
 
 
 @st.cache_data(show_spinner="Reading and checking your file…")
@@ -92,3 +92,4 @@ def main() -> None:
 
 
 main()
+components.render_footer()
