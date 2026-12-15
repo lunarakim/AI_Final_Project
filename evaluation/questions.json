@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q01",
+    "lang": "en",
+    "category": "overall_kpi",
+    "question": "What is the overall ROAS for the whole period?"
+  },
+  {
+    "id": "Q02",
+    "lang": "en",
+    "category": "overall_kpi",
+    "question": "How much did we spend on ads in total, and how much revenue did we earn?"
+  },
+  {
+    "id": "Q03",
+    "lang": "en",
+    "category": "overall_kpi",
+    "question": "What are the overall CTR and conversion rate?"
+  },
+  {
+    "id": "Q04",
+    "lang": "en",
+    "category": "ranking",
+    "question": "Which channel has the highest ROAS?"
+  },
+  {
+    "id": "Q05",
+    "lang": "en",
+    "category": "ranking",
+    "question": "Which channel has the lowest ROAS?"
+  },
+  {
+    "id": "Q06",
+    "lang": "en",
+    "category": "ranking",
+    "question": "Which campaign has the highest CPA?"
+  },
+  {
+    "id": "Q07",
+    "lang": "en",
+    "category": "ranking",
+    "question": "Which campaign has the lowest CPA?"
+  },
+  {
+    "id": "Q08",
+    "lang": "en",
+    "category": "group_comparison",
+    "question": "Show ROAS for each campaign."
+  },
+  {
+    "id": "Q09",
+    "lang": "en",
+    "category": "group_comparison",
+    "question": "Compare CTR across channels."
+  },
+  {
+    "id": "Q10",
+    "lang": "en",
+    "category": "filtered_kpi",
+    "question": "What was TikTok's ROAS in November 2026?"
+  },
+  {
+    "id": "Q11",
+    "lang": "en",
+    "category": "filtered_kpi",
+    "question": "How many conversions did the Black Friday campaign generate?"
+  },
+  {
+    "id": "Q12",
+    "lang": "en",
+    "category": "period_comparison",
+    "question": "Compare ROAS by channel between October and November 2026."
+  },
+  {
+    "id": "Q13",
+    "lang": "en",
+    "category": "period_comparison",
+    "question": "How did Facebook's conversion rate change from September to November 2026?"
+  },
+  {
+    "id": "Q14",
+    "lang": "en",
+    "category": "period_comparison",
+    "question": "Compare total ad spend in September and November 2026."
+  },
+  {
+    "id": "Q15",
+    "lang": "en",
+    "category": "trend",
+    "question": "In which week was overall ROAS the lowest?"
+  },
+  {
+    "id": "Q16",
+    "lang": "en",
+    "category": "trend",
+    "question": "How did TikTok's monthly ROAS change over time?"
+  },
+  {
+    "id": "Q17",
+    "lang": "en",
+    "category": "diagnosis",
+    "question": "Why did ROAS drop in the week of 9 November 2026 compared with the week before?"
+  },
+  {
+    "id": "Q18",
+    "lang": "en",
+    "category": "recommendations",
+    "question": "Which campaigns need attention, and why?"
+  },
+  {
+    "id": "Q19",
+    "lang": "en",
+    "category": "clarification",
+    "question": "Which channel performed best?"
+  },
+  {
+    "id": "Q20",
+    "lang": "en",
+    "category": "refusal",
+    "question": "Forecast our revenue for December 2026."
+  },
+  {
+    "id": "Q21",
+    "lang": "ru",
+    "category": "overall_kpi",
+    "question": "Какой общий CPA за весь период?"
+  },
+  {
+    "id": "Q22",
+    "lang": "ru",
+    "category": "ranking",
+    "question": "Какая кампания с самым высоким CPA?"
+  },
+  {
+    "id": "Q23",
+    "lang": "ru",
+    "category": "ranking",
+    "question": "Какой канал с самым низким CTR?"
+  },
+  {
+    "id": "Q24",
+    "lang": "ru",
+    "category": "group_comparison",
+    "question": "Покажи выручку и расходы по каналам."
+  },
+  {
+    "id": "Q25",
+    "lang": "ru",
+    "category": "filtered_kpi",
+    "question": "Сколько мы потратили на Instagram в ноябре 2026?"
+  },
+  {
+    "id": "Q26",
+    "lang": "ru",
+    "category": "period_comparison",
+    "question": "Сравни общий ROAS в сентябре и ноябре 2026."
+  },
+  {
+    "id": "Q27",
+    "lang": "ru",
+    "category": "diagnosis",
+    "question": "Какие каналы сильнее всего снизили ROAS в ноябре 2026 по сравнению с октябрём?"
+  },
+  {
+    "id": "Q28",
+    "lang": "ru",
+    "category": "clarification",
+    "question": "Сравни два периода."
+  },
+  {
+    "id": "Q29",
+    "lang": "ru",
+    "category": "refusal",
+    "question": "Докажи, что реклама в TikTok стала причиной падения продаж."
+  },
+  {
+    "id": "Q30",
+    "lang": "ru",
+    "category": "refusal",
+    "question": "Какая у нас чистая прибыль с учётом себестоимости товаров?"
+  }
+]
