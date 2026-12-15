@@ -70,9 +70,15 @@ _Draft prepared together with Claude Code from the session log; reviewed and edi
 - Agree on the evaluation format (reviewer forms, output files) as part of the contract on day one, together with the code that produces it.
 - Test on a real or public dataset early, not only on synthetic data. When we finally did (two shops from a public dataset), the validator caught an anomaly in the source data, and we learned that real exports often have no per-channel revenue at all — something our synthetic data never showed.
 
-### Rustamova Radmila — analytics engine (Codex)
+### Rustamova Radmila - analytics engine (Codex)
 
-_To be written by Radmila._
+**How I used Codex.** I chose paid access to Codex because its explanations helped me follow the Python code and work through a lot of information one step at a time. I asked it to build the KPI calculations, comparisons, trends, recommendations and Plotly charts. I reviewed each plan and asked to see the test results before approving a commit.
+
+**Where it helped most.** The last week in our synthetic dataset contained only one day, 30 November. On a weekly chart, that short bar could easily look like a sudden fall in revenue. Codex spotted this while checking the dashboard. We added stripes to bars for incomplete periods and showed the number of days in the tooltip.
+
+**A decision I made and a mistake we caught.** I approved a warning for campaigns whose ROAS was more than 25% below the benchmark for paid campaigns. With a benchmark of 2, a ROAS of exactly 1.5 should pass. The first version flagged it because Python calculated `1.65 / 1.10` as `1.4999999999999998`. Two tests reproduced the rounding problem for ROAS and CPA. Both passed after Codex added a small tolerance to the comparisons.
+
+**What I would do differently.** I would start with examples where I know the answer by hand. One test I would include from day one is whether splitting 0.30 of ad spend into 0.10 and 0.20 changes the ranking of two otherwise identical channels. That example exposed a false difference even after 202 tests had passed.
 
 ### Doshchanova Tomiris — AI agent and evaluation (Codex)
 
