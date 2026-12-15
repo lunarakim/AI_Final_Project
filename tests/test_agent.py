@@ -503,3 +503,97 @@ def test_relative_and_absolute_change_are_separate():
     score = metrics.score_response(reply, ref, baseline=True)
     assert all(score["numerical"].values())
     assert all(c["reference_match"] for c in score["claims"])
+
+
+@pytest.fixture
+def review_run(evaluation_inputs):
+    """A disposable paired run. No real reviewer data and no model calls."""
+    questions, refs = run._load_inputs(evaluation_inputs)
+    folder = evaluation_inputs / "cache" / ("f" * 20)
+    folder.mkdir(parents=True)
+    run._save(folder / "manifest.json", {"questions": questions})
+    run._save(folder / "references.json", refs)
+    records = []
+    for q in questions:
+        for system in ("agent", "baseline"):
+            text = "A </script><script>alert(1)</script>" if system == "agent" else "B"
+            records.append({"id": q["id"], "question": q["question"], "system": system,
+                            "response": {"answer": text, "status": "ok", "tool_calls": []}})
+    run._save(folder / "responses.json", records)
+    return folder
+
+
+def _test_exports(review):
+    key = run._read(review / "key.json")
+    for n in (1, 2):
+        mapping = key["mapping"][str(n)]
+        scores = {token: {"score": 2 * n - 1 if system == "agent" else 5, "note": f"note {n}"}
+                  for token, (_, system) in mapping.items()}
+        run._save(review / f"T5_R{n}_final.json", {"run": key["run"], "reviewer": n, "scores": scores})
+
+
+def test_blind_review_offline_roundtrip(review_run):
+    review = run._prepare_review(review_run)
+    key = run._read(review / "key.json")
+    assert set(key["mapping"]["1"]).isdisjoint(key["mapping"]["2"])
+    for n in (1, 2):
+        html = (review / f"T5_R{n}.html").read_text(encoding="utf-8")
+        assert html.count("</script>") == 1
+        payload, _ = json.JSONDecoder().raw_decode(html.partition("const data=")[2])
+        assert not {"mapping", "system", "tool_calls", "expected_tools"} & payload.keys()
+        first = []
+        for q in payload["questions"]:
+            assert len(q["slots"]) == 2
+            assert all(set(slot) == {"id", "answer"} for slot in q["slots"])
+            first.append(key["mapping"][str(n)][q["slots"][0]["id"]][1])
+        assert first.count("agent") == first.count("baseline") == 15
+    with pytest.raises(ValueError, match="уже существует"):
+        run._prepare_review(review_run)
+    assert run._read(review / "key.json") == key
+    _test_exports(review)
+    out = run._combine_review(review_run)
+    summary = run._read(out / "summary.json")
+    assert summary["agent"]["explanation_quality"] == 2
+    assert summary["baseline"]["explanation_quality"] == 5
+    assert len(summary["differences_at_least_two_points"]) == 30
+    assert run._read(out / "agent_review.json")["cases"][0]["notes"] == "R1 — note 1\nR2 — note 2"
+    assert not (review_run / "metrics.json").exists()
+
+
+@pytest.mark.parametrize("issue", ["wrong_reviewer", "wrong_run", "missing", "invalid", "swapped", "changed"])
+def test_reject_bad_blind_review(review_run, issue):
+    review = run._prepare_review(review_run)
+    _test_exports(review)
+    path = review / "T5_R2_final.json"
+    export = run._read(path)
+    scores = export["scores"]
+    token = next(iter(scores))
+    if issue == "wrong_reviewer":
+        export["reviewer"] = 1
+    elif issue == "wrong_run":
+        export["run"] = "other"
+    elif issue == "missing":
+        scores.pop(token)
+    elif issue == "invalid":
+        scores[token]["score"] = True
+    elif issue == "swapped":
+        key = run._read(review / "key.json")
+        mapping = key["mapping"]["2"]
+        a, b = list(mapping)[:2]
+        mapping[a], mapping[b] = mapping[b], mapping[a]
+        run._save(review / "key.json", key)
+    elif issue == "changed":
+        rows = run._read(review_run / "responses.json")
+        rows[0]["response"]["answer"] = "changed"
+        run._save(review_run / "responses.json", rows)
+    run._save(path, export)
+    with pytest.raises(ValueError):
+        run._combine_review(review_run)
+    assert not list(review.glob("summary_*"))
+
+
+def test_empty_review_inputs(review_run):
+    run._save(review_run / "responses.json", [])
+    with pytest.raises(ValueError, match="60"):
+        run._prepare_review(review_run)
+    assert not (review_run / "review").exists()

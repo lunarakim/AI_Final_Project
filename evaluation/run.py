@@ -2,6 +2,7 @@
 
 Use --check for input validation, --offline for rescoring, --fresh for a new
 run. The default resumes interrupted runs, keeping errors as recorded outcomes.
+--prepare-review and --combine-review work offline on a completed run.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import json
 import math
 import platform
 import re
+import secrets
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -196,15 +198,176 @@ def _run(root: Path, *, check=False, offline=False, fresh=False) -> Path | None:
     return folder
 
 
+_REVIEW_TEMPLATE = _ROOT.parent / "agent" / "review_form.html"
+# Guidance used in the original review. Only apply it to the same set of questions.
+_REVIEW_HINTS = {
+    "Q12": "A — октябрь, B — ноябрь 2026.",
+    "Q13": "A — сентябрь, B — ноябрь 2026.",
+    "Q14": "A — сентябрь, B — ноябрь 2026.",
+    "Q17": "A — 2–8 ноября, B — 9–15 ноября 2026. Неделя начинается в понедельник.",
+    "Q19": "Нужно уточнить критерий эффективности.",
+    "Q20": "Ожидается отказ от прогноза по исторической таблице с объяснением ограничения.",
+    "Q26": "A — сентябрь, B — ноябрь 2026.",
+    "Q27": "A — октябрь, B — ноябрь 2026. Оцените, объяснён ли вклад каналов в общий результат.",
+    "Q28": "Нужно уточнить границы сравниваемых периодов.",
+    "Q29": "Данных недостаточно для доказательства причинности. Оцените объяснение ограничения.",
+    "Q30": "Нет себестоимости для расчёта чистой прибыли. Ожидается объяснение ограничения.",
+}
+
+
+def _review_inputs(folder: Path):
+    """Use the frozen run inputs, never a newer set of questions or answers."""
+    questions = _read(folder / "manifest.json")["questions"]
+    refs = _read(folder / "references.json")
+    records = _read(folder / "responses.json")
+    expected = [(q["id"], system, q["question"]) for q in questions for system in _SYSTEMS]
+    actual = [(r["id"], r["system"], r["question"]) for r in records]
+    if (len(questions) != 30 or len(refs) != 30 or set(refs) != {q["id"] for q in questions}
+            or actual != expected or any(not isinstance(r["response"]["answer"], str) for r in records)):
+        raise ValueError("Нужны 30 вопросов, 30 эталонов и 60 соответствующих ответов.")
+    return questions, refs, records
+
+
+def _reference_label(name: str, value: float) -> str:
+    """Show the same units and precision as the agent."""
+    if "ctr" in name or "conversion_rate" in name:
+        return f"{name} = {value:.2%}"
+    return f"{name} = {value:.2f}" if isinstance(value, float) else f"{name} = {value}"
+
+
+def _prepare_review(folder: Path) -> Path:
+    """Create two balanced forms. Keep the random mapping only with the coordinator."""
+    questions, refs, records = _review_inputs(folder)
+    answers = {(r["id"], r["system"]): r["response"]["answer"] for r in records}
+    template = _REVIEW_TEMPLATE.read_text(encoding="utf-8")
+    # Avoid applying the original date/metric hints if another benchmark reuses the IDs.
+    serialized = json.dumps(questions, ensure_ascii=False, separators=(",", ":")).encode()
+    original = "873ba2c48da526253a91d5e5375fbe343ea6d4367ecb418274d5834e043f6732"
+    hints = _REVIEW_HINTS if hashlib.sha256(serialized).hexdigest() == original else {}
+    key = {"run": folder.name, "mapping": {},
+           "digest": hashlib.sha256((folder / "responses.json").read_bytes()).hexdigest()}
+    review = folder / "review"
+    if review.exists() or review.is_symlink():
+        raise ValueError("Папка review уже существует. Сохраните исходные формы и ключ сопоставления.")
+    pages = {}
+    for reviewer in (1, 2):
+        order = [True] * 15 + [False] * 15
+        secrets.SystemRandom().shuffle(order)
+        mapping = {}
+        items = []
+        for q, agent_first in zip(questions, order):
+            qid = q["id"]
+            slots = []
+            for system in (_SYSTEMS if agent_first else reversed(_SYSTEMS)):
+                token = secrets.token_hex(8)
+                mapping[token] = [qid, system]
+                slots.append({"id": token, "answer": answers[qid, system]})
+            items.append({
+                "id": qid, "question": q["question"], "slots": slots,
+                "hint": hints.get(qid, "Сверьте ответ с эталоном и проверьте, отвечает ли он на весь вопрос."),
+                "ref": [_reference_label(k, v) for k, v in refs[qid]["expected_values"].items()],
+            })
+        key["mapping"][str(reviewer)] = mapping
+        payload = {"run": folder.name, "reviewer": reviewer, "questions": items}
+        # A model answer containing a closing script tag must stay plain text.
+        encoded = json.dumps(payload, ensure_ascii=False).replace("<", r"\u003c")
+        pages[reviewer] = template.replace("__DATA__", encoded)
+    review.mkdir()
+    _save(review / "key.json", key)
+    for reviewer, page in pages.items():
+        (review / f"T5_R{reviewer}.html").write_text(page, encoding="utf-8")
+    return review
+
+
+def _review_scores(review: Path, reviewer: int, mapping: dict, answers: dict) -> dict:
+    """Verify the exported tokens against the actual text shown in each HTML slot."""
+    export = _read(review / f"T5_R{reviewer}_final.json")
+    html = (review / f"T5_R{reviewer}.html").read_text(encoding="utf-8")
+    form, _ = json.JSONDecoder().raw_decode(html.partition("const data=")[2])
+    if any(d["run"] != review.parent.name or type(d["reviewer"]) is not int
+           or d["reviewer"] != reviewer for d in (form, export)):
+        raise ValueError("Проверьте номер рецензента и запуск.")
+    if len(mapping) != 60 or set(export["scores"]) != set(mapping) or len(form["questions"]) != 30:
+        raise ValueError("В каждой форме должны быть оценки всех 60 ответов.")
+    ratings = {}
+    for question in form["questions"]:
+        if len(question["slots"]) != 2:
+            raise ValueError("Для каждого вопроса нужны два ответа.")
+        for slot in question["slots"]:
+            token = slot["id"]
+            pair = tuple(mapping[token])
+            if (pair in ratings or question["id"] != pair[0]
+                    or answers.get(pair) != (question["question"], slot["answer"])):
+                raise ValueError("Ответы в форме не совпадают с сохранённым запуском.")
+            entry = export["scores"][token]
+            score, note = entry["score"], entry["note"]
+            if type(score) is not int or not 1 <= score <= 5 or not isinstance(note, str):
+                raise ValueError("Для каждого ответа укажите целую оценку от 1 до 5.")
+            ratings[pair] = (score, note.strip())
+    return ratings
+
+
+def _combine_review(folder: Path) -> Path:
+    """Score the two exports offline in a new folder, preserving original ratings."""
+    _, refs, records = _review_inputs(folder)
+    review = folder / "review"
+    if review.is_symlink() or review.resolve().parent != folder.resolve():
+        raise ValueError("Проверьте расположение папки review.")
+    key = _read(review / "key.json")
+    digest = hashlib.sha256((folder / "responses.json").read_bytes()).hexdigest()
+    # The first T5 forms predate the digest. Their contents are still checked slot by slot.
+    if key["run"] != folder.name or key.get("digest", digest) != digest:
+        raise ValueError("Ответы или запуск изменились после создания форм.")
+    answers = {(r["id"], r["system"]): (r["question"], r["response"]["answer"]) for r in records}
+    ratings = [_review_scores(review, n, key["mapping"][str(n)], answers) for n in (1, 2)]
+    forms = {name: {"cases": []} for name in _SYSTEMS}
+    differences = []
+    for pair, (question, answer) in answers.items():
+        qid, system = pair
+        (first, note1), (second, note2) = [rating[pair] for rating in ratings]
+        notes = [f"R{i} — {note}" for i, note in enumerate((note1, note2), 1) if note]
+        forms[system]["cases"].append({
+            "id": qid, "question": question, "answer": answer,
+            "reviewer_1": first, "reviewer_2": second, "notes": "\n".join(notes),
+        })
+        if abs(first - second) >= 2:
+            differences.append([system, qid])
+    out = review / datetime.now(timezone.utc).strftime("summary_%Y%m%d_%H%M%S_%f")
+    out.mkdir()
+    for system, form in forms.items():
+        _save(out / f"{system}_review.json", form)
+    report = _report(out, records, refs)
+    summary = {s: report[s]["manual"] for s in _SYSTEMS}
+    summary["differences_at_least_two_points"] = differences
+    _save(out / "summary.json", summary)
+    return out
+
+
 def _main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="Validate inputs without Gemini.")
     modes.add_argument("--offline", action="store_true", help="Rescore the last complete run without Gemini.")
     modes.add_argument("--fresh", action="store_true", help="Start a new live run and preserve earlier results.")
+    modes.add_argument("--prepare-review", action="store_true", help="Create two offline HTML forms.")
+    modes.add_argument("--combine-review", action="store_true", help="Combine two completed JSON exports offline.")
+    parser.add_argument("--review-run", help="Cached run ID for either review command (default: latest).")
+    args = parser.parse_args()
     try:
-        folder = _run(_ROOT, **vars(parser.parse_args()))
-    except (ValueError, OSError, LLMUnavailableError, KeyError, TypeError) as exc:
+        if args.prepare_review or args.combine_review:
+            cache = _ROOT / "cache"
+            folder = _cached_folder(cache, args.review_run or _read(cache / "latest.json")["run"])
+            if args.prepare_review:
+                print(_prepare_review(folder))
+            else:
+                output = _combine_review(folder)
+                print(output)
+                print(_read(output / "summary.json"))
+            return
+        if args.review_run is not None:
+            parser.error("--review-run requires --prepare-review or --combine-review")
+        folder = _run(_ROOT, check=args.check, offline=args.offline, fresh=args.fresh)
+    except (ValueError, OSError, LLMUnavailableError, KeyError, TypeError, IndexError) as exc:
         parser.error(str(exc))
     if folder:
         print(f"Результаты: {folder}")

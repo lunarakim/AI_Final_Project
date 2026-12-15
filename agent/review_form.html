@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>StatMind · Независимая оценка</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:24px;background:#f1f5f6;color:#173346;font:16px/1.5 system-ui}
+h1{font-size:26px;margin:0}
+h2{font-size:21px;margin:8px 0}
+h3{margin:0;color:#086960}
+header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+section,article,details{background:white;border:1px solid #c9dbde;border-radius:14px;padding:18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+button,select,.file{font:inherit;color:#045852;border:1px solid #98bab8;background:white;border-radius:9px;padding:8px 13px;cursor:pointer}
+button:hover,.file:hover{background:#e0f4ef}
+.primary{background:#086960;color:white}
+.primary:hover{background:#05524a}
+button:disabled{opacity:.4;cursor:default}
+progress{width:100%;accent-color:#087e70}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+article{display:flex;flex-direction:column;min-width:0;margin-top:0}
+.answer{flex:1}
+textarea{font:inherit;display:block;width:100%;border:1px solid #9bb5b6;padding:9px;border-radius:8px;resize:vertical}
+input:checked+span{background:#086960;color:white}
+input:focus-visible+span{outline:3px solid #dd9235}
+input[type=radio]{position:absolute;opacity:0}
+span.grade{display:block;border:1px solid #9bb5b6;text-align:center;border-radius:8px;padding:9px 16px;cursor:pointer}
+small{color:#4e6477}
+.tag{font-weight:bold;color:#086960}
+.ref{display:flex;flex-wrap:wrap;gap:6px}
+.ref span{padding:4px 8px;background:#eef4f6;border-radius:5px;overflow-wrap:anywhere}
+#msg{font-weight:bold;color:#91451c}
+fieldset{border:0;padding:0;margin:8px 0 14px}
+legend{margin-bottom:6px}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}
+body{padding:12px}
+span.grade{padding:8px 12px}
+}
+
+</style>
+<header><div><small>STATMIND AI · T5 · СИНТЕТИЧЕСКИЕ ДАННЫЕ</small><h1 id="title"></h1></div><div class="row"><button id="load">Открыть черновик</button><input hidden id="file" type="file" accept=".json"><button id="draft">Скачать черновик</button></div></header>
+<details open><summary>Как оценивать</summary>
+<p>Оцените каждый ответ отдельно. Сверьте с вопросом и эталоном. Учтите правильность, полноту, ясность и обоснованность. Эталон покрывает часть фактов. Для уточнения и отказа важна полезность объяснения. Не обсуждайте оценки до сдачи.</p>
+<b>5</b> — точный, полный и понятный ответ без домыслов. <b>4</b> — верный ответ с небольшим недочётом. <b>3</b> — полезен частично, упущена важная деталь. <b>2</b> — серьёзная ошибка или неверный период. <b>1</b> — непригодный ответ, выдуманный вывод или ответ мимо вопроса.
+<p>Один целый балл за каждый ответ. Для спорного места оставьте короткую заметку. Порядок ответов A и B меняется. Периоды A и B в тексте обозначают даты сравнения. Перед закрытием страницы скачайте черновик. Локальное автосохранение зависит от браузера.</p></details>
+<div class="row"><label>Вопрос <select id="jump"></select></label><button id="todo">К пропущенному</button><b id="count"></b></div><progress id="bar" max="60" value="0"></progress>
+<section><div class="tag" id="qid"></div><h2 id="question"></h2><p id="hint"></p><div id="ref" class="ref"></div></section>
+<div class="grid" id="cards"></div>
+<footer><div class="row"><button id="prev">← Назад</button><button id="next">Далее →</button></div><button class="primary" id="finish">Скачать итоговые оценки</button></footer>
+<p role="status" id="msg"></p><small>Форма работает без сети. Отправьте координатору только итоговый файл JSON. Не вводите ключи или личные данные.</small>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), letters=['A','B'], storageKey='statmind-'+data.run+'-'+data.reviewer+'-'+data.questions[0].slots[0].id;
+let index=0, scores={};
+for(const q of data.questions) for(const slot of q.slots) scores[slot.id]={score:null,note:''};
+function validate(payload,complete=false){
+ if(payload.run!==data.run||payload.reviewer!==data.reviewer||Object.keys(payload.scores).length!==60) throw Error();
+ const clean={};
+ for(const key of Object.keys(scores)){
+  const v=payload.scores[key];
+  if(!v||typeof v.note!=='string'||v.note.length>2000||!((!complete&&v.score===null)||(Number.isInteger(v.score)&&v.score>=1&&v.score<=5)))throw Error();
+  clean[key]={score:v.score,note:v.note};
+ }
+ return clean;
+}
+function pack(){return {run:data.run,reviewer:data.reviewer,scores}}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(pack()))}catch{el('msg').textContent='Автосохранение недоступно. Скачайте черновик перед закрытием.'}}
+function update(){
+ const n=Object.values(scores).filter(x=>x.score!==null).length;
+ el('count').textContent='Оценено '+n+' из 60';el('bar').value=n;el('finish').disabled=n!==60;
+ data.questions.forEach((q,i)=>el('jump').options[i].textContent=q.id+' · '+q.slots.filter(s=>scores[s.id].score!==null).length+'/2');
+}
+function render(){
+ const q=data.questions[index];el('jump').value=String(index);el('qid').textContent=q.id+' / 30';el('question').textContent=q.question;
+ el('hint').textContent=q.hint;el('ref').replaceChildren();
+ for(const val of q.ref){const span=document.createElement('span');span.textContent=val;el('ref').append(span)}
+ el('cards').replaceChildren();
+ q.slots.forEach((slot,i)=>{
+  const card=document.createElement('article'), v=scores[slot.id];
+  card.innerHTML='<h3>Ответ '+letters[i]+'</h3><p class="answer"></p><fieldset><legend>Общая оценка</legend><div class="row"></div></fieldset><label>Комментарий<textarea rows="2" maxlength="2000" placeholder="Что повлияло на балл?"></textarea></label>';
+  card.querySelector('.answer').textContent=slot.answer;
+  for(let n=1;n<=5;n++){
+   const l=document.createElement('label'); l.innerHTML='<input type="radio" name="'+slot.id+'" value="'+n+'"><span class="grade">'+n+'</span>';
+   const input=l.querySelector('input');input.checked=v.score===n;
+   input.onchange=()=>{v.score=n;update();save()};card.querySelector('.row').append(l)
+  }
+  const note=card.querySelector('textarea');note.value=v.note;note.oninput=()=>{v.note=note.value;save()};el('cards').append(card)
+ });
+ el('prev').disabled=index===0;el('next').disabled=index===29;update();
+}
+function go(n){if(n>=0&&n<30){index=n;el('msg').textContent='';render();el('jump').scrollIntoView({block:'start'})}}
+function download(done){
+ const payload=pack();validate(payload,done);
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='T5_R'+data.reviewer+(done?'_final':'_draft')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ el('msg').textContent='Проверьте папку загрузок — '+a.download
+}
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const v=validate(JSON.parse(await f.text()));if(confirm('Заменить текущие оценки из выбранного файла?')){scores=v;go(0);save()}}
+ catch{el('msg').textContent='Не удалось загрузить файл. Проверьте номер рецензента и запуск.'}
+ e.target.value='';
+};
+el('draft').onclick=()=>download(false);el('finish').onclick=()=>download(true);
+el('jump').onchange=e=>go(Number(e.target.value));el('prev').onclick=()=>go(index-1);el('next').onclick=()=>go(index+1);
+el('todo').onclick=()=>{const i=data.questions.findIndex(q=>q.slots.some(s=>!scores[s.id].score));if(i>=0)go(i);else el('msg').textContent='Все ответы оценены. Скачайте итоговый файл.'};
+el('title').textContent='Рецензент '+data.reviewer+' · Оценка объяснений';
+data.questions.forEach((q,i)=>el('jump').add(new Option(q.id,String(i))));
+try{const saved=localStorage.getItem(storageKey);if(saved)scores=validate(JSON.parse(saved))}catch{}
+render();
+</script></html>
