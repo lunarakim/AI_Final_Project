@@ -114,7 +114,8 @@ def app() -> AppTest:
 def test_app_starts_with_demo_data(app):
     assert not app.exception, app.exception
     assert app.title[0].value == "📊 StatMind AI"
-    assert len(app.tabs) == 4
+    assert [tab.label for tab in app.tabs] == ["📈 Overview", "🔀 Compare periods", "🤖 AI Marketing Assistant",
+                                           "💡 Recommendations", "🗂️ Data"]
     assert any("synthetic demo data" in info.value for info in app.info)
     labels = [metric.label for metric in app.metric]
     assert {"Ad spend", "Revenue", "ROAS", "CTR"} <= set(labels)
@@ -210,7 +211,7 @@ def test_real_agent_without_api_key_gives_friendly_error(monkeypatch, tmp_path, 
 
 def test_app_upload_mode_shows_welcome():
     at = AppTest.from_file(APP_PATH, default_timeout=60).run()
-    at.sidebar.radio[0].set_value("Upload my file").run()
+    at.sidebar.radio(key="data_source").set_value("upload").run()
     assert not at.exception
     assert any("upload a CSV" in info.value for info in at.info)
 

@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+from ui.i18n import lang
+
 METRIC_LABELS = {
     "impressions": "Impressions",
     "clicks": "Clicks",
@@ -29,6 +31,26 @@ METRIC_HELP = {
     "roas": "Return on ad spend = revenue / ad spend",
 }
 
+METRIC_LABELS_RU = {
+    "impressions": "Показы",
+    "clicks": "Клики",
+    "ad_spend": "Расходы",
+    "conversions": "Конверсии",
+    "revenue": "Выручка",
+    "ctr": "CTR",
+    "cpc": "CPC",
+    "conversion_rate": "Конверсия",
+    "cpa": "CPA",
+    "roas": "ROAS",
+}
+
+METRIC_HELP_RU = {
+    "ctr": "CTR = клики / показы",
+    "cpc": "Цена клика = расходы / клики",
+    "conversion_rate": "Конверсия = конверсии / клики",
+    "cpa": "Цена конверсии = расходы / конверсии",
+    "roas": "ROAS = выручка / расходы",
+}
 _PERCENT = {"ctr", "conversion_rate"}
 _MONEY = {"ad_spend", "revenue", "cpc", "cpa"}
 _RATIO = {"roas"}
@@ -60,4 +82,11 @@ def format_metric(metric: str, value, compact: bool = False) -> str:
 
 
 def metric_label(metric: str) -> str:
-    return METRIC_LABELS.get(metric, metric.replace("_", " ").capitalize())
+    """Metric name in the current interface language (ui/i18n.py)."""
+    labels = METRIC_LABELS_RU if lang() == "ru" else METRIC_LABELS
+    return labels.get(metric, metric.replace("_", " ").capitalize())
+
+
+def metric_help(metric: str) -> str | None:
+    """Formula of a KPI in the current language, or None for plain totals."""
+    return (METRIC_HELP_RU if lang() == "ru" else METRIC_HELP).get(metric)
