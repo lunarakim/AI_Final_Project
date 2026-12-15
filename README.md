@@ -13,14 +13,19 @@ Small e-commerce businesses run campaigns across several marketing channels but 
 ## What the product does
 
 - Upload a campaign file (CSV or XLSX) or use the built-in synthetic demo dataset, and get automatic schema and data-quality checks with plain-language error messages.
-- Filter the data by period, channel and campaign in the sidebar.
-- See KPI cards, charts (spend and revenue over time, KPI by channel or campaign, KPI trends) and a KPI table.
+- Interface in English or Russian (switch at the top of the sidebar).
+- Filter the data by period (all data, last 7 or 30 days, last month, custom dates), channel and campaign.
+- See KPI cards with the change versus the previous period of the same length, charts (spend and revenue
+  over time, KPI by channel or campaign, KPI trends) and a KPI table.
+- Compare two periods: headline KPIs, the change by channel or campaign, and how much each group moved
+  total ROAS (contribution = spend share × ROAS in B − the same in A).
 - Get rule-based recommendations with the numbers behind each one.
 - Ask the AI Marketing Assistant questions such as:
   - "Which channel has the highest ROAS?"
   - "Why did ROAS drop in the week of 9 November?"
   - "Which campaign has the highest CPA?"
 - Every answer shows the tools the agent used and their raw results ("Tools used" panel).
+  The conversation can be cleared or downloaded as a Markdown file.
 - Supported metrics: CTR, CPC, conversion rate, CPA and ROAS.
 - Compare performance across channels, campaigns and time periods, and analyse trends.
 - Ambiguous request: the agent asks a clarifying question.

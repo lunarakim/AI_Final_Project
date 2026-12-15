@@ -155,6 +155,16 @@ h1, h2, h3 { color: var(--plum); font-weight: 800; letter-spacing: .01em; }
   background: rgba(255,255,255,.88); border-radius: 20px; padding: .5rem .4rem; border: 1px solid #F6CFDD;
 }
 
+/* Narrow screens: KPI labels wrap instead of being cut, KPI rows become 2 x 2 */
+[data-testid="stMetricLabel"] p, [data-testid="stMetricLabel"] div { white-space: normal !important; overflow: visible; text-overflow: clip; }
+@media (max-width: 1100px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-kpi_"]) { flex-wrap: wrap; }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-kpi_"]) > [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - 1rem) !important; min-width: calc(50% - 1rem) !important;
+  }
+  .st-key-hero h1 { font-size: 2.2rem; }
+}
+
 /* Footer wordmark */
 .statmind-footer {
   margin-top: 3rem; padding: 1.6rem 2rem 0; border-radius: 28px 28px 0 0; overflow: hidden;
