@@ -36,8 +36,8 @@ def _tool(name: str, description: str, fields: dict, required: tuple = ()) -> di
 
 
 TOOL_SCHEMAS: list[dict] = [
-    _tool("describe_dataset", "Inspect dates, campaigns, channels, row count and totals.", {}),
-    _tool("calculate_kpis", "Get totals and overall KPIs. CTR and conversion rate are fractions.", {}),
+    _tool("describe_dataset", "Inspect date coverage, campaign and channel names and row count.", {}),
+    _tool("calculate_kpis", "Get counts, spend, revenue and KPIs for the selected filters. Rates are fractions.", {}),
     _tool("kpis_by", "Compare totals and KPIs across one or more grouping fields.", {
         "group_by": {"anyOf": [_GROUP, {"type": "array", "items": _GROUP, "minItems": 1}]},
     }, ("group_by",)),
