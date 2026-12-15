@@ -99,3 +99,43 @@ def test_invalid_contribution_options(sample_df):
         roas_change_contribution(sample_df, A, B, None)
     with pytest.raises(ValueError, match="period_a"):
         roas_change_contribution(sample_df, A[::-1], B)
+
+
+def test_week_and_month_crossing_new_year(sample_df):
+    df = sample_df.iloc[:3].copy()
+    df["date"] = pd.to_datetime(["2025-12-31", "2026-01-04", "2026-01-05"])
+    df["revenue"] = [5.0, 7.0, 11.0]
+    weekly = kpi_trend(df, "revenue", "W")
+    assert list(weekly.period) == list(pd.to_datetime(["2025-12-29", "2026-01-05"]))
+    assert list(weekly.revenue) == [12, 11]
+    assert list(kpi_trend(df, "revenue", "M").revenue) == [5, 18]
+
+
+@pytest.mark.parametrize("group_by", ["campaign", "channel"])
+def test_roas_contributions_reverse_sign_and_cancel(sample_df, group_by):
+    forward = roas_change_contribution(sample_df, A, B, group_by).set_index(group_by)
+    backward = roas_change_contribution(sample_df, B, A, group_by).set_index(group_by)
+    for key in forward.index:
+        assert forward.at[key, "contribution"] == pytest.approx(-backward.at[key, "contribution"])
+    same = roas_change_contribution(sample_df, A, A, group_by)
+    assert (same.contribution == 0).all()
+
+
+def test_contribution_with_decimal_amounts_across_channels(sample_df):
+    df = sample_df.iloc[:3].copy()
+    df["date"] = pd.to_datetime([A[0], A[1], B[0]])
+    df["channel"] = ["A", "B", "B"]
+    df["ad_spend"] = [0.10, 0.20, 0.30]
+    df["revenue"] = [0.0, 0.30, 0.30]
+    # Both periods have spend and revenue of 0.30. All revenue belongs to B.
+    result = roas_change_contribution(df, A, B)
+    assert (result.contribution == 0).all()
+
+
+def test_contribution_requires_finite_total_across_groups(sample_df):
+    df = sample_df.iloc[:3].copy()
+    df["date"] = pd.to_datetime([A[0], A[1], B[0]])
+    df["channel"] = ["A", "B", "B"]
+    df["ad_spend"] = [1e308, 1e308, 1.0]
+    with pytest.raises(ValueError, match="range"):
+        roas_change_contribution(df, A, B)

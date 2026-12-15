@@ -116,3 +116,50 @@ def test_bad_periods(sample_df, bad):
 def test_bad_comparison_group(sample_df):
     with pytest.raises(ValueError, match="group_by"):
         compare_periods(sample_df, A, B, "region")
+
+
+def test_same_money_split_across_rows_means_no_change(sample_df):
+    df = sample_df.iloc[:3].copy()
+    df["date"] = pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-12"])
+    df["channel"] = ["A", "A", "B"]
+    df["ad_spend"] = [0.10, 0.20, 0.30]
+    df["revenue"] = [1.0, 2.0, 3.0]
+    df["conversions"] = [1, 1, 2]
+    change = compare_periods(df, A, B).iloc[0]
+    for metric in ("ad_spend", "cpa", "roas"):
+        assert change[f"{metric}_change"] == 0
+        assert change[f"{metric}_change_pct"] == 0
+    # Both ROAS values are 10. Ties keep the alphabetical group order.
+    assert list(rank_by_metric(df, "channel", "roas").channel) == ["A", "B"]
+
+
+def test_equal_and_overlapping_inclusive_periods(sample_df):
+    same = compare_periods(sample_df, list(A), A, "channel")
+    assert (same.revenue_change == 0).all()
+    assert same.loc[same.channel == "Instagram", "cpa_change_pct"].isna().all()
+    overlap = compare_periods(sample_df, A, ("2026-01-06", "2026-01-12")).iloc[0]
+    assert overlap.revenue_a == 1000
+    assert overlap.revenue_b == 480 + 500
+    assert overlap.revenue_change == -20
+
+
+def test_iso_week_is_not_an_explicit_day(sample_df):
+    with pytest.raises(ValueError, match="period_a"):
+        compare_periods(sample_df, ("2026-W02", "2026-01-06"), B)
+
+
+def test_decrease_after_large_totals_stays_negative(sample_df):
+    df = sample_df.iloc[:5].copy()
+    df["date"] = pd.to_datetime([A[0]] * 3 + [B[0]] * 2)
+    df["impressions"] = 2**62
+    row = compare_periods(df, A, B)
+    assert row.impressions_change.iloc[0] == -(2**62)
+    assert row.impressions_change_pct.iloc[0] == pytest.approx(-1 / 3)
+
+
+def test_unrepresentable_percentage_is_not_infinity(sample_df):
+    df = sample_df.iloc[:2].copy()
+    df["date"] = pd.to_datetime([A[0], B[0]])
+    df["ad_spend"] = [1e-250, 1e250]
+    with pytest.raises(ValueError, match="range"):
+        compare_periods(df, A, B)

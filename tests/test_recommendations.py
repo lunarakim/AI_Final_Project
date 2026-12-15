@@ -92,3 +92,16 @@ def test_decimal_rounding_at_thresholds(sample_df, spend, revenue_a, revenue_b):
     # Same exact 25% boundaries as above, but in decimal currency amounts.
     df = _campaigns(sample_df, [("A", spend, 4, revenue_a), ("B", spend, 6, revenue_b)])
     assert generate_recommendations(df) == []
+
+
+def test_campaign_thresholds_apply_after_merging_channels(sample_df):
+    # One row alone looks inefficient, but the campaign total has ROAS 2 and CPA 10.
+    df = _campaigns(sample_df, [
+        ("Combined", 40.0, 0, 0.0), ("Combined", 60.0, 10, 200.0),
+        ("Other", 100.0, 10, 200.0),
+    ])
+    df["channel"] = ["Social", "Search", "Search"]
+    assert generate_recommendations(df) == []
+    single = generate_recommendations(df[df.channel == "Social"])
+    assert {item["evidence"]["campaign"] for item in single} == {"Combined"}
+    assert all(item["severity"] == "high" for item in single)

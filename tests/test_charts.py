@@ -149,3 +149,24 @@ def test_figures_serialize_without_mutating_input(sample_df):
 def test_invalid_arguments_even_for_empty_input(empty_df, draw, args, field):
     with pytest.raises(ValueError, match=field):
         draw(empty_df, *args)
+
+
+def test_leap_month_counts_unique_observed_days(sample_df):
+    dates = pd.date_range("2024-02-01", "2024-03-01")
+    df = sample_df.iloc[[0] * len(dates)].copy().reset_index(drop=True)
+    df["date"] = dates
+    duplicate_day = df.iloc[[0]].assign(channel="Other")
+    df = pd.concat([df, duplicate_day], ignore_index=True)
+    fig = spend_revenue_over_time(df, "M")
+    assert list(fig.data[0].customdata) == [29, 1]
+    assert list(fig.data[0].marker.pattern.shape) == ["", "/"]
+    assert list(fig.data[0].y) == [30 * df.ad_spend.iloc[0], df.ad_spend.iloc[0]]
+
+
+def test_undefined_cpa_and_zero_conversion_rate_are_distinct(sample_df):
+    df = sample_df[sample_df.channel == "Instagram"]
+    conversion = kpi_by_group_bar(df, "conversion_rate")
+    assert list(conversion.data[0].text) == ["0.00%"]
+    cpa = kpi_by_group_bar(df, "cpa")
+    assert cpa.layout.annotations[0].text == "N/A"
+    assert list(cpa.data[0].x) == [None]

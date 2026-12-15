@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import csv
 import json
+from decimal import Decimal
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -108,3 +111,63 @@ def test_missing_revenue(sample_df, missing_column):
         calculate_kpis(sample_df)
     with pytest.raises(ValueError, match="revenue"):
         kpis_by(sample_df, "channel")
+
+
+def test_demo_against_independent_csv_totals():
+    """The reference uses original CSV strings and standard-library arithmetic."""
+    path = Path(__file__).resolve().parents[1] / "data" / "demo_marketing_data.csv"
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+
+    def reference(records):
+        impressions = sum(int(r["impressions"]) for r in records)
+        clicks = sum(int(r["clicks"]) for r in records)
+        conversions = sum(int(r["conversions"]) for r in records)
+        spend = sum(Decimal(r["ad_spend"]) for r in records)
+        revenue = sum(Decimal(r["revenue"]) for r in records)
+        return {
+            "impressions": impressions, "clicks": clicks, "ad_spend": float(spend),
+            "conversions": conversions, "revenue": float(revenue),
+            "ctr": clicks / impressions, "cpc": float(spend / clicks),
+            "conversion_rate": conversions / clicks, "cpa": float(spend / conversions),
+            "roas": float(revenue / spend),
+        }
+
+    df = pd.read_csv(path, parse_dates=["date"])
+    assert calculate_kpis(df) == pytest.approx(reference(rows), rel=1e-12)
+    for key in ("channel", "campaign"):
+        grouped = kpis_by(df, key).set_index(key)
+        assert set(grouped.index) == {row[key] for row in rows}
+        for group in grouped.index:
+            expected = reference([row for row in rows if row[key] == group])
+            assert grouped.loc[group].to_dict() == pytest.approx(expected, rel=1e-12)
+
+
+def test_counts_do_not_wrap_at_signed_int64_limit(sample_df):
+    df = sample_df.iloc[:3].copy()
+    df["impressions"] = 2**62
+    df["channel"] = "Single"
+    expected = 3 * 2**62
+    assert calculate_kpis(df)["impressions"] == expected
+    row = kpis_by(df, "channel").iloc[0]
+    assert row.impressions == expected
+    assert row.ctr == pytest.approx(int(df.clicks.sum()) / expected, abs=0)
+    assert df.impressions.dtype == "int64"
+
+
+@pytest.mark.parametrize("amount", [float("inf"), 1e308, 1e-312])
+@pytest.mark.parametrize("grouped", [False, True])
+def test_invalid_or_overflowing_numbers_never_reach_json(sample_df, amount, grouped):
+    df = sample_df.assign(ad_spend=amount, channel="Single")
+    with pytest.raises(ValueError, match="finite|range"):
+        if grouped:
+            kpis_by(df, "channel")
+        else:
+            calculate_kpis(df)
+
+
+def test_fractional_costs_are_not_rounded_to_cents(sample_df):
+    df = sample_df.iloc[:2].assign(ad_spend=[0.0015, 0.0003], revenue=[0.002, 0.003])
+    total = calculate_kpis(df)
+    assert total["ad_spend"] == pytest.approx(0.0018)
+    assert total["roas"] == pytest.approx(0.005 / 0.0018)

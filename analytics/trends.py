@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from math import isfinite
+
 import pandas as pd
 
 from .compare import _Period, _check_group, _check_metric, compare_periods
-from .kpi import kpis_by
+from .kpi import _decimal_amounts, kpis_by
 
 _BUCKETS = {"D": "date", "W": "week", "M": "month"}
 
@@ -48,10 +50,14 @@ def roas_change_contribution(
     for side in ("a", "b"):
         spend = comparison[f"ad_spend_{side}"].fillna(0.0)
         revenue = comparison[f"revenue_{side}"].fillna(0.0)
-        total = spend.sum()
+        total = float(_decimal_amounts(spend).sum())
+        if not isfinite(total):
+            raise ValueError("Total spend is out of range. Check ad spend in both periods.")
         result[f"ad_spend_{side}"] = spend
         result[f"spend_share_{side}"] = spend / total if total else float("nan")
         weighted[side] = revenue / total if total else float("nan")
+        if total and weighted[side].eq(float("inf")).any():
+            raise ValueError("ROAS contribution is out of range. Check revenue and spend.")
 
     result["contribution"] = weighted["b"] - weighted["a"]
     columns = [

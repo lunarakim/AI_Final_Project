@@ -6,7 +6,7 @@ from datetime import date, datetime
 
 import pandas as pd
 
-from data.schema import ALL_METRICS, GROUP_BY_OPTIONS
+from data.schema import ALL_METRICS, GROUP_BY_OPTIONS, INTEGER_COLUMNS
 
 from .kpi import calculate_kpis, kpis_by
 
@@ -44,7 +44,10 @@ def rank_by_metric(
 
 def _parse_day(value: date | str) -> date:
     if isinstance(value, str):
-        return date.fromisoformat(value)
+        day = date.fromisoformat(value)
+        if day.isoformat() != value:
+            raise ValueError("Use YYYY-MM-DD.")
+        return day
     if isinstance(value, datetime) and pd.notna(value):
         return value.date()
     if type(value) is date:
@@ -86,11 +89,20 @@ def compare_periods(
     a, b = a.align(b, join="outer", axis=0)
     columns = {}
     for metric in ALL_METRICS:
-        before = pd.to_numeric(a[metric])
-        after = pd.to_numeric(b[metric])
-        change = after - before
+        if metric in INTEGER_COLUMNS:
+            # A large count can be stored as unsigned. Subtract as Python integers
+            # so a decrease cannot wrap around to a huge positive number.
+            before, after = a[metric], b[metric]
+            change = (after.astype(object) - before.astype(object)).infer_objects()
+        else:
+            before, after = pd.to_numeric(a[metric]), pd.to_numeric(b[metric])
+            change = after - before
+        denominator = before.astype(float)
+        relative = change.astype(float) / denominator.where(denominator != 0)
+        if relative.isin([float("inf"), float("-inf")]).any():
+            raise ValueError(f"Relative change in '{metric}' is out of range. Check the values.")
         columns[f"{metric}_a"] = before
         columns[f"{metric}_b"] = after
         columns[f"{metric}_change"] = change
-        columns[f"{metric}_change_pct"] = change / before.where(before != 0)
+        columns[f"{metric}_change_pct"] = relative
     return pd.DataFrame(columns).reset_index()
