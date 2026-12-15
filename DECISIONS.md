@@ -38,3 +38,23 @@ Format: date — decision — reason — who decided.
     figshare, CC BY 4.0): real, anonymised daily data for 93 shops. Sales are not attributed to channels, so
     `data/public_conjura.py` makes one combined "All paid channels" row per day and the README explains that ROAS
     there is a blended ratio. Two shops are kept in `data/public/`; the 36.7 MB original is not committed. — Lunara.
+## Mistakes made by AI coding agents and how we caught them
+
+Real cases from the sessions in `agent-logs/` and the individual sections of `REFLECTION.md`. In every case the
+mistake was caught by a check, not by trusting the agent's own summary.
+
+| # | Agent mistake | How it was caught | Fix |
+|---|---|---|---|
+| 1 | The validator stopped after number errors and skipped the logic checks (clicks ≤ impressions, conversions ≤ clicks). | Checking the validator with rows that mix bad numbers and broken logic (L1). | All checks run and report together; `test_logic_errors_reported_even_if_other_rows_have_bad_numbers`. |
+| 2 | After integration, a UI test would have called the real Gemini API as soon as a key was present in `.env`. | Reviewing the UI tests while replacing the stubs during L4 integration; no test failed. | The agent is replaced by a fake in all UI tests. |
+| 3 | `.env.example` named a different model from the one Tomiris tested, so copying it would have overridden her default. | Comparing `.env.example` with `agent/llm_client.py` (L4). | Example updated to `gemini-3.1-flash-lite` (decision 11). |
+| 4 | `jsonschema` was imported by `agent/tools.py` but missing from `requirements.txt`; it only worked because another package installed it. | Checking every import against `requirements.txt` (L5). | Added explicitly (decision 14). |
+| 5 | Two of Lunara's reference answers were wrong (Q15 expected a different tool; Q27 expected a channel whose ROAS went up). | Scoring real agent answers against the references and reading every mismatch. | References fixed, agent unchanged. |
+| 6 | The first synthetic dataset did not show the planted TikTok trend because random noise was too large. | Tests that check the planted patterns in `data/DATASET.md` (L2). | Budgets scaled so the pattern is stable; generator stays reproducible (seed 42). |
+| 7 | After switching between English and Russian, radio buttons lost their selected option. | Clicking through the running app in a browser; tests had passed. | One helper keeps choices per language; a test switches the language and back. |
+| 8 | Theme CSS used selectors that did not exist in Streamlit 1.68, so the styles silently did nothing. | Visual check in the browser and inspection of the page structure. | Selectors replaced; style tests added. |
+| 9 | A ROAS warning fired for exactly 1.5 because `1.65 / 1.10 = 1.4999999999999998` (Radmila). | Tests with values on the boundary. | Small tolerance in the comparison. |
+| 10 | A one-day last week looked like a sudden fall on weekly charts (Radmila). | Looking at the dashboard, not at the numbers. | Hatched bars for incomplete periods; days shown in the tooltip. |
+| 11 | "Worst CPA" made the assistant ask for dates instead of ranking campaigns (Tomiris). | Live questions after integration (T7). | Ranking direction clarified in the instructions; tested in English and Russian. |
+| 12 | In evaluation question Q17 the agent used the right tool but the wrong calendar week (Tomiris). | Independent reference values in the 30-question evaluation. | Kept as a recorded miss (numerical accuracy 60/62); reported in `agent/EVALUATION.md`. |
+| 13 | On phones the chart toolbar covered chart titles and the title block filled the first screen. | Final audit of the app at 375 px width. | Compact title block and no chart toolbar below 640 px. |

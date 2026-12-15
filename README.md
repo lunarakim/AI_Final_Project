@@ -282,7 +282,11 @@ Tests never call the real Gemini API: the agent's model calls and the assistant 
 python -m evaluation.run --check   # validate the questions and references, no Gemini
 python -m evaluation.run           # live run: agent + baseline (60 Gemini requests, cached)
 python -m evaluation.run --offline # rescore the last complete run without Gemini
+python -m evaluation.run --prepare-review  # create two blind HTML review forms for a completed run
+python -m evaluation.run --combine-review  # combine the two reviewers' JSON exports, no Gemini
 ```
+
+The review procedure is described in [`agent/MANUAL_REVIEW_RU.md`](agent/MANUAL_REVIEW_RU.md). The cache with the original run is not in Git, so `--offline` and the review commands need a completed run on your computer.
 
 ## LLM provider and limits
 

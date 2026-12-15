@@ -15,6 +15,12 @@ def test_css_has_all_colours_filled_in():
     assert style.CSS.strip().startswith("<style>") and style.CSS.strip().endswith("</style>")
 
 
+def test_phone_layout_rules_exist():
+    # Below 640 px the title block is compact and the chart toolbar does not cover chart titles.
+    phone = style.CSS.split("@media (max-width: 640px)", 1)[1]
+    assert ".st-key-hero h1" in phone and ".modebar-container { display: none; }" in phone
+
+
 def test_known_colours_are_mapped_and_unknown_kept():
     fig = go.Figure([go.Bar(x=[1, 2], y=[3, 4], marker_color="#4f46e5"),
                      go.Scatter(x=[1], y=[1], line_color="#123456")])
