@@ -22,3 +22,6 @@ Format: date — decision — reason — who decided.
 9. **Deadline changed to 20 Dec 2026**; README roadmap dates (16 Nov / 6 Dec) are outdated and will be updated in L5. — Lunara.
 10. **pandas pinned to `>=2.2,<3.0`.** — A fresh install would pick pandas 3.x, which changes the default string dtype
     and copy semantics; keeping 2.x gives all three members the same behaviour as the contract describes. — Lunara.
+11. **Stubs removed in L4; `.env.example` uses `gemini-3.1-flash-lite`.** — `analytics/` and `agent/` are merged, so
+    `ui/integration.py` imports them directly and `ui/stubs.py` is deleted. The example model now matches the default
+    Tomiris tested in `agent/llm_client.py`; the old value would have overridden it. — Lunara.

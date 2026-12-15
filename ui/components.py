@@ -1,7 +1,7 @@
 """Streamlit building blocks of the StatMind AI interface.
 
 Each function draws one part of the page. app.py decides the order.
-Analytics and agent functions come only from ui/integration.py (real modules or labelled stubs).
+Analytics and agent functions come only from ui/integration.py (Radmila's analytics/ and Tomiris's agent/).
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ from data.summary import describe_dataset
 from data.validator import ValidationResult
 from ui import integration
 from ui.formatting import METRIC_HELP, METRIC_LABELS, format_metric, metric_label
-from ui.stubs import STUB_LABEL
 
 KPI_CARDS = [["ad_spend", "revenue", "roas", "conversions"], ["ctr", "cpc", "conversion_rate", "cpa"]]
 CHART_METRICS = ["roas", "ad_spend", "revenue", "conversions", "ctr", "cpc", "conversion_rate", "cpa"]
@@ -24,7 +23,7 @@ FREQUENCIES = {"Day": "D", "Week": "W", "Month": "M"}
 GROUPS = {"Channel": "channel", "Campaign": "campaign"}
 EXAMPLE_QUESTIONS = [
     "Which channel has the highest ROAS?",
-    "Which campaign has the worst CPA?",
+    "Which campaign has the highest CPA?",
     "Why did ROAS drop in the week of 9 November?",
     "Какой канал самый неэффективный?",
 ]
@@ -40,19 +39,6 @@ def render_header() -> None:
         "get data-based recommendations and ask questions in English or Russian. "
         "All numbers are calculated by tested Python code — the AI only explains them."
     )
-
-
-def render_stub_notice() -> None:
-    parts = []
-    if integration.ANALYTICS_IS_STUB:
-        parts.append("KPIs, charts and recommendations (`analytics/`, Rustamova Radmila)")
-    if integration.AGENT_IS_STUB:
-        parts.append("the AI Marketing Assistant (`agent/`, Doshchanova Tomiris)")
-    if parts:
-        st.warning(
-            f"**{STUB_LABEL}.** These parts are not connected yet and show placeholders only: "
-            + "; ".join(parts) + ". They will work after the modules are merged."
-        )
 
 
 def render_welcome() -> None:
@@ -122,9 +108,6 @@ def render_kpi_cards(df: pd.DataFrame) -> None:
                     format_metric(metric, kpis.get(metric), compact=True),
                     help=METRIC_HELP.get(metric, f"Exact value: {format_metric(metric, kpis.get(metric))}"),
                 )
-    if integration.ANALYTICS_IS_STUB:
-        st.caption(f"{STUB_LABEL}: KPI formulas (CTR, CPC, conversion rate, CPA, ROAS) will come from `analytics/kpi.py`. "
-                   "Totals above are simple sums of the filtered rows.")
 
 
 def render_charts(df: pd.DataFrame) -> None:
@@ -152,8 +135,7 @@ def render_kpi_table(df: pd.DataFrame) -> None:
     st.subheader("KPIs by channel")
     table = integration.kpis_by(df, "channel")
     if table.empty:
-        st.caption(f"{STUB_LABEL}: the table will come from `analytics/kpi.py` (kpis_by)."
-                   if integration.ANALYTICS_IS_STUB else "No data for the selected filters.")
+        st.caption("No data for the selected filters.")
         return
     shown = table.copy()
     for column in shown.columns:
@@ -167,9 +149,6 @@ def render_kpi_table(df: pd.DataFrame) -> None:
 def render_recommendations(df: pd.DataFrame) -> None:
     st.subheader("Recommendations")
     st.caption("Rule-based recommendations calculated from your data. They describe observed patterns, not proven causes.")
-    if integration.ANALYTICS_IS_STUB:
-        st.info(f"**{STUB_LABEL}.** Recommendations will come from `analytics/recommendations.py` after it is merged.")
-        return
     items = integration.generate_recommendations(df)
     if not items:
         st.success("No problems found for the selected data.")
