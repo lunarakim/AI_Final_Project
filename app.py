@@ -69,7 +69,6 @@ def main() -> None:
     reset_chat_if_data_changed(loaded)
     if loaded.source_name == DEMO_NAME:
         st.info("You are viewing **synthetic demo data** created for testing StatMind AI. It does not describe a real company.")
-    components.render_stub_notice()
 
     df = loaded.validation.clean_df
     filtered = filter_data(df, **components.render_filters(df))
