@@ -23,6 +23,14 @@ _DEFAULT_MODEL = "gemini-3.1-flash-lite"
 class LLMUnavailableError(Exception):
     """An error that can be shown without exposing credentials."""
 
+    def __init__(self, message: str, english: str = "Gemini is unavailable. Please try again later."):
+        super().__init__(message)
+        self.english = english
+
+
+_TIMEOUT = ("Gemini не ответил вовремя. Повторите запрос позже.",
+            "Gemini timed out. Try again later.")
+
 
 @contextmanager
 def _handle_errors() -> Iterator[None]:
@@ -33,26 +41,33 @@ def _handle_errors() -> Iterator[None]:
         if exc.code in (401, 403) or (
             exc.code == 400 and "API_KEY" in str(exc.details)
         ):
-            message = "Нет доступа к Gemini. Проверьте ключ и права проекта в Google AI Studio."
+            messages = ("Нет доступа к Gemini. Проверьте ключ и права проекта в Google AI Studio.",
+                        "Gemini access denied. Check the API key and project permissions in Google AI Studio.")
         elif exc.code in (408, 504):
-            message = "Gemini не ответил вовремя. Повторите запрос позже."
+            messages = _TIMEOUT
         elif exc.code == 429:
-            message = "Превышен лимит Gemini. Проверьте квоту в Google AI Studio и повторите позже."
+            messages = ("Превышен лимит Gemini. Проверьте квоту в Google AI Studio и повторите позже.",
+                        "Gemini request limit reached. Check your quota in Google AI Studio and try again later.")
         elif exc.code == 404:
-            message = "Модель Gemini недоступна. Проверьте GEMINI_MODEL и доступ проекта."
+            messages = ("Модель Gemini недоступна. Проверьте GEMINI_MODEL и доступ проекта.",
+                        "Model unavailable. Check GEMINI_MODEL and model access for this project.")
         elif exc.code == 400:
-            message = "Gemini отклонил запрос. Проверьте ключ, модель и формат запроса."
+            messages = ("Gemini отклонил запрос. Проверьте ключ, модель и формат запроса.",
+                        "Gemini rejected the request. Check the key, model and request format.")
         else:
-            message = "Ошибка сервиса Gemini. Повторите запрос позже."
+            messages = ("Ошибка сервиса Gemini. Повторите запрос позже.",
+                        "Gemini service error. Try again later.")
     except (httpx.TimeoutException, TimeoutError):
-        message = "Gemini не ответил вовремя. Повторите запрос позже."
+        messages = _TIMEOUT
     except (httpx.HTTPError, OSError):
-        message = "Не удалось подключиться к Gemini. Проверьте интернет и повторите запрос."
+        messages = ("Не удалось подключиться к Gemini. Проверьте интернет и повторите запрос.",
+                    "Cannot connect to Gemini. Check the internet connection and try again.")
     except ValueError:
-        message = "Проверьте настройки Gemini и формат запроса."
+        messages = ("Проверьте настройки Gemini и формат запроса.",
+                    "Check the Gemini settings and request format.")
     else:
         return
-    raise LLMUnavailableError(message)
+    raise LLMUnavailableError(*messages)
 
 
 class LLMClient:
@@ -62,20 +77,30 @@ class LLMClient:
         try:
             local = dotenv_values(_ENV_FILE, interpolate=False)
         except (OSError, UnicodeError):
-            raise LLMUnavailableError("Проверьте доступ к .env и сохраните файл в UTF-8.") from None
+            raise LLMUnavailableError("Проверьте доступ к .env и сохраните файл в UTF-8.",
+                                      "Check that .env is readable and saved as UTF-8.") from None
         if api_key is None:
             api_key = os.getenv("GEMINI_API_KEY", local.get("GEMINI_API_KEY"))
         if model is None:
             model = os.getenv("GEMINI_MODEL", local.get("GEMINI_MODEL") or _DEFAULT_MODEL)
         if not isinstance(api_key, str) or not api_key.strip():
-            raise LLMUnavailableError("Укажите GEMINI_API_KEY в переменных окружения или в .env.")
+            raise LLMUnavailableError("Укажите GEMINI_API_KEY в переменных окружения или в .env.",
+                                      "Set GEMINI_API_KEY in your environment or .env file.")
         if not isinstance(model, str) or not model.strip():
-            raise LLMUnavailableError("Укажите название модели в GEMINI_MODEL.")
+            raise LLMUnavailableError("Укажите название модели в GEMINI_MODEL.",
+                                      "Set a model name in GEMINI_MODEL.")
         self.model = model.strip()
         with _handle_errors():
             self._client = genai.Client(
                 api_key=api_key.strip(), vertexai=False,
-                http_options=types.HttpOptions(timeout=30_000),
+                http_options=types.HttpOptions(
+                    timeout=30_000,
+                    # One retry per request for transient failures. Never retry quota or auth errors.
+                    retry_options=types.HttpRetryOptions(
+                        attempts=2, initial_delay=1, max_delay=2,
+                        http_status_codes=[408, 500, 502, 503, 504, 529],
+                    ),
+                ),
             )
 
     def _agent_turn(
@@ -96,7 +121,8 @@ class LLMClient:
                 model=self.model, contents=contents, config=config
             )
         if not reply.candidates or not reply.candidates[0].content:
-            raise LLMUnavailableError("Gemini не вернул ответ. Попробуйте уточнить вопрос.")
+            raise LLMUnavailableError("Gemini не вернул ответ. Попробуйте уточнить вопрос.",
+                                      "Gemini returned no answer. Try rephrasing the question.")
         return reply.candidates[0].content
 
     def generate(self, prompt: str) -> str:

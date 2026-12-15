@@ -237,8 +237,7 @@ def ask_agent(question: str, df: pd.DataFrame, history: list[dict] | None = None
     try:
         return _run(question, df, history or [], trace, en)
     except LLMUnavailableError as exc:
-        return AgentResponse("Gemini unavailable. Check the API key, quota and connection."
-                             if en else str(exc), "error", trace)
+        return AgentResponse(exc.english if en else str(exc), "error", trace)
     except LookupError:
         return AgentResponse(_LIMITS["missing"][en], "refusal", trace)
     except Exception:
