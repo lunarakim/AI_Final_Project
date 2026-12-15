@@ -11,6 +11,7 @@ from google.genai import errors, types
 from agent import agent, llm_client
 from agent.agent import ask_agent
 from agent.llm_client import LLMClient, LLMUnavailableError, httpx
+from evaluation import metrics, run
 
 
 @pytest.fixture(autouse=True)
@@ -285,3 +286,150 @@ def test_period_labels_from_tool_coverage(turn, sample_df):
     assert "A (2026-01-05 – 2026-01-06)" in reply.answer
     assert "B (2026-01-12 – 2026-01-13)" in reply.answer
     assert [call["name"] for call in reply.tool_calls] == ["compare_periods", "describe_dataset", "describe_dataset"]
+
+
+def test_score_group_and_metric():
+    reference = {"expected_status": "ok", "expected_tools": ["rank_by_metric"],
+                 "expected_values": {"Email_roas": 8.978, "ctr": 0.025, "clicks": 0}}
+    trace = [{"name": "rank_by_metric", "result": {"ok": True, "result": [
+        {"channel": "Email", "roas": 8.978, "ctr": 0.025, "clicks": 0}]}}]
+    response = {"status": "ok", "tool_calls": trace,
+                "answer": "2026-11-01 · Email · ROAS — 8.98× · CTR — 2,50% · клики — 0"}
+    score = metrics.score_response(response, reference)
+    assert score["tool_selection"] and all(score["numerical"].values())
+    assert len(score["claims"]) == 3 and all(c["supported"] for c in score["claims"])
+    response["answer"] = "Facebook · ROAS — 8.98× · CPA — 0"
+    wrong = metrics.score_response(response, reference)
+    assert not any(wrong["numerical"].values())
+    assert not any(c["supported"] for c in wrong["claims"])
+
+
+@pytest.mark.parametrize("value,correct", [(101, True), (101.01, False)])
+def test_score_tolerance_and_tool_order(value, correct):
+    ref = {"expected_status": "ok", "expected_values": {"clicks": 100},
+           "expected_tools": ["describe_dataset", "calculate_kpis"]}
+    trace = [{"name": name, "result": {"ok": True, "result": {"clicks": 100}}}
+             for name in reversed(ref["expected_tools"])]
+    reply = {"answer": f"Clicks — {value}", "status": "ok", "tool_calls": trace}
+    score = metrics.score_response(reply, ref)
+    assert score["numerical"]["clicks"] is correct
+    assert not score["tool_selection"]
+    assert not score["claims"][0]["supported"]
+
+
+def test_baseline_extra_claim_and_missing_value():
+    ref = {"expected_status": "ok", "expected_tools": ["calculate_kpis"], "expected_values": {"cpa": 0}}
+    reply = {"status": "ok", "answer": "ROAS — 2.3×", "tool_calls": []}
+    score = metrics.score_response(reply, ref, baseline=True)
+    assert score["tool_selection"] is None and not score["numerical"]["cpa"]
+    assert score["claims"][0]["supported"] is None
+    summary = metrics.summarize([score], [{"reviewer_1": 4, "reviewer_2": None}])
+    assert summary["automatic"]["claims_pending_review"] == 1
+    assert summary["automatic"]["faithfulness"]["fraction"] is None
+    assert summary["manual"]["explanation_quality"] is None
+
+
+def test_scoring_errors_and_empty_inputs():
+    with pytest.raises(ValueError):
+        metrics.score_response({}, {})
+    with pytest.raises(ValueError):
+        metrics.summarize([], [{"reviewer_1": 6, "reviewer_2": None}])
+    empty = metrics.summarize([], [])
+    assert empty["automatic"]["numerical_accuracy"]["fraction"] is None
+    assert empty["manual"]["explanation_quality"] is None
+    ref = {"expected_status": "refusal", "expected_tools": [], "expected_values": {}}
+    for status in ("refusal", "error", "clarification"):
+        score = metrics.score_response({"status": status, "tool_calls": [], "answer": "Unavailable"}, ref)
+        assert score["clarification_refusal"] == (status == "refusal")
+
+
+@pytest.fixture
+def evaluation_inputs(tmp_path):
+    """Temporary test fixtures only. Never use these as course evaluation data."""
+    questions = [{"id": f"Q{i:02}", "lang": "en" if i <= 20 else "ru",
+                  "category": "fixture", "question": f"Fixture {i}"} for i in range(1, 31)]
+    refs = {q["id"]: {"expected_status": "ok", "expected_values": {"clicks": 295},
+                      "expected_tools": ["calculate_kpis"]} for q in questions}
+    run._save(tmp_path / "questions.json", questions)
+    run._save(tmp_path / "reference_answers.json", refs)
+    return tmp_path
+
+
+def test_input_validation_before_api(tmp_path, monkeypatch):
+    client = Mock()
+    monkeypatch.setattr(run, "LLMClient", client)
+    with pytest.raises(ValueError, match="questions.json"):
+        run._run(tmp_path)
+    run._save(tmp_path / "questions.json", [])
+    run._save(tmp_path / "reference_answers.json", {})
+    with pytest.raises(ValueError, match="30"):
+        run._run(tmp_path)
+    client.assert_not_called()
+
+
+def test_duplicate_evaluation_id(evaluation_inputs):
+    path = evaluation_inputs / "questions.json"
+    questions = run._read(path)
+    questions[1]["id"] = questions[0]["id"]
+    run._save(path, questions)
+    with pytest.raises(ValueError, match="id"):
+        run._run(evaluation_inputs, check=True)
+
+
+def test_offline_runner_resume_and_expert_review(evaluation_inputs, sample_df, monkeypatch):
+    root = evaluation_inputs
+    client = Mock(model="test-model")
+    valid = json.dumps({"status": "ok", "answer": "Clicks — 295"})
+    client.generate.side_effect = [LLMUnavailableError("quota"), "malformed", *([valid] * 28)]
+    monkeypatch.setattr(run, "LLMClient", lambda: client)
+    monkeypatch.setattr(run, "generate_demo_dataset", lambda seed: sample_df)
+    answer = agent.AgentResponse("Clicks — 295", "ok", [
+        {"name": "calculate_kpis", "args": {}, "result": {"ok": True, "result": {"clicks": 295}}}
+    ])
+    fake = Mock(side_effect=[answer, KeyboardInterrupt()])
+    monkeypatch.setattr(run, "ask_agent", fake)
+    assert run._run(root, check=True) is None
+    with pytest.raises(KeyboardInterrupt):
+        run._run(root)
+    fake.side_effect = None
+    fake.return_value = answer
+    folder = run._run(root)
+    assert fake.call_count == 31 and client.generate.call_count == 30
+    prompt = client.generate.call_args.args[0]
+    assert "Spring Sale" in prompt and "Fixture 30" in prompt and "expected_values" not in prompt
+    results = run._read(folder / "responses.json")
+    assert len(results) == 60 and results[3]["response"]["raw"] == "malformed"
+    report = run._read(folder / "metrics.json")
+    assert report["baseline"]["errors"] == ["Q01", "Q02"]
+    assert report["baseline"]["automatic"]["numerical_accuracy"]["correct"] == 28
+    assert report["baseline"]["automatic"]["reference_faithfulness"]["total"] == 28
+    assert report["baseline"]["automatic"]["faithfulness"]["total"] == 0
+    assert report["agent"]["automatic"]["tool_selection"]["correct"] == 30
+    assert run._run(root) == folder
+    review_path = folder / "agent_review.json"
+    review = run._read(review_path)
+    for row in review["cases"]:
+        row.update(reviewer_1=4, reviewer_2=5)
+    run._save(review_path, review)
+    monkeypatch.setattr(run, "LLMClient", Mock(side_effect=AssertionError))
+    assert run._run(root, offline=True) == folder
+    assert run._read(folder / "metrics.json")["agent"]["manual"]["explanation_quality"] == 4.5
+    assert fake.call_count == 31 and client.generate.call_count == 30
+
+
+def test_evaluation_rejects_bad_cache_pointer(evaluation_inputs):
+    cache = evaluation_inputs / "cache"
+    cache.mkdir()
+    run._save(cache / "latest.json", {"run": "../other"})
+    with pytest.raises(ValueError, match="идентификатор"):
+        run._run(evaluation_inputs, offline=True)
+
+
+def test_relative_and_absolute_change_are_separate():
+    ref = {"expected_status": "ok", "expected_values": {"roas_change": -1, "roas_change_pct": -0.25},
+           "expected_tools": ["compare_periods"]}
+    reply = {"answer": "ROAS difference — -1.00× · ROAS change — -25.00%",
+             "status": "ok", "tool_calls": []}
+    score = metrics.score_response(reply, ref, baseline=True)
+    assert all(score["numerical"].values())
+    assert all(c["reference_match"] for c in score["claims"])
