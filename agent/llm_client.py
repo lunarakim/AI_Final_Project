@@ -76,6 +76,24 @@ class LLMClient:
                 http_options=types.HttpOptions(timeout=30_000),
             )
 
+    def _agent_turn(
+        self, contents: list[types.Content], instructions: str, schemas: list[dict]
+    ) -> types.Content:
+        """Return the complete model turn, including function calls and signatures."""
+        config = types.GenerateContentConfig(
+            system_instruction=instructions,
+            tools=[types.Tool(function_declarations=schemas)],
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+            temperature=0,
+        )
+        with _handle_errors():
+            reply = self._client.models.generate_content(
+                model=self.model, contents=contents, config=config
+            )
+        if not reply.candidates or not reply.candidates[0].content:
+            raise LLMUnavailableError("Gemini не вернул ответ. Попробуйте уточнить вопрос.")
+        return reply.candidates[0].content
+
     def generate(self, prompt: str) -> str:
         """Send a single text request and return a non-empty reply."""
         if not isinstance(prompt, str) or not prompt.strip():
