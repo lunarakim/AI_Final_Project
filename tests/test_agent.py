@@ -52,7 +52,7 @@ def test_generate(sdk):
     request = sdk.return_value.models.generate_content
     request.return_value.text = " OK "
     assert LLMClient("test").generate("ping") == "OK"
-    request.assert_called_once_with(model="gemini-3.6-flash", contents="ping")
+    request.assert_called_once_with(model="gemini-3.1-flash-lite", contents="ping")
 
 
 @pytest.mark.parametrize("prompt", ["", " ", None, 42])
@@ -71,7 +71,7 @@ def test_empty_reply(sdk, reply):
 
 @pytest.mark.parametrize("code, expected", [
     (400, "ключ"), (401, "доступа"), (403, "доступа"),
-    (404, "GEMINI_MODEL"), (429, "лимит"), (503, "позже"),
+    (404, "GEMINI_MODEL"), (429, "лимит"), (503, "позже"), (504, "вовремя"),
 ])
 def test_api_error(sdk, code, expected):
     details = {"error": {"message": "private", "details": [{"reason": "API_KEY_INVALID"}]}}
@@ -123,6 +123,7 @@ def test_sdk_config_and_signature(sdk, sample_df, monkeypatch):
     assert response.status == "ok" and "295" in response.answer
     cfg = request.call_args.kwargs["config"]
     assert cfg.automatic_function_calling.disable
+    assert cfg.http_options.timeout == 120_000
     assert len(cfg.tools[0].function_declarations) == 8
     assert request.call_args.kwargs["contents"][1].parts[0].thought_signature == b"signature"
     assert "signature" not in json.dumps(response.tool_calls)
@@ -250,3 +251,37 @@ def test_last_allowed_round_can_finish(turn, sample_df):
     ]
     reply = ask_agent("How many rows?", sample_df)
     assert reply.status == "ok" and len(reply.tool_calls) == 5
+
+
+def test_agent_with_real_ranking(turn, sample_df):
+    """Mock only Gemini and verify the calculation behind the displayed winner."""
+    turn.side_effect = [
+        _calls(("rank_by_metric", {"group_by": "channel", "metric": "roas", "top_n": 1})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["channel", "roas", "ad_spend"]}]),
+    ]
+    reply = ask_agent("Какой канал имеет самый высокий ROAS?", sample_df)
+    assert reply.status == "ok" and "Google Ads" in reply.answer
+    assert reply.answer.count("Google Ads") == 1
+    assert "3.38×" in reply.answer and "320.00" in reply.answer
+    assert reply.tool_calls[0]["result"]["result"][0]["roas"] == pytest.approx(1080 / 320)
+
+
+def test_label_without_metric_is_not_evidence(turn, sample_df):
+    turn.side_effect = [
+        _calls(("kpis_by", {"group_by": "channel"})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["channel"]}]),
+    ]
+    assert ask_agent("ROAS by channel", sample_df).status != "ok"
+
+
+def test_period_labels_from_tool_coverage(turn, sample_df):
+    turn.side_effect = [
+        _calls(("compare_periods", {"period_a": ["2026-01-01", "2026-01-06"],
+                                    "period_b": ["2026-01-12", "2026-01-13"]})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["roas_a", "roas_b"]}]),
+    ]
+    reply = ask_agent("Сравни периоды", sample_df)
+    assert reply.status == "ok"
+    assert "A (2026-01-05 – 2026-01-06)" in reply.answer
+    assert "B (2026-01-12 – 2026-01-13)" in reply.answer
+    assert [call["name"] for call in reply.tool_calls] == ["compare_periods", "describe_dataset", "describe_dataset"]

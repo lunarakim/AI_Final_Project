@@ -17,7 +17,7 @@ except ImportError:  # Older google-genai releases use httpx.
     import httpx
 
 _ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
-_DEFAULT_MODEL = "gemini-3.6-flash"
+_DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 
 class LLMUnavailableError(Exception):
@@ -34,6 +34,8 @@ def _handle_errors() -> Iterator[None]:
             exc.code == 400 and "API_KEY" in str(exc.details)
         ):
             message = "Нет доступа к Gemini. Проверьте ключ и права проекта в Google AI Studio."
+        elif exc.code in (408, 504):
+            message = "Gemini не ответил вовремя. Повторите запрос позже."
         elif exc.code == 429:
             message = "Превышен лимит Gemini. Проверьте квоту в Google AI Studio и повторите позже."
         elif exc.code == 404:
@@ -82,6 +84,9 @@ class LLMClient:
         """Return the complete model turn, including function calls and signatures."""
         config = types.GenerateContentConfig(
             system_instruction=instructions,
+            http_options=types.HttpOptions(timeout=120_000),
+            thinking_config=(types.ThinkingConfig(thinking_level="LOW")
+                             if self.model.startswith("gemini-3") else None),
             tools=[types.Tool(function_declarations=schemas)],
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
             temperature=0,

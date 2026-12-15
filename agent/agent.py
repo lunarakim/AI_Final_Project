@@ -94,8 +94,8 @@ def _fact(fact: dict, trace: list[dict], en: bool) -> tuple[str, list[str]]:
     keys = fact["fields"]
     if not isinstance(keys, list) or not keys:
         raise ValueError
-    labels = [str(record[k]) for k in ("period", "date", "week", "month", "channel", "campaign")
-              if record.get(k) is not None]
+    dimensions = ("period", "date", "week", "month", "channel", "campaign")
+    labels = [str(record[k]) for k in dimensions if record.get(k) is not None]
     args = call["args"]
     # Only label filters with names actually returned by the data tool.
     for key in ("channels", "campaigns"):
@@ -111,12 +111,17 @@ def _fact(fact: dict, trace: list[dict], en: bool) -> tuple[str, list[str]]:
                           else ("Maximum" if en else "Максимум"))
     values = []
     for key in keys:
+        # Gemini may explicitly select a label that we already render above.
+        if key in dimensions and key in record:
+            continue
         value = record[key]
         if value is None:
             raise LookupError
         if not isinstance(value, (int, float)) and key not in {"start_date", "end_date", "campaigns", "channels"}:
             raise ValueError
         values.append(_display(key, value, en))
+    if not values:
+        raise ValueError
     if call["name"] == "generate_recommendations":
         if record.get("conversions") == 0 and record.get("ad_spend", 0) > 0:
             values.append("Check conversion tracking before evaluating CPA." if en else
@@ -147,7 +152,24 @@ def _advice(keys: set[str], en: bool) -> str:
     return ""
 
 
-def _finish(text: str, trace: list[dict], en: bool) -> AgentResponse:
+def _period_header(args: dict, df: pd.DataFrame, trace: list[dict], en: bool) -> str:
+    """Label A and B with observed dates inside both the filters and period bounds."""
+    spans = []
+    for side in ("A", "B"):
+        start, end = args["period_" + side.lower()]
+        filters = {k: args[k] for k in ("channels", "campaigns") if k in args}
+        filters["start_date"] = max(start, args.get("start_date", start))
+        filters["end_date"] = min(end, args.get("end_date", end))
+        result = dispatch_tool("describe_dataset", filters, df)
+        trace.append({"name": "describe_dataset", "args": filters, "result": result})
+        if not result["ok"] or not result["result"]["rows"]:
+            raise LookupError
+        summary = result["result"]
+        spans.append(f"{side} ({summary['start_date']} – {summary['end_date']})")
+    return ("Observed dates: " if en else "Даты в данных за периоды ") + " · ".join(spans)
+
+
+def _finish(text: str, trace: list[dict], en: bool, df: pd.DataFrame) -> AgentResponse:
     """Only validated evidence references can produce a successful answer."""
     plan = json.loads(text.strip().removeprefix("```json").removesuffix("```"))
     status = plan["status"]
@@ -158,8 +180,14 @@ def _finish(text: str, trace: list[dict], en: bool) -> AgentResponse:
     if status != "ok" or not trace or not plan.get("facts"):
         raise ValueError
     lines, keys = [], set()
+    previous = None
+    model_calls = list(trace)
     for fact in plan["facts"]:
-        line, fields = _fact(fact, trace, en)
+        line, fields = _fact(fact, model_calls, en)
+        args = model_calls[fact["call"]]["args"]
+        if "period_a" in args and args != previous:
+            lines.append(_period_header(args, df, trace, en))
+        previous = args
         lines.append(line)
         keys.update(fields)
     return AgentResponse(("\n\n".join(lines) + "\n\n" + _advice(keys, en)).strip(), "ok", trace)
@@ -181,7 +209,7 @@ def _run(question: str, df: pd.DataFrame, history: list[dict], trace: list[dict]
         calls = [part.function_call for part in parts if part.function_call]
         if not calls:
             text = "".join(part.text or "" for part in parts if not part.thought)
-            return _finish(text, trace, en)
+            return _finish(text, trace, en, df)
         if step == _MAX_ROUNDS or len(calls) > len(_NAMES):
             return AgentResponse("Analysis limit reached. Narrow the question." if en else
                                  "Достигнут лимит анализа. Уточните вопрос.", "error", trace)

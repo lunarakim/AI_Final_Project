@@ -135,3 +135,26 @@ def test_safe_errors(loader, sample_df):
     loader.side_effect = ModuleNotFoundError("private details")
     reply = dispatch_tool("calculate_kpis", {}, sample_df)
     assert not reply["ok"] and "private" not in reply["error"]
+
+
+def test_real_analytics_integration(sample_df, sample_expected):
+    """Exercise all eight routes with actual analytics and hand-checked inputs."""
+    original = sample_df.copy()
+    results = {}
+    for name, _, args in [("describe_dataset", "data.summary", {}), *CASES]:
+        reply = dispatch_tool(name, args, sample_df)
+        assert reply["ok"], reply
+        results[name] = json.loads(json.dumps(reply["result"], allow_nan=False))
+    assert results["describe_dataset"]["rows"] == 8
+    assert results["calculate_kpis"] == pytest.approx(sample_expected["total"])
+    assert len(results["kpis_by"]) == 4
+    winner, = results["rank_by_metric"]
+    assert winner["channel"] == "Google Ads" and winner["roas"] == pytest.approx(3.375)
+    change = 650 / 200 - 1000 / 360
+    assert results["compare_periods"][0]["roas_change"] == pytest.approx(change)
+    assert results["kpi_trend"][0] == {"period": "2026-01-05", "clicks": 90}
+    contributions = results["roas_change_contribution"]
+    assert sum(row["contribution"] for row in contributions) == pytest.approx(change)
+    assert any(item["evidence"]["campaign"] == "Brand Awareness"
+               for item in results["generate_recommendations"])
+    pd.testing.assert_frame_equal(original, sample_df)
