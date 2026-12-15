@@ -10,7 +10,7 @@ from agent.agent import _display
 from data.schema import ALL_METRICS
 
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-_NUMBER = re.compile(r"(?<![\w.])[+\-−]?\d+(?:[.,]\d+)?(?:\s*%)?")
+_NUMBER = re.compile(r"(?<![\w.])[+\-−]?\d+(?:[.,]\d+)?(?:\s*(?:%|pp\b|п\.п\.))?")
 _FIELDS = set(ALL_METRICS) | {"rows", "contribution", "spend_share", "rank",
                               "benchmark_cpa", "benchmark_roas", "cpa_limit", "roas_limit"}
 _LABELS = {}
@@ -38,11 +38,11 @@ def _claims(answer: str) -> list[dict]:
             keys = [k for k in _LABELS if label == k or label.endswith((" " + k, "·" + k))]
             key = _LABELS[max(keys, key=len)] if keys else None
             token = match.group().replace(",", ".").replace("−", "-")
-            scale = 100 if token.endswith("%") else 1
-            if key and key.endswith("_change") and scale == 100 and not key.startswith(
+            scale = 100 if token.endswith(("%", "pp", "п.п.")) else 1
+            if key and key.endswith("_change") and token.endswith("%") and not key.startswith(
                     ("ctr_", "conversion_rate_", "spend_share_")):
                 key += "_pct"
-            value = float(token.rstrip("%")) / scale
+            value = float(token.removesuffix("п.п.").removesuffix("pp").removesuffix("%")) / scale
             if math.isfinite(value):
                 claims.append({"key": key, "value": value, "scale": scale, "line": line})
             pos = match.end()

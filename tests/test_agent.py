@@ -597,3 +597,173 @@ def test_empty_review_inputs(review_run):
     with pytest.raises(ValueError, match="60"):
         run._prepare_review(review_run)
     assert not (review_run / "review").exists()
+
+
+@pytest.fixture
+def demo_data():
+    """Synthetic benchmark input. No cached model replies or keys required."""
+    return run.generate_demo_dataset(seed=42)
+
+
+def test_filtered_count_from_summary_gets_verified(turn, demo_data):
+    filters = {"campaigns": ["Black Friday"]}
+    turn.side_effect = [
+        _calls(("describe_dataset", filters)),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["conversions"]}]),
+    ]
+    reply = ask_agent("How many conversions did the Black Friday campaign generate?", demo_data)
+    assert reply.status == "ok" and "630" in reply.answer and "Black Friday" in reply.answer
+    assert [c["name"] for c in reply.tool_calls] == ["describe_dataset", "calculate_kpis"]
+    assert reply.tool_calls[-1]["args"] == filters
+    assert reply.tool_calls[-1]["result"]["result"]["conversions"] == 630
+    assert "click costs" not in reply.answer
+
+
+@pytest.mark.parametrize("question", [
+    "Why did ROAS drop in the week of 9 November 2026 compared with the week before?",
+    "Сравни ROAS за неделю с 9 ноября 2026 и предыдущую неделю.",
+    "Compare the week of 2026-11-11 with the previous week.",
+])
+def test_previous_week_uses_monday_to_sunday(turn, demo_data, question):
+    wrong = {"period_a": ["2026-10-27", "2026-11-02"], "period_b": ["2026-11-03", "2026-11-09"]}
+    turn.side_effect = [
+        _calls(("roas_change_contribution", wrong)),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["roas_a", "roas_b", "contribution"]}]),
+    ]
+    reply = ask_agent(question, demo_data)
+    assert reply.status == "ok"
+    assert reply.tool_calls[0]["args"] == {
+        "period_a": ["2026-11-02", "2026-11-08"], "period_b": ["2026-11-09", "2026-11-15"],
+    }
+    assert "Instagram" in reply.answer and "-0.32" in reply.answer and "0.20×" in reply.answer
+    assert turn.call_args.args[0][-2].parts[0].function_call.args == wrong
+
+
+def test_calendar_override_respects_explicit_ranges(turn, demo_data):
+    args = {"period_a": ["2026-10-27", "2026-11-02"], "period_b": ["2026-11-03", "2026-11-09"]}
+    turn.side_effect = [
+        _calls(("compare_periods", args)),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["roas_a", "roas_b"]}]),
+    ]
+    reply = ask_agent("Compare 2026-10-27 to 2026-11-02 with 2026-11-03 to 2026-11-09.", demo_data)
+    assert reply.status == "ok" and reply.tool_calls[0]["args"] == args
+
+
+def test_contribution_cannot_be_replaced_by_own_roas(turn, demo_data):
+    periods = {"period_a": ["2026-10-01", "2026-10-31"], "period_b": ["2026-11-01", "2026-11-30"]}
+    turn.side_effect = [
+        _calls(("roas_change_contribution", periods)),
+        _answer(status="ok", facts=[{"call": 0, "row": i, "fields": ["roas_a", "roas_b"]} for i in [1, 0]]),
+    ]
+    reply = ask_agent("Какие каналы сильнее всего снизили ROAS в ноябре по сравнению с октябрём?", demo_data)
+    assert reply.status == "ok"
+    lines = reply.answer.splitlines()
+    assert any("Facebook" in line and "-0.28" in line and "2.71×" in line for line in lines)
+    assert any("Email" in line and "-0.03" in line and "9.37×" in line for line in lines)
+    assert "наибольший отрицательный вклад" in reply.answer.lower()
+
+
+def test_no_matching_rows_are_not_zero_sales(turn, demo_data):
+    turn.side_effect = [
+        _calls(("calculate_kpis", {"campaigns": ["not in data"]})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["revenue"]}]),
+    ]
+    assert ask_agent("Revenue for a missing campaign?", demo_data).status == "refusal"
+
+
+def test_conversion_rate_points_and_relative_change(turn, demo_data):
+    args = {"period_a": ["2026-09-01", "2026-09-30"], "period_b": ["2026-11-01", "2026-11-30"],
+            "channels": ["Facebook"]}
+    fields = ["conversion_rate_change", "conversion_rate_change_pct"]
+    turn.side_effect = [_calls(("compare_periods", args)), _answer(status="ok", facts=[{"call": 0, "fields": fields}])]
+    reply = ask_agent("Compare Facebook conversion rates in September and November.", demo_data)
+    assert "-0.84 pp" in reply.answer and "-26.81%" in reply.answer
+    claims = metrics._claims(reply.answer)
+    assert [c["key"] for c in claims] == fields
+    assert [c["value"] for c in claims] == pytest.approx([-0.0084, -0.2681])
+
+
+@pytest.mark.parametrize("reason,question,expected", [
+    ("forecast", "Forecast our revenue for December.", "forecasting model"),
+    ("causal", "Prove that ads caused the decline.", "cannot establish causation"),
+    ("profit", "Какая у нас чистая прибыль?", "себестоимость"),
+])
+def test_refusal_explains_limits(turn, sample_df, reason, question, expected):
+    turn.return_value = _answer(status="refusal", reason=reason)
+    reply = ask_agent(question, sample_df)
+    assert reply.status == "refusal" and expected in reply.answer
+    assert not reply.tool_calls
+
+
+def test_week_boundary_and_invalid_anchor(turn, sample_df):
+    assert agent._week_pair("Compare the week of 1 January 2026 with the prior week") == {
+        "period_a": ["2025-12-22", "2025-12-28"], "period_b": ["2025-12-29", "2026-01-04"]}
+    reply = ask_agent("Compare week of 31 February 2026 with the previous week", sample_df)
+    assert reply.status == "clarification"
+    turn.assert_not_called()
+
+
+def test_zero_denominator_never_becomes_a_ranked_winner(turn, sample_df):
+    turn.side_effect = [
+        _calls(("rank_by_metric", {"group_by": "channel", "metric": "roas", "channels": ["Email"]})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["roas"]}]),
+    ]
+    reply = ask_agent("Best ROAS?", sample_df)
+    assert reply.status == "refusal" and "0.00" not in reply.answer
+    assert reply.tool_calls[0]["result"]["result"][0]["roas"] is None
+    json.dumps(reply.tool_calls, allow_nan=False)
+
+
+def test_contribution_with_missing_group_roas(turn, sample_df):
+    args = {"period_a": ["2026-01-05", "2026-01-06"], "period_b": ["2026-01-12", "2026-01-13"]}
+    turn.side_effect = [
+        _calls(("roas_change_contribution", args)),
+        _answer(status="ok", facts=[{"call": 0, "row": 2, "fields": ["roas_a", "roas_b"]}]),
+    ]
+    reply = ask_agent("Show contributions", sample_df)
+    assert reply.status == "ok" and "ROAS contribution" in reply.answer
+    assert "Email" in reply.answer and "ROAS B — N/A" in reply.answer
+    assert reply.tool_calls[0]["result"]["result"][2]["roas_b"] is None
+
+
+def test_filtered_zero_is_a_real_result(turn, sample_df):
+    turn.side_effect = [
+        _calls(("calculate_kpis", {"channels": ["Instagram"]})),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["revenue"]}]),
+    ]
+    reply = ask_agent("Instagram revenue?", sample_df)
+    assert reply.status == "ok" and "Instagram" in reply.answer and "0.00" in reply.answer
+
+
+def test_defence_demo(turn, demo_data):
+    """Offline demo. Model decisions are scripted, tool results are calculated live."""
+    questions = {q["id"]: q["question"] for q in run._read(run._ROOT / "questions.json")}
+    month = {"period_a": ["2026-10-01", "2026-10-31"], "period_b": ["2026-11-01", "2026-11-30"]}
+    week = {"period_a": ["2026-11-02", "2026-11-08"], "period_b": ["2026-11-09", "2026-11-15"]}
+    examples = [
+        ("Q01", "calculate_kpis", {}, ["roas"], ["2.46×"]),
+        ("Q03", "calculate_kpis", {}, ["ctr", "conversion_rate"], ["1.75%", "2.80%"]),
+        ("Q04", "rank_by_metric", {"group_by": "channel", "metric": "roas"}, ["roas"], ["Email", "8.98×"]),
+        ("Q11", "calculate_kpis", {"campaigns": ["Black Friday"]}, ["conversions"], ["630"]),
+        ("Q13", "compare_periods", {**month, "period_a": ["2026-09-01", "2026-09-30"], "channels": ["Facebook"]},
+         ["conversion_rate_a", "conversion_rate_b", "conversion_rate_change", "conversion_rate_change_pct"],
+         ["3.14%", "2.30%", "-0.84 pp", "-26.81%"]),
+        ("Q15", "rank_by_metric", {"group_by": "week", "metric": "roas", "ascending": True},
+         ["roas"], ["2026-11-09", "1.81×"]),
+        ("Q17", "roas_change_contribution", week, ["roas_a", "roas_b"], ["Instagram", "-0.32", "0.20×"]),
+        ("Q21", "calculate_kpis", {}, ["cpa"], ["31.10"]),
+        ("Q22", "rank_by_metric", {"group_by": "campaign", "metric": "cpa"},
+         ["cpa"], ["Brand Awareness", "158.75"]),
+        ("Q27", "roas_change_contribution", month, ["roas_a", "roas_b"], ["Facebook", "-0.28", "1.93×"]),
+    ]
+    print("OFFLINE: scripted Gemini decisions, real Python tools, synthetic demo data")
+    for qid, name, args, fields, expected in examples:
+        rows = [0, 1, 2] if qid == "Q27" else [0]
+        turn.side_effect = [
+            _calls((name, args)),
+            _answer(status="ok", facts=[{"call": 0, "row": i, "fields": fields} for i in rows]),
+        ]
+        reply = ask_agent(questions[qid], demo_data)
+        assert reply.status == "ok" and all(s in reply.answer for s in expected), qid
+        assert all(call["result"]["ok"] for call in reply.tool_calls)
+        print(qid, questions[qid], name, reply.answer, sep="\n")

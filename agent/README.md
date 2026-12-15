@@ -1,5 +1,7 @@
 # StatMind AI · Агент и оценка качества
 
+[Final offline audit](FINAL_AUDIT.md) · [Defence guide and ten offline examples](DEFENSE_EN.md)
+
 Модуль Томирис Дощановой. Вход для Streamlit — [`ask_agent`](agent.py). Интерфейсы команды определены в [контракте, §6](../CONTRACT.md). Для выступления есть [памятка с разбором функций](DEFENSE_RU.md).
 
 **Состояние на 15 декабря 2026 года.** Оба варианта ответили на 30 вопросов. Два рецензента оценили все 60 ответов по [общей шкале](MANUAL_REVIEW_RU.md). В [итоговом отчёте](EVALUATION.md) приведены автоматические метрики, ручные оценки и разбор ошибок.
@@ -15,7 +17,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Нужен Python 3.11 или новее. В рабочем окружении T4 использовались Python 3.13.14 и `google-genai` 3.9.0. Диспетчер импортирует `jsonschema`, установленную в этом окружении вместе с Altair. В общем файле зависимостей она пока отдельно не указана.
+Python 3.11 or newer is required. The T4 environment used Python 3.13.14 and `google-genai` 3.9.0. The dispatcher uses `jsonschema`, now listed in [requirements.txt](../requirements.txt).
 
 Для живого запроса создайте ключ в [Google AI Studio](https://aistudio.google.com/apikey). Сохраните его как пользовательскую переменную Windows `GEMINI_API_KEY` и заново откройте терминал. Если проект в OneDrive, переменная Windows позволяет обойтись без синхронизируемого файла с секретом. Проверить наличие ключа без печати значения можно командой `Test-Path Env:GEMINI_API_KEY`.
 

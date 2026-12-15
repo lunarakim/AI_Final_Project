@@ -2,6 +2,8 @@
 
 **15 December 2026 · Automated and human evaluation complete**
 
+**Audit note.** The figures below describe the original experiment. See the [offline audit](FINAL_AUDIT.md) for later regression checks, reviewer assistance and the distinction between this benchmark and the separate public-data check.
+
 On 30 fixed questions about a synthetic marketing dataset, the agent matched **60 of 62 reference values**. The same Gemini model reading a CSV without tools matched **3 of 62** under the automatic scoring rules. The agent met all four automated targets. Free-form answers were harder for the scorer to parse, especially for the baseline. The gap measures the two pipelines as scored on this dataset. It cannot be attributed to tool access alone.
 
 Human reviewers gave the agent **3.27/5** and the baseline **3.35/5** for explanation quality. The agent fell short of the 4/5 target. The reviewers favoured opposite systems, so the small difference in means should be interpreted cautiously.
@@ -58,6 +60,8 @@ The strict clarification/refusal rule requires both the correct status and no de
 
 Both reviewers rated all 60 answers using the [five-point protocol](MANUAL_REVIEW_RU.md). The forms hid system names and varied the A/B order. Writing style could still reveal the source. Each rating combined correctness, completeness, clarity and support for claims. Every answer received two scores. We averaged the two ratings per answer, then the 30 question means per system. No scores were excluded or adjusted.
 
+R1 chose the ratings herself. Claude Code displayed the form items in A/B order and transcribed her scores, as recorded in the [session log](../agent-logs/lunara_L0-L5_2026-12-15_claude-code.md#L1976) and [team reflection](../REFLECTION.md). According to the project coordinator, R2 scored independently without an AI assistant. Codex helped prepare the forms and aggregate the exported scores. The numerical ratings came from the two reviewers.
+
 | Reviewer | Agent | Baseline |
 |---|---:|---:|
 | R1 | 72/30 = 2.40 | 123/30 = 4.10 |
@@ -77,4 +81,4 @@ python -m pytest tests/test_evaluation_inputs.py -q
 
 For a new experiment, configure Gemini as described in the [setup guide](README.md) and run `python -m evaluation.run --fresh`. This consumes API quota. A fresh run can produce different answers. The regular runner caches errors too. The selective recovery above was a separate step. With the original cache available, `python -m evaluation.run --offline` recomputes the latest completed run using the current reference files and ratings.
 
-The original and recovered runs are stored locally under `evaluation/cache/`, excluded from Git. The completed run ID is `858383070e72b4c032b2-20261215115649640043`. The SHA-256 digest of its `responses.json` is `6fe88e6d9d1b10db1dc4cc6cb12cbda489433893d54db4d955c83bb8eaeced47`. Human scores are stored separately in `review/summary_20261215_132909_662497/`. The original offline report still contains blank rating forms. The report records a single benchmark on synthetic data. Results on new datasets or new model versions remain untested.
+The original and recovered runs are stored locally under `evaluation/cache/`, excluded from Git. The completed run ID is `858383070e72b4c032b2-20261215115649640043`. The SHA-256 digest of its `responses.json` is `6fe88e6d9d1b10db1dc4cc6cb12cbda489433893d54db4d955c83bb8eaeced47`. Human scores are stored separately in `review/summary_20261215_132909_662497/`. The original offline report still contains blank rating forms. This 30-question benchmark used synthetic data. The [separate public-data test](../data/public/README.md) used different questions and did not repeat this paired benchmark.
