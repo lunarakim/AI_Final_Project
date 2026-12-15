@@ -12,7 +12,7 @@ Each member writes their own section. Facts below can be checked in `agent-logs/
 | Tool-use agent with clarification and refusal | Done (`agent/`) |
 | 30-question evaluation with baseline comparison | Questions, references, runner and blind rating done; final numbers in the evaluation report |
 | Unit and numerical tests | Done (`pytest`; the suite never calls the real Gemini API) |
-| Independent test on a public dataset | **Not done** — evaluation uses synthetic data only |
+| Independent test on a public dataset | Done on a small scale: 2 real shops from a CC BY 4.0 dataset, 7 agent questions (`data/public/README.md`) |
 | Stretch goals (anomaly alerts, PDF report) | Not done |
 
 _Evaluation numbers: to be added from the final evaluation report (Tomiris), together with the team's interpretation._
@@ -58,7 +58,7 @@ _Draft prepared together with Claude Code from the session log; reviewed and edi
 
 **What I would do differently.**
 - Agree on the evaluation format (reviewer forms, output files) as part of the contract on day one, together with the code that produces it.
-- Test on a real or public dataset early, not only on synthetic data.
+- Test on a real or public dataset early, not only on synthetic data. When we finally did (two shops from a public dataset), the validator caught an anomaly in the source data, and we learned that real exports often have no per-channel revenue at all — something our synthetic data never showed.
 
 ### Rustamova Radmila — analytics engine (Codex)
 

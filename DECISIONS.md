@@ -29,8 +29,12 @@ Format: date — decision — reason — who decided.
     (20 en, 10 ru: 25 factual, 2 clarification, 3 refusal) and their reference values with plain pandas sums from
     the demo CSV, without importing `analytics/` or `agent/`. Values that 2-decimal display would move by more than
     the 1% tolerance of `evaluation/metrics.py` are left out. — Lunara.
-13. **No public dataset; evaluation on synthetic data only.** — The proposal planned an independent test on a small
+13. **No public dataset; evaluation on synthetic data only.** _(Replaced by decision 15.)_ — The proposal planned an independent test on a small
     public marketing dataset. With the 20 Dec deadline it was not added; README (Data, Limitations) and REFLECTION state
     this honestly instead of claiming it. — Lunara.
 14. **`jsonschema` added to `requirements.txt`.** — `agent/tools.py` imports it to validate tool arguments, but it was
     only installed indirectly through Streamlit's dependency `altair`; listing it explicitly protects a fresh install. — Lunara.
+15. **Independent test on a public dataset after all (replaces 13).** — Conjura MMM dataset (Anderson, 2024,
+    figshare, CC BY 4.0): real, anonymised daily data for 93 shops. Sales are not attributed to channels, so
+    `data/public_conjura.py` makes one combined "All paid channels" row per day and the README explains that ROAS
+    there is a blended ratio. Two shops are kept in `data/public/`; the 36.7 MB original is not committed. — Lunara.
