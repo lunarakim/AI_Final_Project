@@ -10,12 +10,22 @@ Each member writes their own section. Facts below can be checked in `agent-logs/
 | CSV/XLSX upload with schema and data-quality checks | Done (`data/`) |
 | Five KPIs, channel/campaign/period comparison, trends, charts | Done (`analytics/`) |
 | Tool-use agent with clarification and refusal | Done (`agent/`) |
-| 30-question evaluation with baseline comparison | Questions, references, runner and blind rating done; final numbers in the evaluation report |
+| 30-question evaluation with baseline comparison | Done: agent met 4 of 5 targets; explanation quality 3.27/5 missed the 4/5 target (`agent/EVALUATION.md`) |
 | Unit and numerical tests | Done (`pytest`; the suite never calls the real Gemini API) |
 | Independent test on a public dataset | Done on a small scale: 2 real shops from a CC BY 4.0 dataset, 7 agent questions (`data/public/README.md`) |
 | Stretch goals (anomaly alerts, PDF report) | Not done |
 
-_Evaluation numbers: to be added from the final evaluation report (Tomiris), together with the team's interpretation._
+**Evaluation results** (30 questions, `gemini-3.1-flash-lite`, full report in `agent/EVALUATION.md`):
+
+| Metric | Target | Agent | Baseline (Gemini without tools) |
+|---|---|---:|---:|
+| Tool-selection accuracy | ≥ 85% | 96.0% | N/A |
+| Numerical accuracy | ≥ 95% | 96.8% | 4.8% |
+| Faithfulness | ≥ 95% | 98.9% | N/A |
+| Correct clarification or refusal | ≥ 80% | 100% | 40% |
+| Explanation quality | ≥ 4/5 | 3.27/5 | 3.35/5 |
+
+**Our interpretation.** Tools did what we built them for: the numbers became reliable (60 of 62 reference values against 3 of 62 without tools), and the agent asked for clarification or refused exactly when it should. Correct numbers alone did not make the answers good explanations. The two blind reviewers disagreed strongly (one preferred the agent, the other the baseline), and the agent's average stayed below our 4/5 target. The next step would be fuller, less template-like explanations built on the same verified numbers.
 
 ## 2. What worked in the way we used AI coding agents
 
@@ -66,10 +76,22 @@ _To be written by Radmila._
 
 ### Doshchanova Tomiris — AI agent and evaluation (Codex)
 
-_To be written by Tomiris._
+_Draft prepared with Codex from my development logs and the recorded evaluation._
+
+**What I asked the agent to do and how.** I split my work into small sessions. I asked Codex to build the Gemini client, connect eight approved analytics functions, and test how the assistant handles missing information. Before each implementation session I reviewed the plan. I asked for offline tests first, then checked the system with live Gemini requests on our synthetic data.
+
+**Where the agent helped most.** After integration, the question “Which campaign has the worst CPA?” made the assistant ask for dates. Codex helped me reproduce the problem and trace it to the distinction between ranking campaigns and comparing periods. We clarified the instructions and tried both English and Russian questions. On the full demo dataset, “worst CPA” and “highest CPA” both returned Brand Awareness at 158.75. Asking why CPA had worsened still required comparison dates.
+
+**Where a human decision was needed.** I wanted users to be able to check the numbers behind an answer. Gemini selects a tool and points to fields in its result. Python checks those references and displays the values. For the evaluation, two reviewers scored the answers with system names hidden. I kept both sets of scores even when the reviewers disagreed. The agent averaged 3.27/5 for explanation quality and the baseline averaged 3.35/5. We missed our target of 4/5. Without written comments, I cannot say why the reviewers preferred different systems.
+
+**What went wrong or took longer than expected.** In the first evaluation pass, 40 of the 60 answer slots hit the API quota. We kept the other 20 responses, including wrong answers, and retried only the quota failures with pauses. The agent matched 60 of 62 reference numbers. Both misses came from Q17. It used the right function but treated 9 November as the end of the week instead of the start. Checking the calculation alone would have missed that mistake.
+
+**What I would do differently.** I would test calendar boundaries and ambiguous wording earlier. I would also have the reviewers practise on a few separate examples before scoring independently and ask for a short explanation of each difficult rating. That would help us distinguish a factual error from an explanation that was accurate but hard to use.
+
+_Copied without changes from `agent/REFLECTION_TOMIRIS.md` (Tomiris, T8)._
 
 ## 5. Honesty notes
 
-- All data in the project is synthetic and labelled as such.
+- The demo data is synthetic and labelled as such. The files in `data/public/` are derived from a real public dataset (CC BY 4.0) and say so, with the source.
 - Agent logs in `agent-logs/` are copies or verbatim excerpts of real sessions, not reconstructed conversations.
 - Test results, evaluation numbers and ratings are reported as they were obtained.

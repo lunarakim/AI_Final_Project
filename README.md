@@ -108,13 +108,22 @@ The 30-question evaluation uses the synthetic dataset. In addition, the app and 
 
 ### Evaluation metrics
 
-| Metric | Target | Result |
-|---|---|---|
-| Tool-selection accuracy | ≥ 85% | _pending: final evaluation report (Tomiris)_ |
-| Numerical accuracy | ≥ 95% | _pending: final evaluation report (Tomiris)_ |
-| Faithfulness | ≥ 95% | _pending: final evaluation report (Tomiris)_ |
-| Correct clarification or refusal | ≥ 80% | _pending: final evaluation report (Tomiris)_ |
-| Explanation quality | Average ≥ 4/5 | _pending: final evaluation report (Tomiris)_ |
+Results of the final run (15 Dec 2026, `gemini-3.1-flash-lite`, 30 questions; full report: [`agent/EVALUATION.md`](agent/EVALUATION.md)):
+
+| Metric | Target | Agent with tools | Gemini without tools (baseline) | Target met? |
+|---|---|---:|---:|---|
+| Tool-selection accuracy | ≥ 85% | 24/25 · **96.0%** | N/A | ✅ |
+| Numerical accuracy | ≥ 95% | 60/62 · **96.8%** | 3/62 · 4.8% | ✅ |
+| Faithfulness | ≥ 95% | 91/92 · **98.9%** | N/A | ✅ |
+| Correct clarification or refusal | ≥ 80% | 5/5 · **100%** | 2/5 · 40% | ✅ |
+| Explanation quality (2 blind reviewers) | Average ≥ 4/5 | **3.27/5** | 3.35/5 | ❌ |
+
+**What the numbers say.**
+
+- **The agent met all four automatic targets.** With Python tools it reproduced 60 of 62 reference numbers. The same model reading the CSV as text reproduced 3, for example overall ROAS 3.52× instead of 2.46×. The gap measures the two pipelines as built (input format, instructions and number of model turns also differ), not tool access alone.
+- **Both misses come from one question (Q17).** The agent chose the right function but used the wrong calendar weeks. The one tool-selection miss (Q11) still returned the correct number through a different tool.
+- **Explanation quality missed the 4/5 target, and the agent did not beat the baseline (3.27 vs 3.35).** The two reviewers preferred opposite systems: reviewer 1 gave the agent 2.40 and the baseline 4.10, and reviewer 2 gave 4.13 and 2.60. The small difference in means should not be over-interpreted. The agent's answers are correct but short and template-like (see [Limitations](#limitations)).
+- **Run conditions.** In the first pass, 40 of 60 answers hit the free-tier quota (HTTP 429). Only those were retried; every other answer, including wrong ones, was kept. The final set has 60 answers and no execution errors.
 
 **Metric definitions:**
 
@@ -139,7 +148,7 @@ The purpose is to measure whether tool use improves reliability and analytical p
 3. Check the input files without Gemini (`python -m evaluation.run --check`).
 4. Run the agent with tools and the baseline without tools (`python -m evaluation.run`). Responses are cached in `evaluation/cache/` so an interrupted run continues without repeating paid requests.
 5. Score answers automatically against the references (`evaluation/metrics.py`).
-6. Two reviewers rate explanation quality independently.
+6. Two reviewers rate explanation quality independently, in blind forms where the system names are hidden and the A/B order is shuffled ([`agent/MANUAL_REVIEW_RU.md`](agent/MANUAL_REVIEW_RU.md)).
 7. Review incorrect answers and tool-call failures, and summarise the results.
 
 ## Data
@@ -387,7 +396,8 @@ Not implemented:
 - Questions outside the available data or supported analytical operations are handled through clarification or explicit limitations.
 - The agent identifies associations and contributions to KPI changes but does not establish causal relationships.
 - The 30-question evaluation uses synthetic data, which may produce easier cases than real campaign exports. The real-data test covers two shops and seven questions only, and the public data have no per-channel revenue, so channel-level ROAS was not tested on real data.
-- The agent's answers are short and template-like (numbers plus one line of advice), because the final text is built only from verified tool results.
+- The agent's answers are short and template-like (numbers plus one line of advice), because the final text is built only from verified tool results. Blind reviewers rated explanation quality 3.27/5, below the 4/5 target.
+- The evaluation is a single run on one model version; reviewers left no written comments, so the reasons for their different preferences are unknown.
 - An answer takes roughly 10–30 seconds; the free Gemini tier has per-minute limits, so many questions in a row can return a quota message.
 - The system does not provide real-time advertising optimization or direct integration with advertising platforms.
 
@@ -413,4 +423,4 @@ The Gemini API is used under the Google AI Studio terms of service.
 
 ## Project status
 
-**Current stage:** Final release candidate. The application, analytics, agent, tests and evaluation inputs are merged into `main`; the evaluation results table above is filled in from the final evaluation report.
+**Current stage:** Final release. The application, analytics, agent, tests, evaluation and its results are complete; the results table above comes from the final evaluation report (`agent/EVALUATION.md`).
