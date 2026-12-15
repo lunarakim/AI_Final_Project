@@ -1,0 +1,1168 @@
+date,campaign,channel,impressions,clicks,ad_spend,conversions,revenue
+2026-09-01,Newsletter,Email,515,49,20.71,4,209.89
+2026-09-01,Retargeting,Email,478,50,19.4,3,239.3
+2026-09-01,Autumn Sale,Facebook,12098,211,192.45,4,293.83
+2026-09-01,Brand Awareness,Facebook,11601,192,171.76,1,64.03
+2026-09-01,Retargeting,Facebook,4767,89,83.88,4,313.21
+2026-09-01,Autumn Sale,Google Ads,5792,281,311.17,14,921.48
+2026-09-01,Retargeting,Google Ads,1691,86,97.81,11,790.41
+2026-09-01,Autumn Sale,Instagram,12053,182,194.48,8,670.63
+2026-09-01,Brand Awareness,Instagram,11186,157,163.99,2,121.41
+2026-09-01,Autumn Sale,TikTok,14583,159,90.2,4,318.41
+2026-09-01,Brand Awareness,TikTok,10593,130,76.99,0,0.0
+2026-09-02,Newsletter,Email,489,52,19.51,2,92.55
+2026-09-02,Retargeting,Email,372,41,15.9,1,78.42
+2026-09-02,Autumn Sale,Facebook,11423,209,183.86,8,687.18
+2026-09-02,Brand Awareness,Facebook,10490,181,162.47,2,101.37
+2026-09-02,Retargeting,Facebook,6221,108,92.43,4,266.19
+2026-09-02,Autumn Sale,Google Ads,4516,236,277.86,12,1057.6
+2026-09-02,Retargeting,Google Ads,2034,93,108.64,10,727.15
+2026-09-02,Autumn Sale,Instagram,13754,197,192.48,4,313.94
+2026-09-02,Brand Awareness,Instagram,10312,140,126.09,2,109.61
+2026-09-02,Autumn Sale,TikTok,15805,173,87.24,2,162.3
+2026-09-02,Brand Awareness,TikTok,10276,119,72.87,1,54.65
+2026-09-03,Newsletter,Email,345,47,17.81,4,239.24
+2026-09-03,Retargeting,Email,472,42,15.76,2,138.29
+2026-09-03,Autumn Sale,Facebook,12749,230,211.15,8,624.86
+2026-09-03,Brand Awareness,Facebook,9352,166,142.71,2,121.9
+2026-09-03,Retargeting,Facebook,4240,83,77.46,6,602.23
+2026-09-03,Autumn Sale,Google Ads,6084,258,316.05,15,1208.69
+2026-09-03,Retargeting,Google Ads,1835,88,95.43,3,194.23
+2026-09-03,Autumn Sale,Instagram,9912,152,154.77,5,434.84
+2026-09-03,Brand Awareness,Instagram,12532,159,147.17,1,59.68
+2026-09-03,Autumn Sale,TikTok,16330,174,107.85,1,72.92
+2026-09-03,Brand Awareness,TikTok,12991,172,95.82,2,106.59
+2026-09-04,Newsletter,Email,394,48,18.87,3,188.61
+2026-09-04,Retargeting,Email,293,31,13.47,2,147.57
+2026-09-04,Autumn Sale,Facebook,12965,223,208.0,7,492.82
+2026-09-04,Brand Awareness,Facebook,8533,155,156.2,2,97.76
+2026-09-04,Retargeting,Facebook,6984,121,107.61,9,604.26
+2026-09-04,Autumn Sale,Google Ads,4447,208,269.19,9,717.07
+2026-09-04,Retargeting,Google Ads,2461,98,120.24,7,619.24
+2026-09-04,Autumn Sale,Instagram,10300,157,178.66,8,658.56
+2026-09-04,Brand Awareness,Instagram,11973,159,149.13,0,0.0
+2026-09-04,Autumn Sale,TikTok,19015,219,122.82,3,250.51
+2026-09-04,Brand Awareness,TikTok,14704,177,87.9,0,0.0
+2026-09-05,Newsletter,Email,410,42,17.11,0,0.0
+2026-09-05,Retargeting,Email,462,49,18.07,2,178.31
+2026-09-05,Autumn Sale,Facebook,10045,185,167.91,11,1061.68
+2026-09-05,Brand Awareness,Facebook,6579,128,113.26,0,0.0
+2026-09-05,Retargeting,Facebook,3664,58,62.37,5,450.62
+2026-09-05,Autumn Sale,Google Ads,4999,220,250.32,10,814.25
+2026-09-05,Retargeting,Google Ads,1576,65,74.83,7,440.37
+2026-09-05,Autumn Sale,Instagram,10572,137,134.27,6,495.39
+2026-09-05,Brand Awareness,Instagram,9558,140,125.47,0,0.0
+2026-09-05,Autumn Sale,TikTok,17882,201,104.78,2,157.42
+2026-09-05,Brand Awareness,TikTok,8359,111,63.62,0,0.0
+2026-09-06,Newsletter,Email,348,46,19.57,0,0.0
+2026-09-06,Retargeting,Email,303,30,12.26,1,85.41
+2026-09-06,Autumn Sale,Facebook,12708,240,220.64,5,438.87
+2026-09-06,Brand Awareness,Facebook,6518,132,136.73,1,71.43
+2026-09-06,Retargeting,Facebook,3038,65,60.24,4,327.07
+2026-09-06,Autumn Sale,Google Ads,5131,240,327.81,6,429.47
+2026-09-06,Retargeting,Google Ads,1157,53,62.47,3,216.79
+2026-09-06,Autumn Sale,Instagram,11950,171,157.09,7,562.95
+2026-09-06,Brand Awareness,Instagram,8584,125,134.4,1,55.96
+2026-09-06,Autumn Sale,TikTok,13844,162,88.91,2,185.36
+2026-09-06,Brand Awareness,TikTok,11944,155,77.77,1,60.42
+2026-09-07,Newsletter,Email,323,34,15.73,0,0.0
+2026-09-07,Retargeting,Email,378,41,15.49,1,77.93
+2026-09-07,Autumn Sale,Facebook,13788,249,206.9,9,673.26
+2026-09-07,Brand Awareness,Facebook,11475,204,169.12,2,111.4
+2026-09-07,Retargeting,Facebook,4243,85,81.71,9,691.01
+2026-09-07,Autumn Sale,Google Ads,6365,272,297.6,13,1108.46
+2026-09-07,Retargeting,Google Ads,1936,101,107.35,10,816.26
+2026-09-07,Autumn Sale,Instagram,10350,165,181.68,5,412.36
+2026-09-07,Brand Awareness,Instagram,8148,133,135.91,0,0.0
+2026-09-07,Autumn Sale,TikTok,13824,195,110.95,3,226.22
+2026-09-07,Brand Awareness,TikTok,12220,155,91.43,1,58.78
+2026-09-08,Newsletter,Email,485,56,20.97,5,228.99
+2026-09-08,Retargeting,Email,359,37,12.56,4,291.57
+2026-09-08,Autumn Sale,Facebook,16636,260,239.61,18,1447.85
+2026-09-08,Brand Awareness,Facebook,7589,156,153.6,0,0.0
+2026-09-08,Retargeting,Facebook,4857,95,84.75,7,461.16
+2026-09-08,Autumn Sale,Google Ads,5920,227,247.52,10,835.96
+2026-09-08,Retargeting,Google Ads,1637,80,97.87,11,869.14
+2026-09-08,Autumn Sale,Instagram,9881,159,165.37,13,973.34
+2026-09-08,Brand Awareness,Instagram,12685,175,176.45,0,0.0
+2026-09-08,Autumn Sale,TikTok,15800,194,113.53,0,0.0
+2026-09-08,Brand Awareness,TikTok,10765,140,75.28,2,104.51
+2026-09-09,Newsletter,Email,491,50,19.86,2,101.02
+2026-09-09,Retargeting,Email,318,34,13.12,2,167.54
+2026-09-09,Autumn Sale,Facebook,14353,267,236.85,6,547.77
+2026-09-09,Brand Awareness,Facebook,8332,144,133.64,1,61.12
+2026-09-09,Retargeting,Facebook,5676,94,87.23,5,304.79
+2026-09-09,Autumn Sale,Google Ads,6868,293,335.35,21,1573.6
+2026-09-09,Retargeting,Google Ads,1636,82,100.84,7,542.78
+2026-09-09,Autumn Sale,Instagram,11324,189,167.95,7,626.03
+2026-09-09,Brand Awareness,Instagram,9949,166,161.57,1,60.04
+2026-09-09,Autumn Sale,TikTok,17543,218,118.67,3,295.4
+2026-09-09,Brand Awareness,TikTok,14946,207,116.09,2,127.18
+2026-09-10,Newsletter,Email,513,52,18.2,3,162.07
+2026-09-10,Retargeting,Email,486,49,18.24,8,588.63
+2026-09-10,Autumn Sale,Facebook,14878,223,216.82,2,131.12
+2026-09-10,Brand Awareness,Facebook,9798,204,177.52,2,123.14
+2026-09-10,Retargeting,Facebook,5352,103,96.21,5,410.23
+2026-09-10,Autumn Sale,Google Ads,5312,248,324.94,9,753.44
+2026-09-10,Retargeting,Google Ads,2266,99,105.74,10,743.57
+2026-09-10,Autumn Sale,Instagram,7985,131,146.26,4,275.36
+2026-09-10,Brand Awareness,Instagram,13623,186,180.98,3,188.33
+2026-09-10,Autumn Sale,TikTok,10009,153,80.58,3,226.94
+2026-09-10,Brand Awareness,TikTok,10817,123,71.48,0,0.0
+2026-09-11,Newsletter,Email,421,44,17.15,6,338.07
+2026-09-11,Retargeting,Email,342,43,15.35,3,219.39
+2026-09-11,Autumn Sale,Facebook,13767,262,243.62,11,1078.61
+2026-09-11,Brand Awareness,Facebook,13159,211,156.69,3,161.7
+2026-09-11,Retargeting,Facebook,6208,111,89.5,6,411.28
+2026-09-11,Autumn Sale,Google Ads,5334,245,291.02,10,858.59
+2026-09-11,Retargeting,Google Ads,1964,87,111.41,12,950.74
+2026-09-11,Autumn Sale,Instagram,12723,177,173.18,8,565.11
+2026-09-11,Brand Awareness,Instagram,10423,139,163.43,1,61.43
+2026-09-11,Autumn Sale,TikTok,15393,191,104.86,3,222.31
+2026-09-11,Brand Awareness,TikTok,17232,212,106.16,1,50.86
+2026-09-12,Newsletter,Email,321,34,13.81,2,108.1
+2026-09-12,Retargeting,Email,140,20,9.54,1,61.79
+2026-09-12,Autumn Sale,Facebook,9677,188,177.18,2,135.18
+2026-09-12,Brand Awareness,Facebook,7870,139,122.84,0,0.0
+2026-09-12,Retargeting,Facebook,5268,91,78.7,7,473.12
+2026-09-12,Autumn Sale,Google Ads,3861,164,206.08,4,300.53
+2026-09-12,Retargeting,Google Ads,1927,87,101.17,8,563.95
+2026-09-12,Autumn Sale,Instagram,11200,172,158.67,7,585.56
+2026-09-12,Brand Awareness,Instagram,9511,153,135.78,5,305.2
+2026-09-12,Autumn Sale,TikTok,14199,183,91.3,0,0.0
+2026-09-12,Brand Awareness,TikTok,10421,133,72.44,3,158.52
+2026-09-13,Newsletter,Email,302,37,15.02,2,100.43
+2026-09-13,Retargeting,Email,360,38,14.82,1,81.17
+2026-09-13,Autumn Sale,Facebook,11247,196,195.36,12,958.32
+2026-09-13,Brand Awareness,Facebook,10144,175,152.62,1,58.54
+2026-09-13,Retargeting,Facebook,4745,84,78.22,5,399.19
+2026-09-13,Autumn Sale,Google Ads,5930,283,311.5,6,440.05
+2026-09-13,Retargeting,Google Ads,1471,72,78.02,4,380.71
+2026-09-13,Autumn Sale,Instagram,9208,137,133.48,3,204.19
+2026-09-13,Brand Awareness,Instagram,12382,171,142.93,0,0.0
+2026-09-13,Autumn Sale,TikTok,21970,204,108.07,3,246.63
+2026-09-13,Brand Awareness,TikTok,11308,133,68.15,0,0.0
+2026-09-14,Newsletter,Email,452,52,22.16,1,58.61
+2026-09-14,Retargeting,Email,534,47,16.53,2,168.92
+2026-09-14,Autumn Sale,Facebook,12539,221,198.72,8,547.37
+2026-09-14,Brand Awareness,Facebook,9406,171,132.71,3,215.45
+2026-09-14,Retargeting,Facebook,5673,105,93.46,2,162.13
+2026-09-14,Autumn Sale,Google Ads,5665,272,320.8,4,343.26
+2026-09-14,Retargeting,Google Ads,2485,100,109.65,11,829.82
+2026-09-14,Autumn Sale,Instagram,14399,195,190.01,4,358.21
+2026-09-14,Brand Awareness,Instagram,11954,164,159.59,0,0.0
+2026-09-14,Autumn Sale,TikTok,17272,189,92.54,1,82.29
+2026-09-14,Brand Awareness,TikTok,8643,124,80.79,0,0.0
+2026-09-15,Newsletter,Email,513,53,20.62,5,264.16
+2026-09-15,Retargeting,Email,413,38,15.95,0,0.0
+2026-09-15,Autumn Sale,Facebook,12161,259,210.47,11,1008.12
+2026-09-15,Brand Awareness,Facebook,9629,174,170.33,2,107.68
+2026-09-15,Retargeting,Facebook,5809,103,85.4,3,198.56
+2026-09-15,Autumn Sale,Google Ads,5562,259,327.86,10,806.72
+2026-09-15,Retargeting,Google Ads,2130,96,124.07,12,903.99
+2026-09-15,Autumn Sale,Instagram,10720,161,180.44,3,215.14
+2026-09-15,Brand Awareness,Instagram,8850,151,156.33,1,59.21
+2026-09-15,Autumn Sale,TikTok,22213,234,129.35,0,0.0
+2026-09-15,Brand Awareness,TikTok,12068,148,79.67,0,0.0
+2026-09-16,Newsletter,Email,447,49,19.05,0,0.0
+2026-09-16,Retargeting,Email,354,43,16.61,6,428.49
+2026-09-16,Autumn Sale,Facebook,17199,257,195.71,12,962.97
+2026-09-16,Brand Awareness,Facebook,9995,185,167.28,0,0.0
+2026-09-16,Retargeting,Facebook,6579,120,107.99,7,721.46
+2026-09-16,Autumn Sale,Google Ads,6250,251,308.92,8,738.96
+2026-09-16,Retargeting,Google Ads,1953,85,118.68,14,1053.74
+2026-09-16,Autumn Sale,Instagram,13586,156,172.55,7,654.64
+2026-09-16,Brand Awareness,Instagram,11475,184,157.85,0,0.0
+2026-09-16,Autumn Sale,TikTok,18329,204,109.18,4,309.73
+2026-09-16,Brand Awareness,TikTok,15005,168,93.1,0,0.0
+2026-09-17,Newsletter,Email,489,53,20.29,2,108.15
+2026-09-17,Retargeting,Email,309,32,14.74,1,73.33
+2026-09-17,Autumn Sale,Facebook,13649,245,219.11,12,1055.42
+2026-09-17,Brand Awareness,Facebook,8785,142,128.69,0,0.0
+2026-09-17,Retargeting,Facebook,5441,84,78.9,5,378.87
+2026-09-17,Autumn Sale,Google Ads,7276,271,327.24,8,639.21
+2026-09-17,Retargeting,Google Ads,1811,79,95.22,10,700.97
+2026-09-17,Autumn Sale,Instagram,12493,168,153.16,3,271.82
+2026-09-17,Brand Awareness,Instagram,10146,168,160.34,2,138.53
+2026-09-17,Autumn Sale,TikTok,26383,267,120.28,4,302.64
+2026-09-17,Brand Awareness,TikTok,16595,165,101.23,0,0.0
+2026-09-18,Newsletter,Email,460,53,19.03,5,235.97
+2026-09-18,Retargeting,Email,427,49,19.63,2,151.98
+2026-09-18,Autumn Sale,Facebook,13573,252,258.77,9,641.73
+2026-09-18,Brand Awareness,Facebook,8307,149,133.0,5,292.42
+2026-09-18,Retargeting,Facebook,6681,112,92.66,7,500.19
+2026-09-18,Autumn Sale,Google Ads,5888,267,315.27,8,669.35
+2026-09-18,Retargeting,Google Ads,1792,56,70.35,5,392.33
+2026-09-18,Autumn Sale,Instagram,9781,160,173.16,8,699.32
+2026-09-18,Brand Awareness,Instagram,8437,127,137.22,0,0.0
+2026-09-18,Autumn Sale,TikTok,18134,224,136.12,3,248.2
+2026-09-18,Brand Awareness,TikTok,15748,171,98.86,1,67.01
+2026-09-19,Newsletter,Email,364,38,16.01,3,182.1
+2026-09-19,Retargeting,Email,343,34,12.01,3,226.18
+2026-09-19,Autumn Sale,Facebook,13176,226,199.0,6,556.53
+2026-09-19,Brand Awareness,Facebook,7310,140,123.38,1,61.93
+2026-09-19,Retargeting,Facebook,3958,74,71.1,4,346.55
+2026-09-19,Autumn Sale,Google Ads,4388,205,262.12,4,278.08
+2026-09-19,Retargeting,Google Ads,1421,64,80.88,3,240.59
+2026-09-19,Autumn Sale,Instagram,11188,166,184.49,5,431.88
+2026-09-19,Brand Awareness,Instagram,10453,127,133.93,3,144.74
+2026-09-19,Autumn Sale,TikTok,15425,201,112.12,3,223.12
+2026-09-19,Brand Awareness,TikTok,11334,151,83.23,2,122.46
+2026-09-20,Newsletter,Email,308,33,14.13,2,110.09
+2026-09-20,Retargeting,Email,265,29,13.47,3,201.27
+2026-09-20,Autumn Sale,Facebook,13729,229,207.97,6,454.87
+2026-09-20,Brand Awareness,Facebook,9495,156,124.04,0,0.0
+2026-09-20,Retargeting,Facebook,4206,71,70.41,1,67.38
+2026-09-20,Autumn Sale,Google Ads,3862,186,238.49,7,617.28
+2026-09-20,Retargeting,Google Ads,1551,73,89.3,6,520.43
+2026-09-20,Autumn Sale,Instagram,10911,171,158.76,7,548.69
+2026-09-20,Brand Awareness,Instagram,10799,187,178.61,0,0.0
+2026-09-20,Autumn Sale,TikTok,16162,169,113.4,1,81.21
+2026-09-20,Brand Awareness,TikTok,13104,159,88.41,1,52.17
+2026-09-21,Newsletter,Email,422,44,15.14,3,176.79
+2026-09-21,Retargeting,Email,363,39,15.01,0,0.0
+2026-09-21,Autumn Sale,Facebook,14616,290,271.95,9,806.14
+2026-09-21,Brand Awareness,Facebook,11783,207,185.53,3,164.6
+2026-09-21,Retargeting,Facebook,6114,114,100.25,4,313.82
+2026-09-21,Autumn Sale,Google Ads,6430,271,330.03,25,1986.63
+2026-09-21,Retargeting,Google Ads,2003,88,96.79,5,377.97
+2026-09-21,Autumn Sale,Instagram,11329,179,188.38,5,429.03
+2026-09-21,Brand Awareness,Instagram,8883,153,145.34,1,68.25
+2026-09-21,Autumn Sale,TikTok,16019,219,113.31,2,185.66
+2026-09-21,Brand Awareness,TikTok,15301,182,100.74,1,71.25
+2026-09-22,Newsletter,Email,360,46,17.26,1,48.19
+2026-09-22,Retargeting,Email,289,33,13.69,2,131.44
+2026-09-22,Autumn Sale,Facebook,16101,274,252.55,9,728.01
+2026-09-22,Brand Awareness,Facebook,10221,196,166.2,0,0.0
+2026-09-22,Retargeting,Facebook,4788,78,69.59,7,447.37
+2026-09-22,Autumn Sale,Google Ads,5458,272,317.52,16,1303.78
+2026-09-22,Retargeting,Google Ads,2223,96,134.3,4,267.43
+2026-09-22,Autumn Sale,Instagram,13203,155,175.03,3,213.14
+2026-09-22,Brand Awareness,Instagram,8778,140,144.42,2,139.86
+2026-09-22,Autumn Sale,TikTok,23156,239,129.24,3,220.2
+2026-09-22,Brand Awareness,TikTok,16389,212,114.26,0,0.0
+2026-09-23,Newsletter,Email,555,63,23.99,3,154.95
+2026-09-23,Retargeting,Email,324,36,13.11,2,138.57
+2026-09-23,Autumn Sale,Facebook,10878,246,206.57,7,611.93
+2026-09-23,Brand Awareness,Facebook,8303,159,150.48,0,0.0
+2026-09-23,Retargeting,Facebook,5831,111,95.5,10,709.9
+2026-09-23,Autumn Sale,Google Ads,5118,228,283.0,14,1046.98
+2026-09-23,Retargeting,Google Ads,1931,94,116.75,4,316.14
+2026-09-23,Autumn Sale,Instagram,11956,167,165.02,2,139.4
+2026-09-23,Brand Awareness,Instagram,8155,116,133.02,0,0.0
+2026-09-23,Autumn Sale,TikTok,22445,239,109.98,5,398.23
+2026-09-23,Brand Awareness,TikTok,17294,204,97.55,0,0.0
+2026-09-24,Newsletter,Email,480,40,17.75,2,97.76
+2026-09-24,Retargeting,Email,238,32,12.79,2,152.57
+2026-09-24,Autumn Sale,Facebook,13768,237,227.65,10,790.81
+2026-09-24,Brand Awareness,Facebook,11204,163,142.3,1,65.29
+2026-09-24,Retargeting,Facebook,4514,88,67.44,1,76.9
+2026-09-24,Autumn Sale,Google Ads,5135,275,329.22,9,795.67
+2026-09-24,Retargeting,Google Ads,1457,68,93.06,2,169.02
+2026-09-24,Autumn Sale,Instagram,9370,150,158.29,6,559.75
+2026-09-24,Brand Awareness,Instagram,9730,130,124.16,1,60.32
+2026-09-24,Autumn Sale,TikTok,24726,308,164.61,4,320.75
+2026-09-24,Brand Awareness,TikTok,10742,139,80.79,0,0.0
+2026-09-25,Newsletter,Email,533,64,22.32,2,114.23
+2026-09-25,Retargeting,Email,364,38,15.79,7,661.42
+2026-09-25,Autumn Sale,Facebook,15210,236,219.59,10,741.42
+2026-09-25,Brand Awareness,Facebook,9276,183,156.0,3,175.51
+2026-09-25,Retargeting,Facebook,4109,97,92.56,8,553.99
+2026-09-25,Autumn Sale,Google Ads,6189,290,330.41,11,1057.37
+2026-09-25,Retargeting,Google Ads,1470,68,87.9,8,722.62
+2026-09-25,Autumn Sale,Instagram,12704,163,163.61,2,176.25
+2026-09-25,Brand Awareness,Instagram,11391,177,160.47,2,125.73
+2026-09-25,Autumn Sale,TikTok,25227,299,145.01,2,132.61
+2026-09-25,Brand Awareness,TikTok,16496,190,100.37,0,0.0
+2026-09-26,Newsletter,Email,420,51,22.21,2,107.64
+2026-09-26,Retargeting,Email,291,34,13.71,6,506.49
+2026-09-26,Autumn Sale,Facebook,14807,227,211.26,5,414.85
+2026-09-26,Brand Awareness,Facebook,8053,138,122.64,0,0.0
+2026-09-26,Retargeting,Facebook,5463,103,88.8,5,451.76
+2026-09-26,Autumn Sale,Google Ads,3256,166,222.74,9,618.8
+2026-09-26,Retargeting,Google Ads,1912,89,98.74,8,561.01
+2026-09-26,Autumn Sale,Instagram,10101,156,159.01,9,813.91
+2026-09-26,Brand Awareness,Instagram,8273,124,131.48,0,0.0
+2026-09-26,Autumn Sale,TikTok,13469,159,85.36,1,80.76
+2026-09-26,Brand Awareness,TikTok,17851,243,118.02,0,0.0
+2026-09-27,Newsletter,Email,547,48,19.46,4,216.45
+2026-09-27,Retargeting,Email,321,34,13.55,2,148.3
+2026-09-27,Autumn Sale,Facebook,11291,217,211.14,5,389.31
+2026-09-27,Brand Awareness,Facebook,8597,185,168.02,2,132.13
+2026-09-27,Retargeting,Facebook,5499,96,98.32,6,435.59
+2026-09-27,Autumn Sale,Google Ads,3863,200,248.67,10,730.31
+2026-09-27,Retargeting,Google Ads,1578,82,88.76,8,617.66
+2026-09-27,Autumn Sale,Instagram,11148,142,133.06,4,317.34
+2026-09-27,Brand Awareness,Instagram,7958,125,116.88,2,120.48
+2026-09-27,Autumn Sale,TikTok,25111,266,115.57,3,224.57
+2026-09-27,Brand Awareness,TikTok,15186,158,78.3,1,60.66
+2026-09-28,Newsletter,Email,652,58,23.09,3,174.42
+2026-09-28,Retargeting,Email,215,29,11.65,1,75.51
+2026-09-28,Autumn Sale,Facebook,14244,265,240.74,11,811.57
+2026-09-28,Brand Awareness,Facebook,11193,165,160.2,0,0.0
+2026-09-28,Retargeting,Facebook,4353,81,81.18,5,394.18
+2026-09-28,Autumn Sale,Google Ads,8341,361,385.79,13,1087.87
+2026-09-28,Retargeting,Google Ads,1945,94,103.95,8,566.97
+2026-09-28,Autumn Sale,Instagram,13999,217,194.45,5,376.09
+2026-09-28,Brand Awareness,Instagram,8462,123,137.67,2,105.71
+2026-09-28,Autumn Sale,TikTok,25601,276,144.61,1,71.64
+2026-09-28,Brand Awareness,TikTok,12228,144,78.19,1,66.84
+2026-09-29,Newsletter,Email,448,46,19.64,2,93.54
+2026-09-29,Retargeting,Email,407,40,15.25,2,140.77
+2026-09-29,Autumn Sale,Facebook,19084,313,246.17,15,1169.1
+2026-09-29,Brand Awareness,Facebook,7385,143,130.45,1,60.15
+2026-09-29,Retargeting,Facebook,4252,83,80.17,4,288.47
+2026-09-29,Autumn Sale,Google Ads,5967,239,311.35,7,508.77
+2026-09-29,Retargeting,Google Ads,1843,80,91.67,10,704.32
+2026-09-29,Autumn Sale,Instagram,12732,189,193.56,6,468.77
+2026-09-29,Brand Awareness,Instagram,9478,142,146.09,2,105.77
+2026-09-29,Autumn Sale,TikTok,18059,229,118.45,1,68.4
+2026-09-29,Brand Awareness,TikTok,19133,184,110.39,0,0.0
+2026-09-30,Newsletter,Email,336,37,16.18,2,94.95
+2026-09-30,Retargeting,Email,536,61,21.28,1,79.46
+2026-09-30,Autumn Sale,Facebook,12788,214,189.98,14,1171.85
+2026-09-30,Brand Awareness,Facebook,7754,157,150.84,3,201.58
+2026-09-30,Retargeting,Facebook,5181,94,84.89,11,870.09
+2026-09-30,Autumn Sale,Google Ads,4266,174,226.44,7,487.5
+2026-09-30,Retargeting,Google Ads,1975,87,106.29,10,771.93
+2026-09-30,Autumn Sale,Instagram,10134,178,181.87,7,556.93
+2026-09-30,Brand Awareness,Instagram,6357,99,113.22,2,106.22
+2026-09-30,Autumn Sale,TikTok,26802,279,169.93,2,183.27
+2026-09-30,Brand Awareness,TikTok,15025,180,100.69,1,66.87
+2026-10-01,Newsletter,Email,527,46,18.85,2,133.06
+2026-10-01,Retargeting,Email,260,30,12.38,3,191.44
+2026-10-01,Autumn Sale,Facebook,12668,224,221.81,10,760.48
+2026-10-01,Brand Awareness,Facebook,10872,182,168.89,0,0.0
+2026-10-01,New Collection,Facebook,7138,108,118.21,0,0.0
+2026-10-01,Retargeting,Facebook,5347,99,89.88,9,669.0
+2026-10-01,Autumn Sale,Google Ads,6706,322,318.67,12,965.15
+2026-10-01,Retargeting,Google Ads,1355,73,87.63,13,909.43
+2026-10-01,Autumn Sale,Instagram,13511,195,203.88,6,410.37
+2026-10-01,Brand Awareness,Instagram,8136,138,132.63,0,0.0
+2026-10-01,New Collection,Instagram,8085,115,103.5,1,93.77
+2026-10-01,Autumn Sale,TikTok,25353,328,157.16,7,710.97
+2026-10-01,Brand Awareness,TikTok,15805,187,105.46,2,113.75
+2026-10-02,Newsletter,Email,398,40,17.28,3,157.72
+2026-10-02,Retargeting,Email,315,32,12.73,1,72.14
+2026-10-02,Autumn Sale,Facebook,10113,180,171.23,11,891.21
+2026-10-02,Brand Awareness,Facebook,12098,191,179.1,2,111.06
+2026-10-02,New Collection,Facebook,8212,133,113.86,3,266.13
+2026-10-02,Retargeting,Facebook,6288,98,87.18,6,493.1
+2026-10-02,Autumn Sale,Google Ads,4633,231,284.11,14,1056.79
+2026-10-02,Retargeting,Google Ads,1698,77,89.33,8,594.57
+2026-10-02,Autumn Sale,Instagram,10666,170,163.16,3,266.5
+2026-10-02,Brand Awareness,Instagram,9523,136,139.97,0,0.0
+2026-10-02,New Collection,Instagram,9459,128,153.47,1,80.01
+2026-10-02,Autumn Sale,TikTok,16845,245,128.25,1,80.78
+2026-10-02,Brand Awareness,TikTok,17812,202,105.61,0,0.0
+2026-10-03,Newsletter,Email,401,46,17.12,2,110.97
+2026-10-03,Retargeting,Email,322,34,13.45,3,185.68
+2026-10-03,Autumn Sale,Facebook,11000,177,162.71,8,693.94
+2026-10-03,Brand Awareness,Facebook,8300,150,135.01,2,98.71
+2026-10-03,New Collection,Facebook,6973,115,117.81,5,484.92
+2026-10-03,Retargeting,Facebook,4702,80,71.51,3,224.11
+2026-10-03,Autumn Sale,Google Ads,4440,237,257.21,12,988.93
+2026-10-03,Retargeting,Google Ads,1580,69,84.92,8,580.77
+2026-10-03,Autumn Sale,Instagram,13387,182,150.46,6,541.9
+2026-10-03,Brand Awareness,Instagram,6537,98,100.61,0,0.0
+2026-10-03,New Collection,Instagram,6563,105,116.52,4,385.09
+2026-10-03,Autumn Sale,TikTok,24823,307,148.89,2,135.55
+2026-10-03,Brand Awareness,TikTok,14132,178,105.86,1,48.6
+2026-10-04,Newsletter,Email,323,34,14.11,3,156.1
+2026-10-04,Retargeting,Email,273,29,12.43,1,81.83
+2026-10-04,Autumn Sale,Facebook,12776,198,191.5,6,391.51
+2026-10-04,Brand Awareness,Facebook,8701,139,119.19,3,149.92
+2026-10-04,New Collection,Facebook,8063,117,96.72,0,0.0
+2026-10-04,Retargeting,Facebook,3209,64,65.3,7,533.32
+2026-10-04,Autumn Sale,Google Ads,4255,222,261.81,9,678.93
+2026-10-04,Retargeting,Google Ads,1345,63,83.3,6,480.49
+2026-10-04,Autumn Sale,Instagram,11292,163,149.33,4,300.12
+2026-10-04,Brand Awareness,Instagram,6937,120,139.17,0,0.0
+2026-10-04,New Collection,Instagram,7169,92,93.52,3,299.13
+2026-10-04,Autumn Sale,TikTok,19634,252,135.46,1,74.65
+2026-10-04,Brand Awareness,TikTok,18230,221,117.2,0,0.0
+2026-10-05,Newsletter,Email,437,47,18.52,3,173.2
+2026-10-05,Retargeting,Email,303,38,14.29,1,88.05
+2026-10-05,Autumn Sale,Facebook,14440,248,225.88,13,961.92
+2026-10-05,Brand Awareness,Facebook,10819,182,149.4,2,105.64
+2026-10-05,New Collection,Facebook,9718,170,139.39,2,182.98
+2026-10-05,Retargeting,Facebook,4992,98,81.59,4,252.61
+2026-10-05,Autumn Sale,Google Ads,6078,270,341.16,17,1210.94
+2026-10-05,Retargeting,Google Ads,2163,109,113.11,10,665.7
+2026-10-05,Autumn Sale,Instagram,15886,178,186.04,6,353.9
+2026-10-05,Brand Awareness,Instagram,13845,167,151.72,0,0.0
+2026-10-05,New Collection,Instagram,10533,148,128.74,3,243.71
+2026-10-05,Autumn Sale,TikTok,20902,243,145.5,4,286.85
+2026-10-05,Brand Awareness,TikTok,19002,209,107.36,0,0.0
+2026-10-06,Newsletter,Email,578,65,21.4,3,188.06
+2026-10-06,Retargeting,Email,373,39,15.56,6,430.11
+2026-10-06,Autumn Sale,Facebook,11158,238,216.87,7,604.81
+2026-10-06,Brand Awareness,Facebook,8017,148,138.48,1,67.13
+2026-10-06,New Collection,Facebook,6993,125,113.69,5,388.41
+2026-10-06,Retargeting,Facebook,5094,101,93.42,9,701.99
+2026-10-06,Autumn Sale,Google Ads,6008,259,308.71,11,859.49
+2026-10-06,Retargeting,Google Ads,2167,90,102.41,5,389.94
+2026-10-06,Autumn Sale,Instagram,7802,137,139.44,4,325.51
+2026-10-06,Brand Awareness,Instagram,9589,162,148.31,1,52.87
+2026-10-06,New Collection,Instagram,8239,131,124.58,6,540.79
+2026-10-06,Autumn Sale,TikTok,22903,268,148.03,4,310.86
+2026-10-06,Brand Awareness,TikTok,21104,253,146.98,2,121.93
+2026-10-07,Newsletter,Email,430,48,20.47,2,111.05
+2026-10-07,Retargeting,Email,238,27,12.61,2,145.44
+2026-10-07,Autumn Sale,Facebook,13376,218,212.85,6,526.39
+2026-10-07,Brand Awareness,Facebook,8416,151,146.92,3,176.51
+2026-10-07,New Collection,Facebook,8907,153,137.22,3,282.93
+2026-10-07,Retargeting,Facebook,7190,108,93.84,9,605.12
+2026-10-07,Autumn Sale,Google Ads,5156,223,282.75,9,775.06
+2026-10-07,Retargeting,Google Ads,1085,65,86.33,7,527.83
+2026-10-07,Autumn Sale,Instagram,11656,162,189.42,4,289.71
+2026-10-07,Brand Awareness,Instagram,13080,161,143.97,0,0.0
+2026-10-07,New Collection,Instagram,9502,127,131.26,4,398.75
+2026-10-07,Autumn Sale,TikTok,24910,302,173.2,3,259.13
+2026-10-07,Brand Awareness,TikTok,15499,187,102.84,0,0.0
+2026-10-08,Newsletter,Email,512,52,21.5,3,153.17
+2026-10-08,Retargeting,Email,306,32,15.35,2,166.91
+2026-10-08,Autumn Sale,Facebook,17601,295,232.04,5,388.97
+2026-10-08,Brand Awareness,Facebook,8019,139,151.77,3,166.18
+2026-10-08,New Collection,Facebook,7799,129,124.05,6,552.25
+2026-10-08,Retargeting,Facebook,6204,103,93.53,5,373.95
+2026-10-08,Autumn Sale,Google Ads,6165,256,329.62,7,653.46
+2026-10-08,Retargeting,Google Ads,1758,80,96.94,11,891.26
+2026-10-08,Autumn Sale,Instagram,10882,147,164.57,2,163.42
+2026-10-08,Brand Awareness,Instagram,8575,140,143.8,2,136.1
+2026-10-08,New Collection,Instagram,7527,124,115.01,1,91.15
+2026-10-08,Autumn Sale,TikTok,22518,296,169.42,2,168.02
+2026-10-08,Brand Awareness,TikTok,14180,223,119.88,1,55.83
+2026-10-09,Newsletter,Email,477,53,20.22,4,197.09
+2026-10-09,Retargeting,Email,442,44,16.37,2,152.62
+2026-10-09,Autumn Sale,Facebook,15225,231,261.33,13,977.85
+2026-10-09,Brand Awareness,Facebook,7489,135,120.05,1,55.31
+2026-10-09,New Collection,Facebook,7742,138,125.21,4,310.3
+2026-10-09,Retargeting,Facebook,5705,98,87.68,6,475.39
+2026-10-09,Autumn Sale,Google Ads,4936,253,281.8,11,934.88
+2026-10-09,Retargeting,Google Ads,2811,105,128.99,15,945.29
+2026-10-09,Autumn Sale,Instagram,11815,172,158.01,3,248.18
+2026-10-09,Brand Awareness,Instagram,9381,142,140.6,1,66.85
+2026-10-09,New Collection,Instagram,7440,127,137.44,1,82.53
+2026-10-09,Autumn Sale,TikTok,22732,287,164.35,1,77.07
+2026-10-09,Brand Awareness,TikTok,17707,222,118.25,0,0.0
+2026-10-10,Newsletter,Email,296,41,17.76,2,93.92
+2026-10-10,Retargeting,Email,230,26,11.06,2,158.5
+2026-10-10,Autumn Sale,Facebook,15480,245,202.71,10,729.43
+2026-10-10,Brand Awareness,Facebook,6191,113,95.86,0,0.0
+2026-10-10,New Collection,Facebook,6765,136,123.23,1,94.22
+2026-10-10,Retargeting,Facebook,3790,73,65.68,5,415.84
+2026-10-10,Autumn Sale,Google Ads,4508,215,262.27,13,1069.24
+2026-10-10,Retargeting,Google Ads,1771,74,78.9,1,84.27
+2026-10-10,Autumn Sale,Instagram,8812,131,131.24,2,155.19
+2026-10-10,Brand Awareness,Instagram,9058,133,140.17,1,57.33
+2026-10-10,New Collection,Instagram,4471,81,73.56,2,147.61
+2026-10-10,Autumn Sale,TikTok,30175,315,162.54,3,252.11
+2026-10-10,Brand Awareness,TikTok,17133,219,110.58,0,0.0
+2026-10-11,Newsletter,Email,392,43,18.38,4,195.41
+2026-10-11,Retargeting,Email,243,30,13.41,1,59.1
+2026-10-11,Autumn Sale,Facebook,11557,193,213.77,3,232.76
+2026-10-11,Brand Awareness,Facebook,8632,180,135.66,0,0.0
+2026-10-11,New Collection,Facebook,6310,106,94.58,1,97.0
+2026-10-11,Retargeting,Facebook,4694,88,77.72,5,365.0
+2026-10-11,Autumn Sale,Google Ads,4019,204,269.04,8,719.07
+2026-10-11,Retargeting,Google Ads,1472,76,93.86,10,788.15
+2026-10-11,Autumn Sale,Instagram,13182,150,140.25,5,415.05
+2026-10-11,Brand Awareness,Instagram,8378,129,114.42,0,0.0
+2026-10-11,New Collection,Instagram,10479,128,126.89,0,0.0
+2026-10-11,Autumn Sale,TikTok,17226,207,133.53,7,574.83
+2026-10-11,Brand Awareness,TikTok,11959,156,107.33,1,65.28
+2026-10-12,Newsletter,Email,600,62,23.54,3,130.74
+2026-10-12,Retargeting,Email,331,39,13.93,2,149.33
+2026-10-12,Autumn Sale,Facebook,18760,326,271.65,12,1236.6
+2026-10-12,Brand Awareness,Facebook,8132,124,118.55,1,54.9
+2026-10-12,New Collection,Facebook,7179,109,112.19,4,402.26
+2026-10-12,Retargeting,Facebook,5698,88,84.67,5,401.55
+2026-10-12,Autumn Sale,Google Ads,4087,190,230.77,7,655.29
+2026-10-12,Retargeting,Google Ads,1406,59,74.62,6,446.12
+2026-10-12,Autumn Sale,Instagram,13236,191,209.01,3,259.7
+2026-10-12,Brand Awareness,Instagram,9166,135,130.51,1,63.64
+2026-10-12,New Collection,Instagram,6907,100,102.58,4,341.22
+2026-10-12,Autumn Sale,TikTok,23012,273,147.51,1,77.21
+2026-10-12,Brand Awareness,TikTok,16285,201,119.67,1,55.02
+2026-10-13,Newsletter,Email,587,66,24.87,3,163.35
+2026-10-13,Retargeting,Email,310,36,14.07,5,359.92
+2026-10-13,Autumn Sale,Facebook,14242,242,257.79,8,767.91
+2026-10-13,Brand Awareness,Facebook,9147,155,151.62,0,0.0
+2026-10-13,New Collection,Facebook,8920,164,125.55,5,437.57
+2026-10-13,Retargeting,Facebook,7909,136,119.59,15,1221.03
+2026-10-13,Autumn Sale,Google Ads,3882,204,239.95,5,404.06
+2026-10-13,Retargeting,Google Ads,1959,80,100.84,5,407.02
+2026-10-13,Autumn Sale,Instagram,9890,134,145.78,3,234.25
+2026-10-13,Brand Awareness,Instagram,9681,143,128.96,0,0.0
+2026-10-13,New Collection,Instagram,7871,122,118.27,5,410.96
+2026-10-13,Autumn Sale,TikTok,24156,298,151.54,1,78.97
+2026-10-13,Brand Awareness,TikTok,15916,218,116.19,0,0.0
+2026-10-14,Newsletter,Email,356,48,18.86,1,57.82
+2026-10-14,Retargeting,Email,267,34,13.98,2,126.4
+2026-10-14,Autumn Sale,Facebook,14974,291,248.13,8,713.75
+2026-10-14,Brand Awareness,Facebook,7945,140,146.18,2,145.01
+2026-10-14,New Collection,Facebook,8145,142,132.42,3,268.77
+2026-10-14,Retargeting,Facebook,4240,78,81.41,12,911.21
+2026-10-14,Autumn Sale,Google Ads,4981,244,295.91,10,799.82
+2026-10-14,Retargeting,Google Ads,1758,82,111.66,8,581.85
+2026-10-14,Autumn Sale,Instagram,19092,230,228.16,6,542.93
+2026-10-14,Brand Awareness,Instagram,11277,163,162.8,1,56.83
+2026-10-14,New Collection,Instagram,11839,151,141.71,3,287.59
+2026-10-14,Autumn Sale,TikTok,24560,326,183.45,1,90.36
+2026-10-14,Brand Awareness,TikTok,20898,257,147.77,2,117.92
+2026-10-15,Newsletter,Email,366,38,16.37,1,45.68
+2026-10-15,Retargeting,Email,275,30,13.32,2,157.06
+2026-10-15,Autumn Sale,Facebook,14405,282,214.97,13,1207.11
+2026-10-15,Brand Awareness,Facebook,8974,186,169.01,2,127.73
+2026-10-15,New Collection,Facebook,7648,135,112.24,1,78.78
+2026-10-15,Retargeting,Facebook,6607,108,91.6,5,430.16
+2026-10-15,Autumn Sale,Google Ads,4780,206,245.25,9,748.56
+2026-10-15,Retargeting,Google Ads,1994,104,131.36,13,967.89
+2026-10-15,Autumn Sale,Instagram,10624,182,182.7,4,358.41
+2026-10-15,Brand Awareness,Instagram,7251,114,135.73,2,102.17
+2026-10-15,New Collection,Instagram,6994,104,117.1,2,202.52
+2026-10-15,Autumn Sale,TikTok,22011,276,154.82,2,167.69
+2026-10-15,Brand Awareness,TikTok,15628,193,117.78,0,0.0
+2026-10-16,Newsletter,Email,397,46,20.9,0,0.0
+2026-10-16,Retargeting,Email,306,32,14.72,3,285.82
+2026-10-16,Autumn Sale,Facebook,11576,243,207.26,6,454.22
+2026-10-16,Brand Awareness,Facebook,8304,170,132.13,0,0.0
+2026-10-16,New Collection,Facebook,7798,134,135.81,3,263.61
+2026-10-16,Retargeting,Facebook,6427,105,93.9,9,780.1
+2026-10-16,Autumn Sale,Google Ads,4657,230,276.53,13,1227.47
+2026-10-16,Retargeting,Google Ads,2224,98,115.59,12,848.84
+2026-10-16,Autumn Sale,Instagram,8866,154,171.77,6,477.97
+2026-10-16,Brand Awareness,Instagram,9970,136,139.82,1,62.76
+2026-10-16,New Collection,Instagram,8905,130,126.79,0,0.0
+2026-10-16,Autumn Sale,TikTok,29161,348,176.9,6,537.97
+2026-10-16,Brand Awareness,TikTok,19240,223,116.29,1,57.52
+2026-10-17,Newsletter,Email,355,36,15.35,1,60.9
+2026-10-17,Retargeting,Email,265,29,12.67,1,73.95
+2026-10-17,Autumn Sale,Facebook,14112,248,194.52,6,396.55
+2026-10-17,Brand Awareness,Facebook,7707,141,128.54,0,0.0
+2026-10-17,New Collection,Facebook,6882,121,101.24,9,930.98
+2026-10-17,Retargeting,Facebook,5768,78,72.82,3,222.46
+2026-10-17,Autumn Sale,Google Ads,5029,250,295.66,14,965.39
+2026-10-17,Retargeting,Google Ads,1737,85,94.21,12,919.18
+2026-10-17,Autumn Sale,Instagram,9258,138,127.58,6,552.08
+2026-10-17,Brand Awareness,Instagram,9277,117,130.22,1,56.59
+2026-10-17,New Collection,Instagram,5721,102,92.34,2,179.54
+2026-10-17,Autumn Sale,TikTok,24145,294,168.39,4,293.57
+2026-10-17,Brand Awareness,TikTok,17799,210,107.72,1,52.87
+2026-10-18,Newsletter,Email,407,37,17.22,0,0.0
+2026-10-18,Retargeting,Email,390,41,17.49,2,135.58
+2026-10-18,Autumn Sale,Facebook,14958,229,200.45,6,534.69
+2026-10-18,Brand Awareness,Facebook,9405,178,152.73,0,0.0
+2026-10-18,New Collection,Facebook,5344,105,102.99,3,247.86
+2026-10-18,Retargeting,Facebook,5009,88,83.53,7,503.03
+2026-10-18,Autumn Sale,Google Ads,5217,224,293.09,5,431.14
+2026-10-18,Retargeting,Google Ads,1398,75,78.21,6,486.01
+2026-10-18,Autumn Sale,Instagram,7868,122,128.84,5,436.44
+2026-10-18,Brand Awareness,Instagram,8581,128,128.95,1,57.36
+2026-10-18,New Collection,Instagram,7524,110,115.22,2,168.78
+2026-10-18,Autumn Sale,TikTok,25315,288,139.46,3,227.34
+2026-10-18,Brand Awareness,TikTok,22446,249,135.78,1,66.98
+2026-10-19,Newsletter,Email,425,42,16.03,1,55.65
+2026-10-19,Retargeting,Email,283,33,14.7,5,350.89
+2026-10-19,Autumn Sale,Facebook,13514,263,211.0,7,609.27
+2026-10-19,Brand Awareness,Facebook,9044,153,132.32,1,66.15
+2026-10-19,New Collection,Facebook,5435,114,107.49,5,476.5
+2026-10-19,Retargeting,Facebook,4940,91,86.38,13,982.38
+2026-10-19,Autumn Sale,Google Ads,5516,238,278.01,11,880.63
+2026-10-19,Retargeting,Google Ads,1391,69,89.6,7,551.55
+2026-10-19,Autumn Sale,Instagram,8847,142,145.46,2,160.15
+2026-10-19,Brand Awareness,Instagram,7616,131,147.23,0,0.0
+2026-10-19,New Collection,Instagram,7137,99,104.8,2,161.47
+2026-10-19,Autumn Sale,TikTok,19111,278,177.51,3,307.98
+2026-10-19,Brand Awareness,TikTok,24439,297,163.09,1,54.89
+2026-10-20,Newsletter,Email,717,60,22.7,4,253.61
+2026-10-20,Retargeting,Email,325,36,14.06,5,375.75
+2026-10-20,Autumn Sale,Facebook,12418,241,233.4,13,1039.8
+2026-10-20,Brand Awareness,Facebook,8047,138,129.9,1,59.99
+2026-10-20,New Collection,Facebook,7242,121,106.3,7,708.78
+2026-10-20,Retargeting,Facebook,4818,82,78.89,6,498.38
+2026-10-20,Autumn Sale,Google Ads,4971,212,229.21,7,582.64
+2026-10-20,Retargeting,Google Ads,2031,81,92.35,8,604.74
+2026-10-20,Autumn Sale,Instagram,11436,174,181.49,9,696.46
+2026-10-20,Brand Awareness,Instagram,6092,111,114.71,1,72.06
+2026-10-20,New Collection,Instagram,7434,122,115.7,3,277.58
+2026-10-20,Autumn Sale,TikTok,24310,289,164.69,2,150.11
+2026-10-20,Brand Awareness,TikTok,18183,203,120.56,0,0.0
+2026-10-21,Newsletter,Email,293,35,17.3,0,0.0
+2026-10-21,Retargeting,Email,385,47,19.14,4,299.08
+2026-10-21,Autumn Sale,Facebook,13196,243,217.22,9,751.07
+2026-10-21,Brand Awareness,Facebook,8233,153,139.85,2,104.9
+2026-10-21,New Collection,Facebook,7392,169,151.96,3,250.08
+2026-10-21,Retargeting,Facebook,5737,88,80.1,11,770.64
+2026-10-21,Autumn Sale,Google Ads,4751,252,285.9,7,561.37
+2026-10-21,Retargeting,Google Ads,1816,72,102.24,6,463.91
+2026-10-21,Autumn Sale,Instagram,12964,173,190.93,4,310.71
+2026-10-21,Brand Awareness,Instagram,9707,137,136.53,0,0.0
+2026-10-21,New Collection,Instagram,7302,112,128.2,3,287.87
+2026-10-21,Autumn Sale,TikTok,26941,292,135.55,2,161.83
+2026-10-21,Brand Awareness,TikTok,24766,305,165.51,1,57.38
+2026-10-22,Newsletter,Email,383,43,19.26,4,223.78
+2026-10-22,Retargeting,Email,334,39,15.5,2,155.45
+2026-10-22,Autumn Sale,Facebook,10331,181,177.55,4,405.17
+2026-10-22,Brand Awareness,Facebook,9971,182,170.99,0,0.0
+2026-10-22,New Collection,Facebook,8361,144,118.41,6,504.91
+2026-10-22,Retargeting,Facebook,4903,95,85.73,4,275.8
+2026-10-22,Autumn Sale,Google Ads,5992,231,325.81,15,1145.76
+2026-10-22,Retargeting,Google Ads,1357,71,78.24,3,208.49
+2026-10-22,Autumn Sale,Instagram,11397,173,167.74,4,302.37
+2026-10-22,Brand Awareness,Instagram,9040,134,148.71,0,0.0
+2026-10-22,New Collection,Instagram,9954,136,148.29,3,267.96
+2026-10-22,Autumn Sale,TikTok,22947,286,171.51,5,379.3
+2026-10-22,Brand Awareness,TikTok,21116,266,142.13,0,0.0
+2026-10-23,Newsletter,Email,447,49,20.59,5,255.74
+2026-10-23,Retargeting,Email,405,51,18.68,4,366.91
+2026-10-23,Autumn Sale,Facebook,11426,210,203.3,8,691.28
+2026-10-23,Brand Awareness,Facebook,11355,194,161.03,3,199.98
+2026-10-23,New Collection,Facebook,6325,116,107.6,3,285.16
+2026-10-23,Retargeting,Facebook,5818,98,98.29,3,208.03
+2026-10-23,Autumn Sale,Google Ads,5219,241,289.74,8,787.72
+2026-10-23,Retargeting,Google Ads,1847,74,94.51,11,837.81
+2026-10-23,Autumn Sale,Instagram,14546,218,203.75,7,493.76
+2026-10-23,Brand Awareness,Instagram,9146,148,148.73,0,0.0
+2026-10-23,New Collection,Instagram,8622,121,129.38,0,0.0
+2026-10-23,Autumn Sale,TikTok,37148,399,211.68,1,75.93
+2026-10-23,Brand Awareness,TikTok,16677,226,126.99,1,64.86
+2026-10-24,Newsletter,Email,394,40,14.44,3,146.63
+2026-10-24,Retargeting,Email,249,29,11.73,1,80.25
+2026-10-24,Autumn Sale,Facebook,10671,218,179.54,8,675.34
+2026-10-24,Brand Awareness,Facebook,7701,127,118.01,2,109.48
+2026-10-24,New Collection,Facebook,8763,143,115.42,1,86.84
+2026-10-24,Retargeting,Facebook,3444,81,69.14,5,324.16
+2026-10-24,Autumn Sale,Google Ads,4989,210,266.57,3,225.49
+2026-10-24,Retargeting,Google Ads,1727,71,87.47,4,296.01
+2026-10-24,Autumn Sale,Instagram,9403,191,188.47,1,82.07
+2026-10-24,Brand Awareness,Instagram,6285,101,110.55,1,60.24
+2026-10-24,New Collection,Instagram,9292,120,111.21,2,190.46
+2026-10-24,Autumn Sale,TikTok,20619,269,152.62,4,382.22
+2026-10-24,Brand Awareness,TikTok,21021,275,131.79,0,0.0
+2026-10-25,Newsletter,Email,378,39,16.26,1,50.38
+2026-10-25,Retargeting,Email,338,34,13.15,1,79.76
+2026-10-25,Autumn Sale,Facebook,10434,211,181.89,6,536.05
+2026-10-25,Brand Awareness,Facebook,5875,123,107.1,0,0.0
+2026-10-25,New Collection,Facebook,6138,110,108.65,1,99.13
+2026-10-25,Retargeting,Facebook,4571,83,83.88,5,311.85
+2026-10-25,Autumn Sale,Google Ads,4859,192,251.48,10,886.33
+2026-10-25,Retargeting,Google Ads,1951,77,96.03,7,656.42
+2026-10-25,Autumn Sale,Instagram,10167,160,156.61,4,354.39
+2026-10-25,Brand Awareness,Instagram,6869,115,120.3,0,0.0
+2026-10-25,New Collection,Instagram,7906,109,112.62,3,294.61
+2026-10-25,Autumn Sale,TikTok,22974,274,151.22,2,144.41
+2026-10-25,Brand Awareness,TikTok,15881,175,105.49,0,0.0
+2026-10-26,Newsletter,Email,581,62,21.95,4,237.82
+2026-10-26,Retargeting,Email,291,33,13.26,2,158.54
+2026-10-26,Autumn Sale,Facebook,16675,228,212.14,7,542.74
+2026-10-26,Brand Awareness,Facebook,7813,147,139.86,1,57.41
+2026-10-26,New Collection,Facebook,8299,147,142.42,4,403.28
+2026-10-26,Retargeting,Facebook,5218,82,80.06,4,288.06
+2026-10-26,Autumn Sale,Google Ads,5899,238,288.1,11,1033.92
+2026-10-26,Retargeting,Google Ads,1419,69,95.32,7,598.15
+2026-10-26,Autumn Sale,Instagram,9987,145,158.63,4,308.15
+2026-10-26,Brand Awareness,Instagram,7919,146,152.75,3,198.45
+2026-10-26,New Collection,Instagram,7685,123,118.52,2,182.51
+2026-10-26,Autumn Sale,TikTok,22936,303,152.28,3,222.3
+2026-10-26,Brand Awareness,TikTok,28818,363,208.24,0,0.0
+2026-10-27,Newsletter,Email,428,47,19.82,4,188.43
+2026-10-27,Retargeting,Email,425,44,14.39,3,203.19
+2026-10-27,Autumn Sale,Facebook,13435,241,218.06,4,307.53
+2026-10-27,Brand Awareness,Facebook,11838,170,153.01,0,0.0
+2026-10-27,New Collection,Facebook,7045,131,120.9,2,168.35
+2026-10-27,Retargeting,Facebook,4581,86,78.38,7,484.36
+2026-10-27,Autumn Sale,Google Ads,5700,272,334.62,16,1196.59
+2026-10-27,Retargeting,Google Ads,1537,71,83.85,4,316.62
+2026-10-27,Autumn Sale,Instagram,12299,180,176.18,4,287.27
+2026-10-27,Brand Awareness,Instagram,11698,176,159.0,1,61.85
+2026-10-27,New Collection,Instagram,8204,131,124.88,4,326.88
+2026-10-27,Autumn Sale,TikTok,22929,297,159.02,5,432.54
+2026-10-27,Brand Awareness,TikTok,26527,273,147.19,1,56.6
+2026-10-28,Newsletter,Email,529,58,22.49,3,177.04
+2026-10-28,Retargeting,Email,329,41,16.8,0,0.0
+2026-10-28,Autumn Sale,Facebook,15506,255,241.33,7,465.03
+2026-10-28,Brand Awareness,Facebook,8553,204,170.43,2,124.66
+2026-10-28,New Collection,Facebook,7162,144,125.96,1,86.29
+2026-10-28,Retargeting,Facebook,6267,101,88.87,7,531.08
+2026-10-28,Autumn Sale,Google Ads,6761,256,282.16,11,792.52
+2026-10-28,Retargeting,Google Ads,2164,97,122.21,12,735.21
+2026-10-28,Autumn Sale,Instagram,9760,159,164.92,5,444.37
+2026-10-28,Brand Awareness,Instagram,8437,137,159.76,4,276.16
+2026-10-28,New Collection,Instagram,7094,129,126.51,1,90.42
+2026-10-28,Autumn Sale,TikTok,25305,326,162.57,4,308.48
+2026-10-28,Brand Awareness,TikTok,23960,253,140.39,0,0.0
+2026-10-29,Newsletter,Email,368,42,18.55,2,115.02
+2026-10-29,Retargeting,Email,308,37,16.86,2,161.41
+2026-10-29,Autumn Sale,Facebook,11673,227,200.92,10,694.61
+2026-10-29,Brand Awareness,Facebook,9671,170,154.86,0,0.0
+2026-10-29,New Collection,Facebook,8627,140,131.9,4,313.16
+2026-10-29,Retargeting,Facebook,4768,86,85.19,8,655.81
+2026-10-29,Autumn Sale,Google Ads,5702,297,378.68,14,1146.78
+2026-10-29,Retargeting,Google Ads,2279,90,114.05,12,726.8
+2026-10-29,Autumn Sale,Instagram,10535,166,149.45,13,1191.8
+2026-10-29,Brand Awareness,Instagram,8196,142,145.01,0,0.0
+2026-10-29,New Collection,Instagram,9708,148,134.91,3,265.15
+2026-10-29,Autumn Sale,TikTok,19274,254,156.65,2,155.22
+2026-10-29,Brand Awareness,TikTok,24341,310,167.9,0,0.0
+2026-10-30,Newsletter,Email,498,48,20.45,2,135.09
+2026-10-30,Retargeting,Email,386,45,17.01,3,199.86
+2026-10-30,Autumn Sale,Facebook,16628,273,216.72,6,498.83
+2026-10-30,Brand Awareness,Facebook,10937,216,169.81,1,58.74
+2026-10-30,New Collection,Facebook,8560,145,130.57,2,186.22
+2026-10-30,Retargeting,Facebook,5249,92,85.9,3,264.18
+2026-10-30,Autumn Sale,Google Ads,5139,247,297.84,16,1285.17
+2026-10-30,Retargeting,Google Ads,1783,74,96.06,8,621.5
+2026-10-30,Autumn Sale,Instagram,11326,168,149.3,6,471.12
+2026-10-30,Brand Awareness,Instagram,10861,150,157.56,0,0.0
+2026-10-30,New Collection,Instagram,6367,104,108.36,1,97.35
+2026-10-30,Autumn Sale,TikTok,32593,410,232.01,8,702.9
+2026-10-30,Brand Awareness,TikTok,17056,235,127.94,1,64.46
+2026-10-31,Newsletter,Email,411,44,16.82,2,126.82
+2026-10-31,Retargeting,Email,328,30,11.89,2,168.98
+2026-10-31,Autumn Sale,Facebook,13613,232,195.97,9,823.85
+2026-10-31,Brand Awareness,Facebook,7188,126,117.21,1,56.35
+2026-10-31,New Collection,Facebook,8580,135,124.73,1,106.3
+2026-10-31,Retargeting,Facebook,5131,92,88.7,4,277.89
+2026-10-31,Autumn Sale,Google Ads,4632,215,257.41,9,649.94
+2026-10-31,Retargeting,Google Ads,1169,53,71.95,1,63.61
+2026-10-31,Autumn Sale,Instagram,12322,178,184.64,7,536.56
+2026-10-31,Brand Awareness,Instagram,7044,105,114.68,3,180.84
+2026-10-31,New Collection,Instagram,6714,99,98.24,4,350.63
+2026-10-31,Autumn Sale,TikTok,24061,332,158.74,1,101.88
+2026-10-31,Brand Awareness,TikTok,14708,188,114.09,1,67.59
+2026-11-01,Newsletter,Email,429,46,18.26,3,176.4
+2026-11-01,Retargeting,Email,324,36,13.72,2,158.66
+2026-11-01,Autumn Sale,Facebook,11588,222,211.87,9,703.43
+2026-11-01,Brand Awareness,Facebook,9194,149,129.61,1,53.15
+2026-11-01,New Collection,Facebook,6010,114,97.21,0,0.0
+2026-11-01,Retargeting,Facebook,6556,103,79.61,3,202.63
+2026-11-01,Autumn Sale,Google Ads,4001,181,243.25,10,820.8
+2026-11-01,Retargeting,Google Ads,1556,71,74.48,5,395.28
+2026-11-01,Autumn Sale,Instagram,13394,201,187.19,9,749.57
+2026-11-01,Brand Awareness,Instagram,6290,108,134.21,0,0.0
+2026-11-01,New Collection,Instagram,8516,113,104.16,1,82.32
+2026-11-01,Autumn Sale,TikTok,24408,288,162.81,2,160.15
+2026-11-01,Brand Awareness,TikTok,15026,205,101.88,2,111.9
+2026-11-02,Newsletter,Email,407,50,21.03,5,251.17
+2026-11-02,Retargeting,Email,199,29,12.22,2,126.97
+2026-11-02,Autumn Sale,Facebook,13720,254,237.34,7,600.39
+2026-11-02,Brand Awareness,Facebook,9562,196,167.11,0,0.0
+2026-11-02,New Collection,Facebook,7009,136,131.87,1,78.68
+2026-11-02,Retargeting,Facebook,7165,123,105.32,5,347.64
+2026-11-02,Autumn Sale,Google Ads,5863,244,294.75,9,777.56
+2026-11-02,Retargeting,Google Ads,2647,120,140.7,11,785.7
+2026-11-02,Autumn Sale,Instagram,12256,182,195.78,6,491.09
+2026-11-02,Brand Awareness,Instagram,9411,138,146.83,1,58.82
+2026-11-02,New Collection,Instagram,8253,123,129.63,3,296.16
+2026-11-02,Autumn Sale,TikTok,31625,389,219.36,3,257.44
+2026-11-02,Brand Awareness,TikTok,22916,230,130.91,0,0.0
+2026-11-03,Newsletter,Email,451,49,20.69,5,270.38
+2026-11-03,Retargeting,Email,302,33,13.58,1,77.03
+2026-11-03,Autumn Sale,Facebook,9257,200,200.87,13,1006.3
+2026-11-03,Brand Awareness,Facebook,9508,167,144.61,1,57.51
+2026-11-03,New Collection,Facebook,5881,104,111.3,1,103.85
+2026-11-03,Retargeting,Facebook,4851,90,79.98,8,461.47
+2026-11-03,Autumn Sale,Google Ads,7111,265,317.02,12,797.67
+2026-11-03,Retargeting,Google Ads,1512,74,81.94,5,363.22
+2026-11-03,Autumn Sale,Instagram,10645,152,175.9,4,373.6
+2026-11-03,Brand Awareness,Instagram,9032,138,137.39,2,116.45
+2026-11-03,New Collection,Instagram,7361,113,121.22,2,160.84
+2026-11-03,Autumn Sale,TikTok,32457,336,195.98,7,595.82
+2026-11-03,Brand Awareness,TikTok,23818,284,172.5,0,0.0
+2026-11-04,Newsletter,Email,539,51,21.6,0,0.0
+2026-11-04,Retargeting,Email,381,40,15.03,2,132.0
+2026-11-04,Autumn Sale,Facebook,8026,190,170.03,2,147.54
+2026-11-04,Brand Awareness,Facebook,10277,191,157.41,3,185.41
+2026-11-04,New Collection,Facebook,5898,127,103.18,6,557.62
+2026-11-04,Retargeting,Facebook,3857,82,76.75,4,317.37
+2026-11-04,Autumn Sale,Google Ads,4595,213,254.13,10,806.91
+2026-11-04,Retargeting,Google Ads,1701,68,86.44,3,189.53
+2026-11-04,Autumn Sale,Instagram,15189,199,187.86,4,322.94
+2026-11-04,Brand Awareness,Instagram,8132,126,141.46,0,0.0
+2026-11-04,New Collection,Instagram,10108,120,108.03,1,95.83
+2026-11-04,Autumn Sale,TikTok,27388,329,165.08,2,166.44
+2026-11-04,Brand Awareness,TikTok,26576,306,156.05,0,0.0
+2026-11-05,Newsletter,Email,494,49,18.16,1,49.59
+2026-11-05,Retargeting,Email,294,34,15.38,2,173.93
+2026-11-05,Autumn Sale,Facebook,14099,242,264.65,4,255.86
+2026-11-05,Brand Awareness,Facebook,10451,173,152.09,0,0.0
+2026-11-05,New Collection,Facebook,7649,145,146.27,6,527.22
+2026-11-05,Retargeting,Facebook,4291,80,77.08,7,546.23
+2026-11-05,Autumn Sale,Google Ads,9377,380,402.36,20,1377.59
+2026-11-05,Retargeting,Google Ads,2228,87,111.25,6,417.25
+2026-11-05,Autumn Sale,Instagram,12380,174,169.95,4,332.9
+2026-11-05,Brand Awareness,Instagram,10878,134,149.09,2,119.52
+2026-11-05,New Collection,Instagram,6284,104,98.3,2,165.68
+2026-11-05,Autumn Sale,TikTok,37494,403,216.57,4,320.4
+2026-11-05,Brand Awareness,TikTok,18035,215,143.2,0,0.0
+2026-11-06,Newsletter,Email,377,44,17.27,2,102.31
+2026-11-06,Retargeting,Email,309,35,15.46,3,259.58
+2026-11-06,Autumn Sale,Facebook,14359,252,233.14,6,518.69
+2026-11-06,Brand Awareness,Facebook,8693,164,144.57,1,67.42
+2026-11-06,New Collection,Facebook,6778,130,111.34,4,367.14
+2026-11-06,Retargeting,Facebook,4668,82,80.66,6,396.99
+2026-11-06,Autumn Sale,Google Ads,4406,203,248.67,11,823.11
+2026-11-06,Retargeting,Google Ads,2130,93,103.46,9,716.88
+2026-11-06,Autumn Sale,Instagram,12782,185,182.01,6,442.83
+2026-11-06,Brand Awareness,Instagram,9522,153,156.65,2,122.07
+2026-11-06,New Collection,Instagram,9467,124,127.97,5,411.79
+2026-11-06,Autumn Sale,TikTok,30861,387,194.9,5,365.28
+2026-11-06,Brand Awareness,TikTok,18912,250,155.38,1,60.03
+2026-11-07,Newsletter,Email,268,32,13.76,1,53.81
+2026-11-07,Retargeting,Email,320,35,13.4,3,180.29
+2026-11-07,Autumn Sale,Facebook,12093,217,193.38,8,581.26
+2026-11-07,Brand Awareness,Facebook,7847,139,124.18,0,0.0
+2026-11-07,New Collection,Facebook,9236,154,139.63,2,190.21
+2026-11-07,Retargeting,Facebook,4625,78,76.59,2,152.75
+2026-11-07,Autumn Sale,Google Ads,4029,181,260.0,8,628.98
+2026-11-07,Retargeting,Google Ads,1427,69,88.92,7,519.86
+2026-11-07,Autumn Sale,Instagram,10441,148,146.11,1,80.49
+2026-11-07,Brand Awareness,Instagram,9933,142,115.49,2,114.03
+2026-11-07,New Collection,Instagram,8943,113,106.0,5,485.27
+2026-11-07,Autumn Sale,TikTok,29306,366,200.18,4,338.84
+2026-11-07,Brand Awareness,TikTok,21581,261,154.12,2,132.97
+2026-11-08,Newsletter,Email,344,40,14.49,5,268.87
+2026-11-08,Retargeting,Email,333,38,14.41,2,135.01
+2026-11-08,Autumn Sale,Facebook,13838,283,209.91,8,641.91
+2026-11-08,Brand Awareness,Facebook,6370,117,118.51,0,0.0
+2026-11-08,New Collection,Facebook,5199,107,99.35,0,0.0
+2026-11-08,Retargeting,Facebook,4295,75,73.59,2,136.03
+2026-11-08,Autumn Sale,Google Ads,5380,224,272.89,6,463.41
+2026-11-08,Retargeting,Google Ads,1498,61,78.66,7,565.71
+2026-11-08,Autumn Sale,Instagram,10806,152,159.07,3,221.36
+2026-11-08,Brand Awareness,Instagram,6155,95,125.28,1,69.15
+2026-11-08,New Collection,Instagram,5778,90,101.32,1,84.04
+2026-11-08,Autumn Sale,TikTok,21166,280,168.56,3,223.02
+2026-11-08,Brand Awareness,TikTok,13380,196,109.04,0,0.0
+2026-11-09,Newsletter,Email,392,45,17.33,0,0.0
+2026-11-09,Retargeting,Email,296,30,13.3,2,127.32
+2026-11-09,Autumn Sale,Facebook,14889,270,255.57,15,1098.62
+2026-11-09,Brand Awareness,Facebook,7650,127,117.42,0,0.0
+2026-11-09,New Collection,Facebook,8312,176,153.64,3,374.47
+2026-11-09,Retargeting,Facebook,3768,75,80.18,1,79.45
+2026-11-09,Autumn Sale,Google Ads,6967,283,311.15,13,1093.72
+2026-11-09,Retargeting,Google Ads,2352,110,132.67,7,506.05
+2026-11-09,Autumn Sale,Instagram,9401,134,160.01,0,0.0
+2026-11-09,Brand Awareness,Instagram,9097,133,193.46,0,0.0
+2026-11-09,New Collection,Instagram,5517,95,123.02,2,188.8
+2026-11-09,Autumn Sale,TikTok,23862,323,167.11,0,0.0
+2026-11-09,Brand Awareness,TikTok,28568,344,184.49,1,63.42
+2026-11-10,Newsletter,Email,442,48,18.36,2,105.25
+2026-11-10,Retargeting,Email,211,27,12.18,2,154.44
+2026-11-10,Autumn Sale,Facebook,14022,268,266.41,2,163.66
+2026-11-10,Brand Awareness,Facebook,10034,197,171.56,1,57.2
+2026-11-10,New Collection,Facebook,5586,96,92.17,0,0.0
+2026-11-10,Retargeting,Facebook,5874,88,83.07,8,661.85
+2026-11-10,Autumn Sale,Google Ads,4233,214,276.88,15,1090.05
+2026-11-10,Retargeting,Google Ads,1940,82,102.62,4,292.08
+2026-11-10,Autumn Sale,Instagram,8373,126,173.35,0,0.0
+2026-11-10,Brand Awareness,Instagram,5997,101,136.28,0,0.0
+2026-11-10,New Collection,Instagram,7408,107,137.04,0,0.0
+2026-11-10,Autumn Sale,TikTok,34679,386,195.69,5,398.92
+2026-11-10,Brand Awareness,TikTok,17394,251,142.7,0,0.0
+2026-11-11,Newsletter,Email,452,43,17.43,0,0.0
+2026-11-11,Retargeting,Email,377,42,15.18,2,143.51
+2026-11-11,Autumn Sale,Facebook,11978,255,218.05,1,76.53
+2026-11-11,Brand Awareness,Facebook,9499,181,170.04,0,0.0
+2026-11-11,New Collection,Facebook,7947,149,112.29,3,264.66
+2026-11-11,Retargeting,Facebook,6657,109,94.18,3,209.46
+2026-11-11,Autumn Sale,Google Ads,4320,221,248.37,12,1004.3
+2026-11-11,Retargeting,Google Ads,1799,83,100.46,1,74.61
+2026-11-11,Autumn Sale,Instagram,11461,162,199.6,1,80.0
+2026-11-11,Brand Awareness,Instagram,5296,88,130.01,0,0.0
+2026-11-11,New Collection,Instagram,7697,110,143.01,1,93.28
+2026-11-11,Autumn Sale,TikTok,27879,346,225.24,4,330.61
+2026-11-11,Brand Awareness,TikTok,26090,314,166.76,2,97.87
+2026-11-12,Newsletter,Email,490,56,23.2,4,246.97
+2026-11-12,Retargeting,Email,363,34,14.5,1,76.38
+2026-11-12,Autumn Sale,Facebook,15803,268,234.34,12,1057.65
+2026-11-12,Brand Awareness,Facebook,12855,211,174.92,2,123.04
+2026-11-12,New Collection,Facebook,7666,128,122.99,3,247.58
+2026-11-12,Retargeting,Facebook,5775,97,90.84,3,216.6
+2026-11-12,Autumn Sale,Google Ads,6600,284,331.97,20,1657.4
+2026-11-12,Retargeting,Google Ads,1630,70,83.39,5,455.5
+2026-11-12,Autumn Sale,Instagram,9732,144,184.67,0,0.0
+2026-11-12,Brand Awareness,Instagram,8853,120,151.19,0,0.0
+2026-11-12,New Collection,Instagram,5899,88,117.25,0,0.0
+2026-11-12,Autumn Sale,TikTok,28480,408,204.97,5,320.92
+2026-11-12,Brand Awareness,TikTok,21345,299,156.03,1,68.13
+2026-11-13,Newsletter,Email,426,48,19.9,4,206.34
+2026-11-13,Retargeting,Email,349,40,14.56,4,384.02
+2026-11-13,Autumn Sale,Facebook,16135,285,229.66,6,477.46
+2026-11-13,Brand Awareness,Facebook,9297,158,139.21,0,0.0
+2026-11-13,New Collection,Facebook,7673,149,128.93,3,275.89
+2026-11-13,Retargeting,Facebook,4926,102,92.07,3,208.35
+2026-11-13,Autumn Sale,Google Ads,7313,307,328.86,11,946.41
+2026-11-13,Retargeting,Google Ads,1574,64,77.18,4,269.35
+2026-11-13,Autumn Sale,Instagram,6740,105,143.47,0,0.0
+2026-11-13,Brand Awareness,Instagram,7445,105,149.04,0,0.0
+2026-11-13,New Collection,Instagram,4636,76,114.24,0,0.0
+2026-11-13,Autumn Sale,TikTok,34308,358,210.7,2,165.42
+2026-11-13,Brand Awareness,TikTok,20201,309,166.01,1,61.81
+2026-11-14,Newsletter,Email,242,27,12.3,0,0.0
+2026-11-14,Retargeting,Email,327,35,14.05,1,67.48
+2026-11-14,Autumn Sale,Facebook,12365,202,171.6,4,278.95
+2026-11-14,Brand Awareness,Facebook,8160,148,132.47,0,0.0
+2026-11-14,New Collection,Facebook,8628,141,109.78,3,270.57
+2026-11-14,Retargeting,Facebook,4370,73,72.88,3,247.54
+2026-11-14,Autumn Sale,Google Ads,6025,283,312.47,10,953.91
+2026-11-14,Retargeting,Google Ads,2045,84,93.0,6,438.35
+2026-11-14,Autumn Sale,Instagram,8330,128,140.45,1,68.94
+2026-11-14,Brand Awareness,Instagram,6652,93,123.94,0,0.0
+2026-11-14,New Collection,Instagram,5287,71,95.21,1,100.04
+2026-11-14,Autumn Sale,TikTok,33550,436,216.25,8,751.16
+2026-11-14,Brand Awareness,TikTok,22459,232,147.42,0,0.0
+2026-11-15,Newsletter,Email,512,54,19.86,2,134.23
+2026-11-15,Retargeting,Email,202,24,9.52,1,81.26
+2026-11-15,Autumn Sale,Facebook,10932,213,199.69,3,255.97
+2026-11-15,Brand Awareness,Facebook,7438,130,129.8,1,63.11
+2026-11-15,New Collection,Facebook,6294,112,105.56,1,80.97
+2026-11-15,Retargeting,Facebook,4103,82,77.21,4,274.23
+2026-11-15,Autumn Sale,Google Ads,4438,207,235.09,9,846.92
+2026-11-15,Retargeting,Google Ads,1414,75,89.67,14,917.91
+2026-11-15,Autumn Sale,Instagram,6956,102,136.21,1,80.95
+2026-11-15,Brand Awareness,Instagram,9352,134,152.67,0,0.0
+2026-11-15,New Collection,Instagram,4249,77,110.55,0,0.0
+2026-11-15,Autumn Sale,TikTok,18521,237,132.27,4,292.51
+2026-11-15,Brand Awareness,TikTok,21168,274,147.63,1,57.88
+2026-11-16,Newsletter,Email,402,45,18.96,1,62.77
+2026-11-16,Retargeting,Email,374,41,16.67,5,372.8
+2026-11-16,Autumn Sale,Facebook,9321,178,199.49,1,79.67
+2026-11-16,Brand Awareness,Facebook,8475,149,136.84,1,66.26
+2026-11-16,New Collection,Facebook,7873,131,137.52,3,267.25
+2026-11-16,Retargeting,Facebook,5253,89,77.2,9,634.83
+2026-11-16,Autumn Sale,Google Ads,5870,250,285.16,10,603.88
+2026-11-16,Retargeting,Google Ads,1766,82,89.8,6,328.61
+2026-11-16,Autumn Sale,Instagram,9096,164,176.42,7,530.57
+2026-11-16,Brand Awareness,Instagram,10709,163,157.88,0,0.0
+2026-11-16,New Collection,Instagram,7305,141,133.8,6,615.23
+2026-11-16,Autumn Sale,TikTok,44169,478,249.12,4,273.64
+2026-11-16,Brand Awareness,TikTok,29950,327,171.44,0,0.0
+2026-11-17,Newsletter,Email,351,42,18.21,2,107.06
+2026-11-17,Retargeting,Email,394,40,15.78,2,156.54
+2026-11-17,Autumn Sale,Facebook,15666,265,227.74,2,149.05
+2026-11-17,Brand Awareness,Facebook,8617,142,140.24,1,70.67
+2026-11-17,New Collection,Facebook,7784,112,120.7,3,269.9
+2026-11-17,Retargeting,Facebook,5678,105,82.5,5,397.21
+2026-11-17,Autumn Sale,Google Ads,5980,245,314.07,11,1034.15
+2026-11-17,Retargeting,Google Ads,1815,91,108.97,8,649.51
+2026-11-17,Autumn Sale,Instagram,11488,169,150.03,6,536.2
+2026-11-17,Brand Awareness,Instagram,11077,171,166.48,0,0.0
+2026-11-17,New Collection,Instagram,8389,130,120.27,3,265.82
+2026-11-17,Autumn Sale,TikTok,37700,420,236.51,3,248.82
+2026-11-17,Brand Awareness,TikTok,24180,280,153.6,0,0.0
+2026-11-18,Newsletter,Email,437,53,21.35,2,96.32
+2026-11-18,Retargeting,Email,238,28,10.91,1,80.56
+2026-11-18,Autumn Sale,Facebook,18574,301,246.28,4,348.96
+2026-11-18,Brand Awareness,Facebook,9344,167,135.45,2,115.89
+2026-11-18,New Collection,Facebook,7843,135,130.37,2,180.46
+2026-11-18,Retargeting,Facebook,5098,79,77.71,4,306.06
+2026-11-18,Autumn Sale,Google Ads,5554,248,296.0,9,738.41
+2026-11-18,Retargeting,Google Ads,2157,114,140.9,11,855.93
+2026-11-18,Autumn Sale,Instagram,13305,173,180.34,7,526.92
+2026-11-18,Brand Awareness,Instagram,12017,186,173.8,3,154.05
+2026-11-18,New Collection,Instagram,5452,81,86.06,4,329.65
+2026-11-18,Autumn Sale,TikTok,36607,398,234.69,4,325.79
+2026-11-18,Brand Awareness,TikTok,18251,267,147.25,1,50.49
+2026-11-19,Newsletter,Email,337,46,17.95,0,0.0
+2026-11-19,Retargeting,Email,249,31,11.78,1,76.42
+2026-11-19,Autumn Sale,Facebook,13274,238,214.8,3,189.59
+2026-11-19,Brand Awareness,Facebook,10397,167,132.99,0,0.0
+2026-11-19,New Collection,Facebook,7445,141,134.26,1,90.78
+2026-11-19,Retargeting,Facebook,5000,83,69.27,2,139.38
+2026-11-19,Autumn Sale,Google Ads,7809,332,380.32,18,1449.71
+2026-11-19,Retargeting,Google Ads,1563,80,94.71,5,328.77
+2026-11-19,Autumn Sale,Instagram,13902,221,219.31,10,763.19
+2026-11-19,Brand Awareness,Instagram,11339,158,167.15,1,58.1
+2026-11-19,New Collection,Instagram,7731,110,104.84,5,383.62
+2026-11-19,Autumn Sale,TikTok,30484,345,213.71,4,299.85
+2026-11-19,Brand Awareness,TikTok,26040,262,169.61,0,0.0
+2026-11-20,Black Friday,Email,647,71,29.52,3,235.12
+2026-11-20,Newsletter,Email,490,45,18.1,1,67.62
+2026-11-20,Retargeting,Email,330,37,15.13,3,254.72
+2026-11-20,Autumn Sale,Facebook,14077,267,251.78,4,303.14
+2026-11-20,Black Friday,Facebook,25434,491,386.74,14,1017.0
+2026-11-20,Brand Awareness,Facebook,11520,197,164.82,0,0.0
+2026-11-20,New Collection,Facebook,7462,156,144.29,1,96.37
+2026-11-20,Retargeting,Facebook,5063,94,94.2,7,426.31
+2026-11-20,Autumn Sale,Google Ads,7115,284,306.56,10,765.23
+2026-11-20,Black Friday,Google Ads,6845,325,448.21,22,1440.45
+2026-11-20,Retargeting,Google Ads,1835,76,83.86,5,371.63
+2026-11-20,Autumn Sale,Instagram,13024,190,180.81,5,386.29
+2026-11-20,Black Friday,Instagram,20637,287,281.8,15,1268.36
+2026-11-20,Brand Awareness,Instagram,11447,154,159.28,0,0.0
+2026-11-20,New Collection,Instagram,10340,136,138.06,9,906.23
+2026-11-20,Autumn Sale,TikTok,32469,383,239.75,2,169.2
+2026-11-20,Brand Awareness,TikTok,20984,259,142.21,0,0.0
+2026-11-21,Black Friday,Email,484,53,23.45,2,120.85
+2026-11-21,Newsletter,Email,525,49,18.52,5,275.15
+2026-11-21,Retargeting,Email,305,32,13.36,1,64.16
+2026-11-21,Autumn Sale,Facebook,13066,224,206.18,4,324.05
+2026-11-21,Black Friday,Facebook,25652,416,363.45,20,1076.87
+2026-11-21,Brand Awareness,Facebook,8738,147,126.5,2,133.65
+2026-11-21,New Collection,Facebook,5309,113,91.22,0,0.0
+2026-11-21,Retargeting,Facebook,4456,97,76.14,4,312.85
+2026-11-21,Autumn Sale,Google Ads,5311,254,257.46,8,598.92
+2026-11-21,Black Friday,Google Ads,8235,329,379.94,26,1683.98
+2026-11-21,Retargeting,Google Ads,1350,68,86.52,6,477.19
+2026-11-21,Autumn Sale,Instagram,10613,154,141.62,4,314.35
+2026-11-21,Black Friday,Instagram,15592,254,251.33,9,707.62
+2026-11-21,Brand Awareness,Instagram,7562,114,122.35,1,58.47
+2026-11-21,New Collection,Instagram,6075,84,87.15,1,97.31
+2026-11-21,Autumn Sale,TikTok,31013,283,168.59,2,150.38
+2026-11-21,Brand Awareness,TikTok,22115,277,144.52,0,0.0
+2026-11-22,Black Friday,Email,459,54,20.75,2,121.44
+2026-11-22,Newsletter,Email,392,41,16.34,0,0.0
+2026-11-22,Retargeting,Email,252,27,12.68,1,75.29
+2026-11-22,Autumn Sale,Facebook,14282,257,213.16,8,667.4
+2026-11-22,Black Friday,Facebook,18034,345,304.55,11,752.12
+2026-11-22,Brand Awareness,Facebook,7553,148,134.02,0,0.0
+2026-11-22,New Collection,Facebook,6779,111,120.89,0,0.0
+2026-11-22,Retargeting,Facebook,3507,59,57.68,1,71.5
+2026-11-22,Autumn Sale,Google Ads,4952,186,230.98,7,642.38
+2026-11-22,Black Friday,Google Ads,8897,395,515.34,29,2218.96
+2026-11-22,Retargeting,Google Ads,1907,84,93.58,8,621.88
+2026-11-22,Autumn Sale,Instagram,9897,138,151.42,0,0.0
+2026-11-22,Black Friday,Instagram,13514,239,255.32,12,910.26
+2026-11-22,Brand Awareness,Instagram,7974,117,118.09,2,136.72
+2026-11-22,New Collection,Instagram,8334,125,112.55,0,0.0
+2026-11-22,Autumn Sale,TikTok,30195,365,194.69,0,0.0
+2026-11-22,Brand Awareness,TikTok,24820,258,134.2,2,123.71
+2026-11-23,Black Friday,Email,567,61,21.68,5,316.68
+2026-11-23,Newsletter,Email,463,53,19.08,3,156.18
+2026-11-23,Retargeting,Email,460,41,15.92,2,129.36
+2026-11-23,Autumn Sale,Facebook,16359,279,225.35,5,416.89
+2026-11-23,Black Friday,Facebook,20133,398,401.56,15,933.9
+2026-11-23,Brand Awareness,Facebook,12102,199,182.11,0,0.0
+2026-11-23,New Collection,Facebook,6682,108,124.1,1,95.72
+2026-11-23,Retargeting,Facebook,4523,87,87.99,2,140.6
+2026-11-23,Autumn Sale,Google Ads,6348,288,353.74,16,1281.53
+2026-11-23,Black Friday,Google Ads,10163,412,499.91,26,1880.61
+2026-11-23,Retargeting,Google Ads,1924,76,91.28,10,743.78
+2026-11-23,Autumn Sale,Instagram,12277,193,184.96,9,540.39
+2026-11-23,Black Friday,Instagram,18461,284,279.16,16,1019.95
+2026-11-23,Brand Awareness,Instagram,6453,121,131.46,1,59.45
+2026-11-23,New Collection,Instagram,12042,169,147.75,3,267.85
+2026-11-23,Autumn Sale,TikTok,36973,375,224.87,5,468.71
+2026-11-23,Brand Awareness,TikTok,22584,333,169.72,0,0.0
+2026-11-24,Black Friday,Email,396,52,22.81,0,0.0
+2026-11-24,Newsletter,Email,377,42,20.83,2,102.15
+2026-11-24,Retargeting,Email,340,38,16.56,8,586.33
+2026-11-24,Autumn Sale,Facebook,13369,264,250.19,7,641.19
+2026-11-24,Black Friday,Facebook,18558,407,354.4,13,945.52
+2026-11-24,Brand Awareness,Facebook,11157,184,170.23,0,0.0
+2026-11-24,New Collection,Facebook,6109,102,98.29,1,100.55
+2026-11-24,Retargeting,Facebook,4593,90,80.1,3,243.46
+2026-11-24,Autumn Sale,Google Ads,5417,227,284.67,5,450.84
+2026-11-24,Black Friday,Google Ads,8736,368,464.19,24,1700.84
+2026-11-24,Retargeting,Google Ads,2526,111,127.81,6,465.37
+2026-11-24,Autumn Sale,Instagram,10838,169,183.43,7,544.79
+2026-11-24,Black Friday,Instagram,15982,247,266.24,16,1019.02
+2026-11-24,Brand Awareness,Instagram,10046,163,184.16,2,125.99
+2026-11-24,New Collection,Instagram,9342,127,132.68,2,154.82
+2026-11-24,Autumn Sale,TikTok,35681,467,250.81,4,303.13
+2026-11-24,Brand Awareness,TikTok,25792,317,155.09,0,0.0
+2026-11-25,Black Friday,Email,473,57,23.2,4,271.27
+2026-11-25,Newsletter,Email,353,44,19.41,0,0.0
+2026-11-25,Retargeting,Email,275,32,13.6,1,78.05
+2026-11-25,Autumn Sale,Facebook,12178,255,253.33,5,405.42
+2026-11-25,Black Friday,Facebook,17793,391,360.7,12,1007.14
+2026-11-25,Brand Awareness,Facebook,7513,151,155.57,0,0.0
+2026-11-25,New Collection,Facebook,9282,167,140.79,2,148.32
+2026-11-25,Retargeting,Facebook,5321,96,80.89,4,367.25
+2026-11-25,Autumn Sale,Google Ads,5040,236,298.49,16,1180.46
+2026-11-25,Black Friday,Google Ads,9639,428,496.56,33,2799.97
+2026-11-25,Retargeting,Google Ads,2469,114,117.3,13,836.96
+2026-11-25,Autumn Sale,Instagram,9373,151,168.59,7,505.01
+2026-11-25,Black Friday,Instagram,16080,260,300.19,7,486.79
+2026-11-25,Brand Awareness,Instagram,9644,162,166.95,2,122.43
+2026-11-25,New Collection,Instagram,9494,142,148.47,2,185.41
+2026-11-25,Autumn Sale,TikTok,39437,472,256.36,5,431.54
+2026-11-25,Brand Awareness,TikTok,32930,392,183.91,0,0.0
+2026-11-26,Black Friday,Email,533,62,26.94,0,0.0
+2026-11-26,Newsletter,Email,458,53,19.67,3,191.26
+2026-11-26,Retargeting,Email,396,37,16.77,3,247.63
+2026-11-26,Autumn Sale,Facebook,10789,228,201.23,4,272.17
+2026-11-26,Black Friday,Facebook,27204,480,438.1,20,1669.04
+2026-11-26,Brand Awareness,Facebook,8948,177,145.41,0,0.0
+2026-11-26,New Collection,Facebook,7671,138,129.94,4,387.18
+2026-11-26,Retargeting,Facebook,4163,81,76.82,4,284.37
+2026-11-26,Autumn Sale,Google Ads,4577,231,313.97,18,1402.47
+2026-11-26,Black Friday,Google Ads,8992,377,496.83,35,2441.68
+2026-11-26,Retargeting,Google Ads,1603,81,100.06,6,451.39
+2026-11-26,Autumn Sale,Instagram,9648,154,158.44,4,359.92
+2026-11-26,Black Friday,Instagram,17632,280,265.13,15,1192.74
+2026-11-26,Brand Awareness,Instagram,9936,140,149.28,1,60.6
+2026-11-26,New Collection,Instagram,10840,152,141.26,2,178.63
+2026-11-26,Autumn Sale,TikTok,27941,325,196.93,2,140.17
+2026-11-26,Brand Awareness,TikTok,30133,311,205.93,0,0.0
+2026-11-27,Black Friday,Email,413,54,24.81,3,217.21
+2026-11-27,Newsletter,Email,378,41,17.73,0,0.0
+2026-11-27,Retargeting,Email,410,43,16.36,1,67.25
+2026-11-27,Autumn Sale,Facebook,14393,233,214.8,4,340.99
+2026-11-27,Black Friday,Facebook,28918,476,391.42,22,1629.47
+2026-11-27,Brand Awareness,Facebook,9220,151,137.21,0,0.0
+2026-11-27,New Collection,Facebook,9914,155,138.4,2,183.95
+2026-11-27,Retargeting,Facebook,4558,85,81.96,1,79.56
+2026-11-27,Autumn Sale,Google Ads,5539,242,313.69,15,1258.21
+2026-11-27,Black Friday,Google Ads,9694,406,486.52,35,2491.12
+2026-11-27,Retargeting,Google Ads,1778,78,88.84,8,587.68
+2026-11-27,Autumn Sale,Instagram,13091,210,194.65,7,560.93
+2026-11-27,Black Friday,Instagram,16445,256,259.39,10,620.59
+2026-11-27,Brand Awareness,Instagram,9413,147,153.11,1,51.43
+2026-11-27,New Collection,Instagram,9281,149,137.79,2,166.06
+2026-11-27,Autumn Sale,TikTok,38017,494,290.41,4,298.25
+2026-11-27,Brand Awareness,TikTok,27764,320,170.58,1,69.19
+2026-11-28,Black Friday,Email,318,35,15.24,1,73.19
+2026-11-28,Newsletter,Email,403,47,19.52,2,91.32
+2026-11-28,Retargeting,Email,278,29,11.93,0,0.0
+2026-11-28,Autumn Sale,Facebook,6843,158,162.78,6,420.48
+2026-11-28,Black Friday,Facebook,25542,438,345.13,10,728.74
+2026-11-28,Brand Awareness,Facebook,6827,125,113.18,0,0.0
+2026-11-28,New Collection,Facebook,6906,116,112.41,4,416.21
+2026-11-28,Retargeting,Facebook,4760,90,84.12,10,674.92
+2026-11-28,Autumn Sale,Google Ads,4444,205,249.76,6,452.99
+2026-11-28,Black Friday,Google Ads,8984,400,466.2,28,1997.55
+2026-11-28,Retargeting,Google Ads,1728,81,97.28,13,895.93
+2026-11-28,Autumn Sale,Instagram,7578,130,135.57,1,79.01
+2026-11-28,Black Friday,Instagram,7814,142,150.59,8,651.89
+2026-11-28,Brand Awareness,Instagram,8899,131,134.75,1,61.76
+2026-11-28,New Collection,Instagram,7902,116,105.13,4,368.36
+2026-11-28,Autumn Sale,TikTok,31393,364,214.65,4,340.51
+2026-11-28,Brand Awareness,TikTok,17415,239,151.09,0,0.0
+2026-11-29,Black Friday,Email,398,46,20.1,3,227.43
+2026-11-29,Newsletter,Email,295,33,17.03,2,92.71
+2026-11-29,Retargeting,Email,300,32,12.79,3,190.86
+2026-11-29,Autumn Sale,Facebook,12057,218,172.79,6,416.03
+2026-11-29,Black Friday,Facebook,22140,368,335.66,10,511.78
+2026-11-29,Brand Awareness,Facebook,7399,145,133.49,0,0.0
+2026-11-29,New Collection,Facebook,7885,118,101.31,2,201.83
+2026-11-29,Retargeting,Facebook,4481,85,72.73,5,389.76
+2026-11-29,Autumn Sale,Google Ads,3969,200,277.07,9,618.79
+2026-11-29,Black Friday,Google Ads,9303,379,456.66,26,2013.99
+2026-11-29,Retargeting,Google Ads,1346,67,82.35,8,619.36
+2026-11-29,Autumn Sale,Instagram,10915,155,163.29,3,197.48
+2026-11-29,Black Friday,Instagram,16821,217,266.99,6,419.67
+2026-11-29,Brand Awareness,Instagram,9572,130,121.82,1,69.94
+2026-11-29,New Collection,Instagram,5679,91,102.87,1,92.27
+2026-11-29,Autumn Sale,TikTok,30153,368,202.83,5,409.89
+2026-11-29,Brand Awareness,TikTok,29440,323,186.62,0,0.0
+2026-11-30,Black Friday,Email,581,62,27.19,5,317.91
+2026-11-30,Newsletter,Email,512,51,19.64,2,115.25
+2026-11-30,Retargeting,Email,447,35,14.66,4,317.48
+2026-11-30,Autumn Sale,Facebook,16834,293,265.23,3,251.1
+2026-11-30,Black Friday,Facebook,27564,516,429.2,16,1092.44
+2026-11-30,Brand Awareness,Facebook,7592,132,139.65,0,0.0
+2026-11-30,New Collection,Facebook,6983,125,108.45,3,284.87
+2026-11-30,Retargeting,Facebook,6122,101,100.05,4,275.61
+2026-11-30,Autumn Sale,Google Ads,5409,213,281.06,11,882.85
+2026-11-30,Black Friday,Google Ads,7650,395,448.16,22,1473.34
+2026-11-30,Retargeting,Google Ads,1643,73,83.52,4,309.9
+2026-11-30,Autumn Sale,Instagram,12974,218,189.45,4,358.37
+2026-11-30,Black Friday,Instagram,20923,327,307.48,19,1156.93
+2026-11-30,Brand Awareness,Instagram,12084,184,182.89,2,127.23
+2026-11-30,New Collection,Instagram,8069,114,127.59,4,308.7
+2026-11-30,Autumn Sale,TikTok,36546,462,268.13,5,333.48
+2026-11-30,Brand Awareness,TikTok,19977,309,186.28,0,0.0
