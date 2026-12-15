@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 from google.genai import errors, types
+from google.genai.client import Client as SDKClient
 
 from agent import agent, llm_client
 from agent.agent import ask_agent
@@ -92,6 +93,54 @@ def test_connection_error(sdk, error, expected):
     with pytest.raises(LLMUnavailableError, match=expected) as caught:
         LLMClient("test").generate("ping")
     assert "private" not in str(caught.value)
+
+
+@pytest.mark.parametrize("code, english, russian", [
+    (403, "access denied", "Нет доступа"),
+    (404, "GEMINI_MODEL", "GEMINI_MODEL"),
+    (429, "quota", "лимит"),
+    (503, "service error", "сервиса"),
+    (504, "timed out", "вовремя"),
+])
+def test_agent_translates_provider_errors(code, english, russian, sdk, sample_df, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    sdk.return_value.models.generate_content.side_effect = errors.APIError(
+        code, {"error": {"message": "private"}}
+    )
+    for question, expected in [("Which campaign?", english), ("Какая кампания?", russian)]:
+        reply = ask_agent(question, sample_df)
+        assert reply.status == "error" and expected in reply.answer
+        assert "private" not in reply.answer
+
+
+@pytest.mark.parametrize("codes, status", [
+    ([503, 200], "clarification"), ([504, 504], "error"),
+    ([429], "error"), ([403], "error"), ([400], "error"),
+])
+def test_bounded_sdk_retries_without_network(codes, status, sdk, sample_df, monkeypatch):
+    """Run the installed SDK against an in-memory transport, never an API endpoint."""
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    seen = []
+
+    def respond(request):
+        code = codes[len(seen)]
+        seen.append(code)
+        if code != 200:
+            return httpx.Response(code, json={"error": {"code": code, "message": "private"}})
+        text = json.dumps({"status": "clarification", "reason": "metric"})
+        return httpx.Response(200, json={"candidates": [
+            {"content": {"role": "model", "parts": [{"text": text}]}}
+        ]})
+
+    def offline_client(**kwargs):
+        options = kwargs["http_options"]
+        options.client_args = {"transport": httpx.MockTransport(respond), "trust_env": False}
+        return SDKClient(**kwargs)
+
+    sdk.side_effect = offline_client
+    reply = ask_agent("Which campaign is best?", sample_df)
+    assert seen == codes
+    assert reply.status == status and "private" not in reply.answer
 
 
 def _calls(*requests):
@@ -265,6 +314,27 @@ def test_agent_with_real_ranking(turn, sample_df):
     assert reply.answer.count("Google Ads") == 1
     assert "3.38×" in reply.answer and "320.00" in reply.answer
     assert reply.tool_calls[0]["result"]["result"][0]["roas"] == pytest.approx(1080 / 320)
+
+
+@pytest.mark.parametrize("question,ascending,winner", [
+    ("Which campaign has the worst CPA?", False, "Spring Sale"),
+    ("У какой кампании самый высокий CPA?", False, "Spring Sale"),
+    ("Which campaign has the lowest CPA?", True, "Retargeting"),
+    ("У какой кампании лучший CPA?", True, "Retargeting"),
+])
+def test_cpa_ranking_respects_current_selection(turn, sample_df, question, ascending, winner):
+    # The mock supplies the model decision. Actual wording is tested separately with Gemini.
+    args = {"metric": "cpa", "group_by": "campaign", "ascending": ascending, "top_n": 1}
+    turn.side_effect = [
+        _calls(("rank_by_metric", args)),
+        _answer(status="ok", facts=[{"call": 0, "fields": ["campaign", "cpa"]}]),
+    ]
+    selected = sample_df[sample_df["date"] >= "2026-01-12"]
+    reply = ask_agent(question, selected)
+    assert reply.status == "ok" and winner in reply.answer
+    assert ("28.57" if not ascending else "0.00") in reply.answer
+    assert reply.tool_calls[0]["args"] == args
+    assert turn.call_args_list[0].args[0][-1].parts[0].text == question
 
 
 def test_label_without_metric_is_not_evidence(turn, sample_df):
