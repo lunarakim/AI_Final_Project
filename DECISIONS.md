@@ -25,3 +25,7 @@ Format: date — decision — reason — who decided.
 11. **Stubs removed in L4; `.env.example` uses `gemini-3.1-flash-lite`.** — `analytics/` and `agent/` are merged, so
     `ui/integration.py` imports them directly and `ui/stubs.py` is deleted. The example model now matches the default
     Tomiris tested in `agent/llm_client.py`; the old value would have overridden it. — Lunara.
+12. **Evaluation references are calculated independently.** — `evaluation/make_references.py` builds the 30 questions
+    (20 en, 10 ru: 25 factual, 2 clarification, 3 refusal) and their reference values with plain pandas sums from
+    the demo CSV, without importing `analytics/` or `agent/`. Values that 2-decimal display would move by more than
+    the 1% tolerance of `evaluation/metrics.py` are left out. — Lunara.

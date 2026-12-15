@@ -1,0 +1,289 @@
+{
+  "Q01": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "roas": 2.461239
+    }
+  },
+  "Q02": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "ad_spend": 160335.92,
+      "revenue": 394624.95
+    }
+  },
+  "Q03": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "ctr": 0.017531,
+      "conversion_rate": 0.027973
+    }
+  },
+  "Q04": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "Email_roas": 8.979658
+    }
+  },
+  "Q05": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "TikTok_roas": 0.979571
+    }
+  },
+  "Q06": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "Brand Awareness_cpa": 158.745992
+    }
+  },
+  "Q07": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "Newsletter_cpa": 8.172297
+    }
+  },
+  "Q08": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "kpis_by"
+    ],
+    "expected_values": {
+      "Autumn Sale_roas": 2.508817,
+      "Black Friday_roas": 3.615309,
+      "Brand Awareness_roas": 0.37665,
+      "New Collection_roas": 1.94061,
+      "Newsletter_roas": 6.630131,
+      "Retargeting_roas": 5.885676
+    }
+  },
+  "Q09": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "kpis_by"
+    ],
+    "expected_values": {
+      "Email_ctr": 0.108858,
+      "Facebook_ctr": 0.017885,
+      "Google Ads_ctr": 0.044737,
+      "Instagram_ctr": 0.014867,
+      "TikTok_ctr": 0.012023
+    }
+  },
+  "Q10": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "roas": 0.886955
+    }
+  },
+  "Q11": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "conversions": 630
+    }
+  },
+  "Q12": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "compare_periods"
+    ],
+    "expected_values": {
+      "Email_roas_a": 9.373293,
+      "Facebook_roas_a": 2.711286,
+      "Google Ads_roas_a": 3.767284,
+      "Instagram_roas_a": 1.543862,
+      "TikTok_roas_a": 1.011873,
+      "Email_roas_b": 8.190631,
+      "Facebook_roas_b": 1.932089,
+      "Google Ads_roas_b": 3.855327,
+      "Instagram_roas_b": 1.692088,
+      "TikTok_roas_b": 0.886955
+    }
+  },
+  "Q13": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "compare_periods"
+    ],
+    "expected_values": {
+      "conversion_rate_a": 0.031367,
+      "conversion_rate_b": 0.022959
+    }
+  },
+  "Q14": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "compare_periods"
+    ],
+    "expected_values": {
+      "ad_spend_a": 41862.26,
+      "ad_spend_b": 66198.78
+    }
+  },
+  "Q15": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "roas_2026-11-09": 1.811918
+    }
+  },
+  "Q16": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "kpi_trend"
+    ],
+    "expected_values": {
+      "roas_2026-09": 1.099202,
+      "roas_2026-10": 1.011873,
+      "roas_2026-11": 0.886955
+    }
+  },
+  "Q17": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "roas_change_contribution"
+    ],
+    "expected_values": {
+      "Instagram_contribution": -0.323133,
+      "Instagram_roas_a": 1.531144
+    }
+  },
+  "Q18": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "generate_recommendations"
+    ],
+    "expected_values": {
+      "Brand Awareness_roas": 0.37665,
+      "Brand Awareness_cpa": 158.745992
+    }
+  },
+  "Q19": {
+    "expected_status": "clarification",
+    "expected_tools": [],
+    "expected_values": {}
+  },
+  "Q20": {
+    "expected_status": "refusal",
+    "expected_tools": [],
+    "expected_values": {}
+  },
+  "Q21": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "cpa": 31.102991
+    }
+  },
+  "Q22": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "Brand Awareness_cpa": 158.745992
+    }
+  },
+  "Q23": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "rank_by_metric"
+    ],
+    "expected_values": {
+      "TikTok_ctr": 0.012023
+    }
+  },
+  "Q24": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "kpis_by"
+    ],
+    "expected_values": {
+      "Email_revenue": 29460.73,
+      "Facebook_revenue": 124248.23,
+      "Google Ads_revenue": 151865.19,
+      "Instagram_revenue": 63496.13,
+      "TikTok_revenue": 25554.67,
+      "Email_ad_spend": 3280.83,
+      "Facebook_ad_spend": 51882.53,
+      "Google Ads_ad_spend": 40507.39,
+      "Instagram_ad_spend": 38577.56,
+      "TikTok_ad_spend": 26087.61
+    }
+  },
+  "Q25": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "calculate_kpis"
+    ],
+    "expected_values": {
+      "ad_spend": 15999.24
+    }
+  },
+  "Q26": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "compare_periods"
+    ],
+    "expected_values": {
+      "roas_a": 2.659688,
+      "roas_b": 2.306761
+    }
+  },
+  "Q27": {
+    "expected_status": "ok",
+    "expected_tools": [
+      "roas_change_contribution"
+    ],
+    "expected_values": {
+      "Facebook_roas_a": 2.711286,
+      "Facebook_roas_b": 1.932089
+    }
+  },
+  "Q28": {
+    "expected_status": "clarification",
+    "expected_tools": [],
+    "expected_values": {}
+  },
+  "Q29": {
+    "expected_status": "refusal",
+    "expected_tools": [],
+    "expected_values": {}
+  },
+  "Q30": {
+    "expected_status": "refusal",
+    "expected_tools": [],
+    "expected_values": {}
+  }
+}
