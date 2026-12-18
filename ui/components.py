@@ -14,9 +14,9 @@ import pandas as pd
 import streamlit as st
 
 from data.filters import filter_data
-from data.schema import REQUIRED_COLUMNS
+from data.schema import OPTIONAL_COLUMN_DEFAULTS, REQUIRED_COLUMNS
 from data.summary import describe_dataset
-from data.validator import ValidationResult
+from data.validator import ValidationResult, suggest_column_mapping
 from ui import integration, periods, style
 from ui.formatting import METRIC_LABELS, format_metric, metric_help, metric_label
 from ui.i18n import CHANNEL_EXAMPLE, EXAMPLES, LANGUAGES, lang, t
@@ -51,6 +51,12 @@ def choice(widget, label: str, options: list, name: str, default=None, **kwargs)
     value = widget(label, options, key=key, format_func=names.__getitem__, **kwargs)
     st.session_state[store] = value
     return value
+
+
+def _current_choice(name: str, default=None):
+    """The value a choice() widget will have in this run, before the widget is drawn."""
+    key = name if lang() == "en" else f"{name}_{lang()}"
+    return st.session_state.get(key, st.session_state.get(f"_choice_{name}", default))
 
 
 def format_change_pct(value) -> str | None:
@@ -118,6 +124,48 @@ def render_no_rows() -> None:
 def render_load_error(source_name: str, message: str) -> None:
     st.error(t("load_error", message=message))
     render_expected_format()
+
+
+NOT_IN_FILE = ""   # option value for "this field is not in my file"
+
+
+def mapping_changes(chosen: dict[str, str | None], suggestion: dict[str, str | None]) -> dict | None:
+    """The user's column choice if it differs from the automatic one, else None (nothing to re-check)."""
+    return None if chosen == suggestion else chosen
+
+
+def render_column_mapping(columns: list[str], file_key: str) -> dict[str, str | None] | None:
+    """The "Match columns" panel: one dropdown per field, pre-filled with the recognised file column.
+
+    Opens by itself when a required number or date column was not recognised. Returns the user's
+    choice ({our column: file column or None}) only if it differs from the automatic matching.
+    """
+    suggestion = suggest_column_mapping(columns)
+    needed = [col for col in REQUIRED_COLUMNS if col not in OPTIONAL_COLUMN_DEFAULTS]
+    unknown = [col for col in needed if suggestion[col] is None]
+    # What the user has chosen so far, read before the dropdowns are drawn, so the title is up to date.
+    current = {col: _current_choice(f"map_{file_key}_{col}", suggestion[col] or NOT_IN_FILE) or None
+               for col in REQUIRED_COLUMNS}
+    still_unknown = [col for col in needed if current[col] is None]
+    if still_unknown:
+        title = t("map_title_missing", count=len(still_unknown))
+    else:
+        title = t("map_title_user") if current != suggestion else t("map_title_ok")
+    chosen: dict[str, str | None] = {}
+    with st.expander(title, expanded=bool(unknown)):
+        st.caption(t("map_help"))
+        options = [NOT_IN_FILE] + list(columns)
+        for row_start in range(0, len(REQUIRED_COLUMNS), 4):
+            fields = REQUIRED_COLUMNS[row_start:row_start + 4]
+            for column, field_name in zip(st.columns(4), fields):
+                with column:
+                    value = choice(
+                        st.selectbox, t(f"field_{field_name}"), options, f"map_{file_key}_{field_name}",
+                        default=suggestion[field_name] or NOT_IN_FILE,
+                        format_func=lambda option: t("map_none") if option == NOT_IN_FILE else option,
+                    )
+                chosen[field_name] = value or None
+    return mapping_changes(chosen, suggestion)
 
 
 def render_validation(result: ValidationResult) -> None:

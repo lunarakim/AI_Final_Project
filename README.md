@@ -171,7 +171,19 @@ These known patterns provide reference values for evaluating the agent.
 
 ### Your own data
 
-Uploaded CSV/XLSX files are checked by `data/validator.py`: required columns (common aliases such as `cost` or `spend` are recognised), dates in several formats, number formats such as `1 234,50`, negative values, fractional counts, clicks greater than impressions, conversions greater than clicks and duplicate rows. Problems are listed with file row numbers and a hint on how to fix them.
+Uploaded CSV/XLSX files are checked by `data/validator.py`: required columns, dates in several formats, number formats such as `1 234,50`, negative values, fractional counts, clicks greater than impressions, conversions greater than clicks and duplicate rows. Problems are listed with file row numbers and a hint on how to fix them.
+
+The app accepts files from different companies and ad platforms without editing them first:
+
+| Situation | What the app does |
+|---|---|
+| Columns are named differently: `Cost`, `Amount spent (USD)`, `Impr.`, `Link clicks`, `Purchases conversion value`, `Дата`, `Расход, ₸`, `Выручка`… | Recognised automatically (case, punctuation and text in brackets are ignored). |
+| Some other name, for example `Money spent` | The **🧩 Match columns** panel opens and the user chooses which column holds each value. |
+| No `campaign` or `channel` column (whole-shop data) | The file counts as one campaign / channel ("All campaigns", "All channels"), with a warning that comparisons by it are not possible. |
+| Empty number cells | An error by default. If the user turns on **Count empty number cells as 0**, they become 0 and every such cell is listed in the notes. |
+| Russian Excel CSV (`;` between columns, `,` as decimal mark, Windows-1251) | Read correctly. |
+
+The app never fills missing values with averages or medians: every KPI is calculated from sums, so an invented number would change ROAS and CPA while looking reliable (see DECISIONS.md, decision 16).
 
 ### Public dataset
 

@@ -17,6 +17,8 @@ The five sessions that show best how we worked with coding agents:
 The other logs are supporting sessions and are kept unchanged: Radmila R1–R3 (KPIs, comparisons and
 recommendations, charts) and Tomiris T1, T2, T4–T6, T8 (Gemini client, dispatcher, integration, evaluation runner,
 documentation, review forms). They stay in this folder because other documents link to them.
+Lunara's L6 (`lunara_L6_2026-12-18_claude-code.md`) adds flexible file import after the release and shows one more
+agent mistake that only a browser test found (DECISIONS.md, row 14).
 
 ## Rules
 
