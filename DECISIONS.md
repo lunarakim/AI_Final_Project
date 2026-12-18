@@ -38,6 +38,25 @@ Format: date — decision — reason — who decided.
     figshare, CC BY 4.0): real, anonymised daily data for 93 shops. Sales are not attributed to channels, so
     `data/public_conjura.py` makes one combined "All paid channels" row per day and the README explains that ROAS
     there is a blended ratio. Two shops are kept in `data/public/`; the 36.7 MB original is not committed. — Lunara.
+
+## 18 Dec 2026 (flexible file import, Lunara with Claude Code)
+
+16. **Flexible import of real marketing files, without guessing numbers.** — Real exports (Google Ads, Meta, TikTok,
+    Russian Excel tables) name columns differently, so many files were rejected before the agent could be asked
+    anything. Changes are only in Lunara's area (`data/`, `ui/`); `analytics/`, `agent/` and the evaluation are
+    untouched, so the evaluation results stay valid. — Lunara.
+    - More column names are recognised (`Amount spent (USD)`, `Impr.`, `Link clicks`, `Purchases conversion value`,
+      `Дата`, `Расход, ₸`, `Выручка`…); text in brackets, punctuation and case are ignored. Only names with one clear
+      meaning are listed.
+    - A **Match columns** panel lets the user choose which file column holds each value. It is pre-filled with what
+      was recognised and opens by itself when something is missing. The user decides; the app never guesses.
+    - `campaign` and `channel` may be missing: the whole file is then one campaign / channel with a visible label
+      ("All campaigns", "All channels") and a warning. Only labels are added, never numbers.
+    - **Count empty number cells as 0** is an option that is off by default. When it is on, every filled cell is
+      listed in the notes. We rejected filling gaps with a median or mean: KPIs are calculated from sums, so an
+      invented spend or revenue would change ROAS and CPA while looking reliable.
+    - `validate_marketing_data` got two optional keyword arguments (`column_mapping`, `fill_empty_numbers`); calls
+      without them work as before, so the contract for other modules did not change.
 ## Mistakes made by AI coding agents and how we caught them
 
 Real cases from the sessions in `agent-logs/` and the individual sections of `REFLECTION.md`. In every case the
@@ -58,3 +77,4 @@ mistake was caught by a check, not by trusting the agent's own summary.
 | 11 | "Worst CPA" made the assistant ask for dates instead of ranking campaigns (Tomiris). | Live questions after integration (T7). | Ranking direction clarified in the instructions; tested in English and Russian. |
 | 12 | In evaluation question Q17 the agent used the right tool but the wrong calendar week (Tomiris). | Independent reference values in the 30-question evaluation. | Kept as a recorded miss (numerical accuracy 60/62); reported in `agent/EVALUATION.md`. |
 | 13 | On phones the chart toolbar covered chart titles and the title block filled the first screen. | Final audit of the app at 375 px width. | Compact title block and no chart toolbar below 640 px. |
+| 14 | The CSV separator detection (written in L1 with `csv.Sniffer`) chose the comma for Russian Excel files separated by `;` whose column names contain a comma (`Расход, ₸`), so the whole file became one column. All unit tests passed. | Uploading a Russian-style test file in the browser while testing flexible import (18 Dec). | The separator that splits every line into the same number of columns (the most columns) is chosen; `test_semicolon_file_with_commas_in_column_names`. |

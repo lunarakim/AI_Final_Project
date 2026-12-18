@@ -54,11 +54,47 @@ TEXT: dict[str, tuple[str, str]] = {
                 "👈 Чтобы начать, выберите демо-данные или загрузите файл CSV / Excel в боковой панели."),
     "format_title": ("What should my file look like?", "Как должен выглядеть мой файл?"),
     "format_text": (
-        "One row = one campaign on one channel on one day. Required columns: {columns}. "
-        "Money columns must use one currency.",
-        "Одна строка = одна кампания в одном канале за один день. Обязательные колонки: {columns}. "
-        "Денежные колонки — в одной валюте.",
+        "One row = one campaign on one channel on one day. Columns: {columns}. "
+        "Money columns must use one currency.\n\n"
+        "- Common other names are recognised: *Cost, Spend, Amount spent (USD), Impr., Link clicks, Purchases, "
+        "Conversion value, Дата, Расход, Клики, Выручка…*\n"
+        "- Any other names can be matched by hand in **🧩 Match columns** after the upload.\n"
+        "- `campaign` and `channel` may be missing: the whole file then counts as one campaign / one channel.",
+        "Одна строка = одна кампания в одном канале за один день. Колонки: {columns}. "
+        "Денежные колонки — в одной валюте.\n\n"
+        "- Распознаются и другие частые названия: *Cost, Spend, Amount spent (USD), Impr., Link clicks, Purchases, "
+        "Conversion value, Дата, Расход, Клики, Выручка…*\n"
+        "- Любые другие названия можно сопоставить вручную в панели **🧩 Сопоставление колонок** после загрузки.\n"
+        "- `campaign` и `channel` могут отсутствовать: тогда весь файл считается одной кампанией / одним каналом.",
     ),
+    # sidebar option and "Match columns" panel for uploaded files
+    "fill_empty": ("Count empty number cells as 0", "Считать пустые числовые ячейки нулём"),
+    "fill_empty_help": (
+        "Off by default. Turn on only if an empty cell in your file means 'nothing happened' (no spend, no clicks). "
+        "Every filled cell is listed in the notes about your data. We never guess other values.",
+        "По умолчанию выключено. Включайте, только если пустая ячейка в вашем файле означает «ничего не было» "
+        "(нет расхода, нет кликов). Все заполненные ячейки перечисляются в замечаниях о данных. "
+        "Другие значения мы никогда не угадываем.",
+    ),
+    "map_title_ok": ("🧩 Match columns — all columns recognised", "🧩 Сопоставление колонок — все колонки распознаны"),
+    "map_title_user": ("🧩 Match columns — ✅ matched by you", "🧩 Сопоставление колонок — ✅ выбрано вами"),
+    "map_title_missing": ("🧩 Match columns — {count} field(s) not recognised, please choose",
+                          "🧩 Сопоставление колонок — не распознано полей: {count}, выберите вручную"),
+    "map_help": (
+        "Which column of your file holds each value? We filled in what we recognised; change anything that is wrong. "
+        "Campaign and channel may stay 'not in my file'.",
+        "Какая колонка вашего файла содержит каждое значение? Мы заполнили то, что распознали; исправьте, если что-то "
+        "не так. Кампания и канал могут остаться «нет в файле».",
+    ),
+    "map_none": ("— not in my file —", "— нет в файле —"),
+    "field_date": ("📅 Date", "📅 Дата"),
+    "field_campaign": ("🎯 Campaign", "🎯 Кампания"),
+    "field_channel": ("📣 Channel", "📣 Канал"),
+    "field_impressions": ("👀 Impressions", "👀 Показы"),
+    "field_clicks": ("🖱️ Clicks", "🖱️ Клики"),
+    "field_ad_spend": ("💸 Ad spend", "💸 Расход"),
+    "field_conversions": ("🛒 Conversions", "🛒 Конверсии"),
+    "field_revenue": ("💰 Revenue", "💰 Выручка"),
     "load_error": ("**We could not read your file.** {message}", "**Не удалось прочитать файл.** {message}"),
     "validation_errors": ("**Your file has problems that need to be fixed before analysis:**",
                           "**В файле есть ошибки, их нужно исправить перед анализом:**"),

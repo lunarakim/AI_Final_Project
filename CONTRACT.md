@@ -113,10 +113,17 @@ class ValidationResult:
     warnings: list[str]        # non-blocking problems, plain language
     clean_df: pd.DataFrame | None   # validated DataFrame (schema above) if is_valid, else None
 
-def validate_marketing_data(df: pd.DataFrame) -> ValidationResult
+def validate_marketing_data(df: pd.DataFrame,
+                            column_mapping: dict[str, str | None] | None = None,
+                            fill_empty_numbers: bool = False) -> ValidationResult
+def suggest_column_mapping(columns) -> dict[str, str | None]
 ```
 
 - Normalises column names: strip, lowercase, spaces/hyphens → `_` (so `"Ad Spend"` → `ad_spend`).
+- _Added 18 Dec (DECISIONS 16), backwards compatible:_ text in brackets and punctuation are ignored and more aliases
+  are recognised (`data/schema.py`); `column_mapping` is the user's choice {our column: file column or None};
+  missing `campaign` / `channel` become "All campaigns" / "All channels" with a warning; `fill_empty_numbers=True`
+  turns empty number cells into 0 with a warning. `clean_df` always has the same 8 columns as before.
 - Checks: missing required columns, wrong types, invalid dates, missing values, negative numbers,
   `clicks > impressions`, `conversions > clicks`, duplicate (date, channel, campaign) rows.
 - Never raises for bad user data — problems go to `errors` / `warnings`.

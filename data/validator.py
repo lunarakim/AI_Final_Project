@@ -16,7 +16,8 @@ from datetime import date, datetime
 import numpy as np
 import pandas as pd
 
-from data.schema import COLUMN_ALIASES, INTEGER_COLUMNS, MONEY_COLUMNS, NUMERIC_COLUMNS, REQUIRED_COLUMNS, TEXT_COLUMNS
+from data.schema import (COLUMN_ALIASES, INTEGER_COLUMNS, MONEY_COLUMNS, NUMERIC_COLUMNS, OPTIONAL_COLUMN_DEFAULTS,
+                         REQUIRED_COLUMNS, TEXT_COLUMNS)
 
 # Date formats we accept in text cells, tried in this order.
 _DATE_FORMATS = ["%Y-%m-%d", "%d.%m.%Y", "%d/%m/%Y", "%m/%d/%Y", "%Y/%m/%d", "%d-%m-%Y", "%Y.%m.%d"]
@@ -32,14 +33,39 @@ class ValidationResult:
 
 
 def normalize_column_name(name) -> str:
-    """' Ad Spend ' -> 'ad_spend', 'Cost' -> 'ad_spend' (alias)."""
+    """' Ad Spend ' -> 'ad_spend', 'Cost' -> 'ad_spend', 'Amount spent (USD)' -> 'ad_spend', 'Расход, ₸' -> 'ad_spend'.
+
+    Steps: lowercase, drop text in brackets (usually a currency), turn spaces and punctuation into "_",
+    then look the result up in COLUMN_ALIASES.
+    """
     text = str(name).strip().lower()
-    text = re.sub(r"[\s\-]+", "_", text)
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)   # "amount spent (usd)" -> "amount spent "
+    text = re.sub(r"[^\w]+", "_", text).strip("_")       # \w keeps Latin and Cyrillic letters and digits
     return COLUMN_ALIASES.get(text, text)
 
 
-def validate_marketing_data(df: pd.DataFrame) -> ValidationResult:
-    """Check a raw table and return a ValidationResult with a clean DataFrame if everything is fine."""
+def suggest_column_mapping(columns) -> dict[str, str | None]:
+    """For every required column, the first column of the file that is recognised as it (or None).
+
+    Used by the app to pre-fill the "Match columns" panel, so the user only fixes what was not recognised.
+    """
+    suggestion: dict[str, str | None] = {col: None for col in REQUIRED_COLUMNS}
+    for name in columns:
+        target = normalize_column_name(name)
+        if target in suggestion and suggestion[target] is None:
+            suggestion[target] = str(name)
+    return suggestion
+
+
+def validate_marketing_data(df: pd.DataFrame, column_mapping: dict[str, str | None] | None = None,
+                            fill_empty_numbers: bool = False) -> ValidationResult:
+    """Check a raw table and return a ValidationResult with a clean DataFrame if everything is fine.
+
+    column_mapping     -- optional choice made by the user: {our column: column of the file, or None for
+                          "not in my file"}. Columns not mentioned are still recognised by their names.
+    fill_empty_numbers -- optional choice made by the user: treat empty number cells as 0 (with a warning)
+                          instead of reporting them as errors. Off by default: we never invent numbers silently.
+    """
     if not isinstance(df, pd.DataFrame):
         return ValidationResult(False, ["The data could not be read as a table."])
 
@@ -49,30 +75,43 @@ def validate_marketing_data(df: pd.DataFrame) -> ValidationResult:
     # 1. Column names --------------------------------------------------------------
     work = df.copy()  # never change the user's original table
     original_names = [str(col) for col in work.columns]
-    work.columns = [normalize_column_name(col) for col in work.columns]
+    mapping_error = _check_column_mapping(column_mapping, original_names)
+    if mapping_error:
+        return ValidationResult(False, [mapping_error], warnings)
+    work.columns = _target_names(original_names, column_mapping or {})
 
-    duplicated = sorted({col for col in work.columns if list(work.columns).count(col) > 1})
+    duplicated = sorted({col for col in work.columns if col in REQUIRED_COLUMNS and list(work.columns).count(col) > 1})
     if duplicated:
         errors.append(
             "Some columns appear more than once: " + ", ".join(duplicated)
-            + ". Keep only one column for each of them."
+            + ". Keep only one column for each of them, or choose the right one in 'Match columns' («Сопоставление колонок»)."
         )
         return ValidationResult(False, errors, warnings)
 
-    missing = [col for col in REQUIRED_COLUMNS if col not in work.columns]
+    absent_optional = [col for col in OPTIONAL_COLUMN_DEFAULTS if col not in work.columns]
+    for col in absent_optional:
+        default = OPTIONAL_COLUMN_DEFAULTS[col]
+        warnings.append(
+                f"The file has no '{col}' column, so all rows are treated as one {col} called '{default}'. "
+                f"Comparisons by {col} are not possible with this file."
+            )
+
+    missing = [col for col in REQUIRED_COLUMNS if col not in work.columns and col not in absent_optional]
     if missing:
         errors.append(
             "The file is missing required columns: " + ", ".join(missing) + ". "
             "Found columns: " + (", ".join(original_names) or "none") + ". "
-            "Required columns: " + ", ".join(REQUIRED_COLUMNS) + "."
+            "Required columns: " + ", ".join(REQUIRED_COLUMNS) + ". "
+            "If your file calls them differently, choose the matching columns in 'Match columns' («Сопоставление колонок»)."
         )
         return ValidationResult(False, errors, warnings)
 
-    extra = [name for name, norm in zip(original_names, work.columns) if norm not in REQUIRED_COLUMNS]
+    extra = [name for name, target in zip(original_names, work.columns) if target not in REQUIRED_COLUMNS]
     if extra:
         warnings.append("These columns are not used and were ignored: " + ", ".join(extra) + ".")
 
-    work = work[REQUIRED_COLUMNS]
+    present = [col for col in REQUIRED_COLUMNS if col in work.columns]
+    work = work.loc[:, ~work.columns.duplicated()][present]
 
     # 2. Empty cells and empty rows ------------------------------------------------
     work = work.replace(r"^\s*$", np.nan, regex=True)  # a cell with only spaces counts as empty
@@ -84,6 +123,10 @@ def validate_marketing_data(df: pd.DataFrame) -> ValidationResult:
     if work.empty:
         errors.append("The file has column names but no data rows. Add at least one row of campaign data.")
         return ValidationResult(False, errors, warnings)
+
+    for col in absent_optional:   # added after the empty-row check, so a blank row stays blank
+        work[col] = OPTIONAL_COLUMN_DEFAULTS[col]
+    work = work[REQUIRED_COLUMNS]
 
     # 3. Text columns ----------------------------------------------------------------
     for col in TEXT_COLUMNS:
@@ -114,10 +157,17 @@ def validate_marketing_data(df: pd.DataFrame) -> ValidationResult:
         empty = work[col].isna()
         not_numbers = values.isna() & ~empty
 
-        if empty.any():
+        if empty.any() and fill_empty_numbers:
+            values = values.mask(empty, 0)
+            warnings.append(
+                f"Column '{col}' had empty cells in {_rows(work, empty)}. "
+                f"As you chose, they were counted as 0. Check that 0 is right for these rows."
+            )
+        elif empty.any():
             errors.append(
                 f"Column '{col}' has empty cells in {_rows(work, empty)}. "
-                f"Fill them in (write 0 if there was nothing)."
+                f"Fill them in (write 0 if there was nothing), or switch on 'Count empty number cells as 0' "
+                f"(«Считать пустые числовые ячейки нулём») in the sidebar."
             )
         if not_numbers.any():
             example = work.loc[not_numbers, col].iloc[0]
@@ -185,6 +235,42 @@ def validate_marketing_data(df: pd.DataFrame) -> ValidationResult:
 # ---------------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------------
+
+def _check_column_mapping(column_mapping, original_names: list[str]) -> str | None:
+    """Return a plain-language error if the user's column choice cannot be used, else None."""
+    if not column_mapping:
+        return None
+    unknown_targets = [target for target in column_mapping if target not in REQUIRED_COLUMNS]
+    if unknown_targets:
+        return "Unknown column in the matching: " + ", ".join(map(str, unknown_targets)) + "."
+    chosen = [str(source) for source in column_mapping.values() if source]
+    not_in_file = [source for source in chosen if source not in original_names]
+    if not_in_file:
+        return "These chosen columns are not in the file: " + ", ".join(not_in_file) + ". Choose them again."
+    twice = sorted({source for source in chosen if chosen.count(source) > 1})
+    if twice:
+        return ("The same file column was chosen for more than one field: " + ", ".join(twice)
+                + ". Each field needs its own column.")
+    return None
+
+
+def _target_names(original_names: list[str], column_mapping: dict) -> list[str]:
+    """Our name for every column of the file.
+
+    The user's choice wins. A column the user did not choose keeps its recognised name, unless that name
+    is already decided by the user (then the column is ignored, so it cannot replace the user's choice).
+    """
+    chosen = {str(source): target for target, source in column_mapping.items() if source}
+    decided = set(column_mapping)
+    names = []
+    for name in original_names:
+        if name in chosen:
+            names.append(chosen[name])
+            continue
+        target = normalize_column_name(name)
+        names.append(f"ignored: {name}" if target in decided else target)
+    return names
+
 
 def _rows(df: pd.DataFrame, mask: pd.Series) -> str:
     """Describe problem rows by their number in the file: row 1 is the header, data starts at row 2."""

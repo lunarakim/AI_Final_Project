@@ -113,12 +113,24 @@ def _read_csv(content: bytes, file_name: str) -> pd.DataFrame:
 
 
 def _detect_separator(text: str) -> str:
-    """Guess the column separator from the first lines: comma, semicolon or tab."""
-    sample = "\n".join(text.splitlines()[:20])
+    """Guess the column separator from the first lines: comma, semicolon or tab.
+
+    The right separator splits every line into the same number of columns (more than one).
+    If several do, the one giving the most columns wins. Example: in "Дата;Расход, ₸" with rows like
+    "01.09.2026;120,5" the comma also appears on every line, but ";" gives the real columns.
+    """
+    lines = [line for line in text.splitlines()[:20] if line.strip()]
+    best, best_columns = None, 1
+    for separator in [",", ";", "\t"]:
+        counts = {len(row) for row in csv.reader(lines, delimiter=separator)}   # csv.reader respects "quotes"
+        if len(counts) == 1 and counts.pop() > best_columns:
+            best, best_columns = separator, len(next(csv.reader(lines[:1], delimiter=separator)))
+    if best is not None:
+        return best
     try:
-        return csv.Sniffer().sniff(sample, delimiters=",;\t").delimiter
+        return csv.Sniffer().sniff("\n".join(lines), delimiters=",;\t").delimiter
     except csv.Error:
-        header = text.splitlines()[0] if text.splitlines() else ""
+        header = lines[0] if lines else ""
         return max([",", ";", "\t"], key=header.count)
 
 

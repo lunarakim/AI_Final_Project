@@ -5,12 +5,16 @@ Run:  streamlit run app.py
 Page flow:
 1. Sidebar: language (English / Russian), then the demo dataset or an uploaded CSV/XLSX file.
 2. The file is loaded (data/loader.py) and checked (data/validator.py); problems are shown in plain language.
+   For an uploaded file the "Match columns" panel shows which file column is used for each field,
+   and the user can change it (e.g. when the file calls ad spend "Spent money").
 3. Sidebar filters (period, channels, campaigns) -> data/filters.py.
 4. Tabs: Overview (KPI cards with change vs the previous period, charts), Compare periods,
    AI Marketing Assistant, Recommendations, Data preview.
 """
 
 from __future__ import annotations
+
+import hashlib
 
 import streamlit as st
 
@@ -23,8 +27,9 @@ st.set_page_config(page_title="StatMind AI", page_icon="🌸", layout="wide")
 
 
 @st.cache_data(show_spinner=False)
-def cached_upload(name: str, content: bytes) -> LoadedData:
-    return load_uploaded(name, content)
+def cached_upload(name: str, content: bytes, mapping: tuple | None = None, fill_empty: bool = False) -> LoadedData:
+    """`mapping` is the user's column choice as a tuple of (our column, file column) pairs, so it can be cached."""
+    return load_uploaded(name, content, dict(mapping) if mapping else None, fill_empty)
 
 
 @st.cache_data(show_spinner=False)
@@ -41,10 +46,20 @@ def choose_data() -> LoadedData | None:
         with st.spinner(t("spinner_demo")):
             return cached_demo()
     uploaded = st.sidebar.file_uploader("📄 CSV / XLSX", type=["csv", "xlsx"], key="upload_file")
+    fill_empty = st.sidebar.checkbox(t("fill_empty"), key="fill_empty", help=t("fill_empty_help"))
     if uploaded is None:
         return None
+    name, content = uploaded.name, uploaded.getvalue()
     with st.spinner(t("spinner_file")):
-        return cached_upload(uploaded.name, uploaded.getvalue())
+        loaded = cached_upload(name, content, None, fill_empty)   # columns recognised by their names
+    if loaded.load_error or not loaded.columns:
+        return loaded
+    # The user can check and change how the file's columns were matched (ui/components.py).
+    mapping = components.render_column_mapping(loaded.columns, file_key=hashlib.sha1(content).hexdigest()[:12])
+    if mapping is None:
+        return loaded
+    with st.spinner(t("spinner_file")):
+        return cached_upload(name, content, tuple(sorted(mapping.items())), fill_empty)
 
 
 def reset_chat_if_data_changed(loaded: LoadedData) -> None:
